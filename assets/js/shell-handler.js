@@ -63,9 +63,31 @@ async function submitCommand(command) {
 const shellInput = document.getElementById('editable-underscore');
 const responseMessage = document.getElementById('responseId');
 const loadingMessage = document.getElementById('loading');
+const shellWrapper = document.querySelector('.shell-wrapper');
+const shellPrompt = document.querySelector('.shell-prompt');
 
 if (shellInput && responseMessage && loadingMessage) {
+  if (shellPrompt) {
+    shellPrompt.addEventListener('click', event => {
+      if (!event.target.closest('a')) {
+        shellInput.focus();
+      }
+    });
+  }
+
+  document.addEventListener('click', event => {
+    if (!responseMessage.hidden && shellWrapper && !shellWrapper.contains(event.target)) {
+      responseMessage.hidden = true;
+    }
+  });
+
   shellInput.addEventListener('keydown', async event => {
+    if (event.key === 'Escape') {
+      responseMessage.hidden = true;
+      shellInput.blur();
+      return;
+    }
+
     if (event.key !== 'Enter') {
       return;
     }
