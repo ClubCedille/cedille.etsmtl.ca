@@ -1,4 +1,4 @@
-commits: 1457
+commits: 1481
 contributors:
 - alexvegas22
 - GreatSymphonia
@@ -9,14 +9,14 @@ contributors:
 - SonOfLope
 - Emilinkb
 - mataai
+- nqlp
 - andrei22131
 - boredsimo
-- nqlp
 - Meddad-Red
 - Kyohkotsu
 - mhd-hi
-- OpenCode
 - github-actions[bot]
+- OpenCode
 - BradLeneus
 - Stoaties
 - Vianpyro
@@ -25,14 +25,14 @@ contributors:
 description: 'Cluster Kubernetes: k8s-shared'
 forks: 1
 languages:
-  HCL: 0.038444734468909815
-  Jinja: 0.014393739952612741
-  Python: 0.008958768603420172
-  SCSS: 0.0017190484459107484
-  Shell: 0.013475121688913285
-  YAML: 0.9230085868402332
+  HCL: 0.038886371469227604
+  Jinja: 0.014080077323442887
+  Python: 0.008763542698024889
+  SCSS: 0.001681587629125821
+  Shell: 0.013181477221857241
+  YAML: 0.9234069436583215
 name: k8s-shared
-open_issues: 51
+open_issues: 49
 owner: ClubCedille
-pulls: 25
+pulls: 28
 stargazers_count: 5
