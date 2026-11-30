@@ -2,20 +2,112 @@ name: Docker
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * *'
   push:
     branches:
       - master
   pull_request:
     branches:
       - master
-jobs:     
-  build-push-ghcr:
-    uses: ClubCedille/cedille-workflows/.github/workflows/build-push-ghcr.yaml@master
-    with:
-      container-name: ${{ github.event.repository.name }}
-      pr-head-sha: ${{ github.event.pull_request.head.sha || '' }}
-      pr-head-ref: ${{ github.event.pull_request.head.ref || '' }}
-    secrets: inherit
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io/clubcedille
+
+jobs:
+  build-push-ghcr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || '' }}
+          fetch-depth: 0
+
+      - name: Fetch GitHub project stats
+        id: fetch-stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/fetch_projects.py
+          echo "hash=$(sha256sum data/projects_stats.json | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+      - name: Check if stats changed since last deploy
+        id: stats-cache
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/projects-stats.sha256
+          key: projects-stats-${{ steps.fetch-stats.outputs.hash }}
+
+      - name: Skip build when scheduled stats are unchanged
+        if: github.event_name == 'schedule' && steps.stats-cache.outputs.cache-hit == 'true'
+        run: echo "Project stats unchanged (${{ steps.fetch-stats.outputs.hash }}); skipping Docker build and push."
+
+      - name: Set up QEMU
+        if: github.event_name != 'schedule' || steps.stats-cache.outputs.cache-hit != 'true'
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        if: github.event_name != 'schedule' || steps.stats-cache.outputs.cache-hit != 'true'
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to the Container registry
+        if: >-
+          (github.event_name != 'schedule' || steps.stats-cache.outputs.cache-hit != 'true')
+          && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        if: github.event_name != 'schedule' || steps.stats-cache.outputs.cache-hit != 'true'
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.event.repository.name }}
+          context: git
+          tags: |
+            type=ref,event=branch
+            type=sha
+            type=sha,format=long,prefix=
+            type=ref,event=pr
+            type=raw,value=${{ github.event.pull_request.head.sha }},enable=${{ github.event_name == 'pull_request' }}
+            type=raw,value=master,enable=${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' }}
+
+      - name: Build and push Docker image
+        if: github.event_name != 'schedule' || steps.stats-cache.outputs.cache-hit != 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+          platforms: linux/amd64,linux/arm64
+          tags: ${{ steps.meta.outputs.tags }}
+          cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ github.event.repository.name }}:buildcache
+          cache-to: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && format('type=registry,ref={0}/{1}:buildcache,mode=max', env.REGISTRY, github.event.repository.name) || '' }}
+
+      - name: Save deployed stats hash to cache
+        if: >-
+          (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
+          && steps.stats-cache.outputs.cache-hit != 'true'
+        run: echo "${{ steps.fetch-stats.outputs.hash }}" > "${{ runner.temp }}/projects-stats.sha256"
+
+      - name: Persist stats cache entry
+        if: >-
+          (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
+          && steps.stats-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/projects-stats.sha256
+          key: projects-stats-${{ steps.fetch-stats.outputs.hash }}

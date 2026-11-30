@@ -1,0 +1,13 @@
+owner: ClubCedille
+
+current:
+  - AnsibleRoles
+  - calidum-rotae
+  - cedille.etsmtl.ca
+  - k8s-shared
+  - Plateforme-Cedille
+
+archived:
+  - jardiniot
+  - mattermost2discord
+  - RocketCam

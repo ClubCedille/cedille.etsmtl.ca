@@ -1,6 +1,7 @@
 {{ $p := . }}
 {{ $status := "current" }}
 {{ $name := "" }}
+{{ $owner := "ClubCedille" }}
 
 {{ if reflect.IsMap . }}
   {{ if isset . "project" }}
@@ -12,12 +13,16 @@
   {{ if isset . "name" }}
     {{ $name = .name }}
   {{ end }}
+  {{ if isset . "owner" }}
+    {{ with .owner }}{{ $owner = . }}{{ end }}
+  {{ end }}
 {{ end }}
 
 <!-- placeholders for null values -->
 {{ $repoName := $name }}
 {{ if and $p (reflect.IsMap $p) }}
   {{ with $p.name }}{{ $repoName = . }}{{ end }}
+  {{ with $p.owner }}{{ $owner = . }}{{ end }}
 {{ end }}
 {{ if not $repoName }}{{ $repoName = "Projet" }}{{ end }}
 
@@ -33,7 +38,11 @@
 {{ if and $p (reflect.IsMap $p) }}
   {{ with $p.stargazers_count }}{{ $stars = . }}{{ end }}
   {{ with $p.commits }}{{ $commits = . }}{{ end }}
-  {{ with $p.contributors }}{{ $contributorsCount = len . }}{{ end }}
+  {{ if isset $p "contributors_count" }}
+    {{ $contributorsCount = $p.contributors_count }}
+  {{ else }}
+    {{ with $p.contributors }}{{ $contributorsCount = len . }}{{ end }}
+  {{ end }}
 {{ end }}
 
 <!-- lang colors -->
@@ -65,7 +74,7 @@
   <div class="card-body p-4 d-flex flex-column">
     <!-- title -->
     <h5 class="card-title fw-bold mb-2">
-      <a href="https://github.com/ClubCedille/{{ $repoName }}" target="_blank" rel="noopener noreferrer" class="text-dark text-decoration-none">
+      <a href="https://github.com/{{ $owner }}/{{ $repoName }}" target="_blank" rel="noopener noreferrer" class="text-dark text-decoration-none">
         {{ $repoName }}
       </a>
     </h5>
@@ -150,7 +159,7 @@
         </span>
       </div>
       <div>
-        <a href="https://github.com/ClubCedille/{{ $repoName }}" target="_blank" rel="noopener noreferrer" class="text-dark text-decoration-none fw-bold small">
+        <a href="https://github.com/{{ $owner }}/{{ $repoName }}" target="_blank" rel="noopener noreferrer" class="text-dark text-decoration-none fw-bold small">
           Code <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
         </a>
       </div>
