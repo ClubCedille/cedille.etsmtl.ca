@@ -1,4 +1,4 @@
-commits: 185
+commits: 211
 contributors:
 - alexvegas22
 - renovate[bot]
@@ -13,12 +13,12 @@ description: Microservices permettant de router une demande d'admission vers dif
   plateformes de messagerie.
 forks: 0
 languages:
-  Dockerfile: 0.05093313066242023
-  Go: 0.9305248935374519
-  Makefile: 0.01096594404835149
-  Nix: 0.007576031751776386
+  Dockerfile: 0.048574518511700686
+  Go: 0.9337421477714628
+  Makefile: 0.010458132952898134
+  Nix: 0.007225200763938425
 name: calidum-rotae
 open_issues: 4
 owner: ClubCedille
-pulls: 15
+pulls: 0
 stargazers_count: 5
