@@ -2,60 +2,165 @@
 enable: true
 title: "Services offerts"
 subtitle: "Découvrez nos services gratuits dédiés aux clubs étudiants et organisations de l'ÉTS."
-button:
-  getInvolved: "Entrer en contact"
-  url: "/contact/"
+overview:
+  title: "Services offerts"
+  text: >
+    **Gratuit** pour les clubs scientifiques et regroupements étudiants de l'ÉTS. Concentrez-vous sur votre mission et contribuez à bâtir un avenir souverain. Créé par la communauté open-source et hébergé avec ❤️ par CEDILLE. Possible grâce au soutien de nos [partenaires](/partenaires).
 sections:
-  - title: "Hébergement"
-    subtitle: "Hébergement de sites web et applications"
-    icon: "bi bi-hdd-rack-fill"
-    iconColor: "bg-success"
+  - id: "hebergement"
+    title: "Hébergement"
+    accentColor: "#326CE5"
+    tileGradient: "linear-gradient(145deg, #1d3f91 0%, #326CE5 100%)"
+    iconImage: "images/services/icons/kubernetes.svg"
+    previewImage: "images/services/previews/hebergement.png"
+    serviceLink: "/contact/"
+    serviceLinkLabel: "Demander un hébergement"
+    serviceLinkExternal: false
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/hebergement-0V0oWdUG7Z"
-    text: >
-      Hébergement de sites web et applications
+    githubLink: "https://github.com/kubernetes"
+    alternatives:
+      - name: "Heroku"
+        icon: "images/services/alternatives/heroku.svg"
+      - name: "Vercel"
+        icon: "images/services/alternatives/vercel.svg"
+      - name: "Netlify"
+        icon: "images/services/alternatives/netlify.svg"
+      - name: "Render"
+        icon: "images/services/alternatives/render.svg"
+    highlights:
+      - "Déploiement depuis Dockerfile ou image Docker publique"
+      - "HTTPS automatique sur votre domaine ou un sous-domaine de `*.etsmtl.club`"
+      - "Orchestration haute disponibilité sur Kubernetes"
+    text: "Déploiement gratuit de sites web, API et applications conteneurisées."
     details: >
-      Que ce soit pour une simple page statique, une application web ou un service complet, nous fournissons l'infrastructure nécessaire à votre projet, gratuitement, aux clubs étudiants et aux organisations de l'ETS.
-      Pour que nous puissions déployer votre service, il suffit de nous fournir un Dockerfile ou une image Docker publique, ainsi qu'une brève description de l'application et l'URL désirée.
-  - title: "Nextcloud"
-    subtitle: "Nextcloud"
-    icon: "bi bi-cloud-fill"
-    iconColor: "bg-danger"
+      Évitez les coûts d'hébergement qui impacte vos dépenses de club. Fournissez simplement un Dockerfile ou une image Docker publique, et CEDILLE déploie votre projet sur notre infrastructure Kubernetes. Nous sommes aussi ouvert à des demandes spécifiques!
+
+  - id: "nextcloud"
+    title: "Nextcloud"
+    accentColor: "#0082C9"
+    tileGradient: "linear-gradient(145deg, #005587 0%, #0082C9 100%)"
+    iconImage: "images/services/icons/nextcloud.svg"
+    previewImage: "images/services/previews/nextcloud.webp"
     serviceLink: "https://nextcloud.etsmtl.club"
+    serviceLinkLabel: "Accéder à Nextcloud"
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/nextcloud-ReYENi6cCm"
-    text: >
-      Service de stockage et de partage de fichiers pour les clubs de l'ÉTS.
+    githubLink: "https://github.com/nextcloud"
+    alternatives:
+      - name: "Google Drive"
+        icon: "images/services/alternatives/google-drive.svg"
+      - name: "OneDrive"
+        icon: "images/services/alternatives/onedrive.svg"
+      - name: "Dropbox"
+        icon: "images/services/alternatives/dropbox.svg"
+    highlights:
+      - "Synchronisation PC, macOS, Linux et mobile"
+      - "Partage de dossiers d'équipe et liens publics"
+      - "Suite bureaucratique avec Collabora Online"
+    text: "Stockage, synchronisation et partage de fichiers."
     details: >
-      Nous mettons à disposition un service Nextcloud pour permettre aux membres des clubs de l'ÉTS de stocker, partager et synchroniser des fichiers en toute sécurité.
-      Ce service est accessible depuis le web et supporte l'intégration avec les systèmes de fichiers sur PC ou mobile.
-  - title: "Vaultwarden"
-    subtitle: "Vaultwarden"
-    icon: "bi bi-shield-lock-fill"
-    iconColor: "bg-info"
+      Centralisez les documents, plans CAO, budgets et médias de votre club dans un espace cloud privé hébergé à l'ÉTS. Collaborez en temps réel depuis le navigateur ou synchronisez vos dossiers directement sur Windows, macOS, Linux et mobile.
+
+  - id: "vaultwarden"
+    title: "Vaultwarden"
+    accentColor: "#D4D4D8"
+    tileGradient: "linear-gradient(145deg, #000000 0%, #141416 100%)"
+    iconImage: "images/services/icons/vaultwarden.svg"
+    previewImage: "images/services/previews/vaultwarden.png"
     serviceLink: "https://vaultwarden.etsmtl.club"
+    serviceLinkLabel: "Accéder à Vaultwarden"
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/vaultwarden-Nk1czv4QL6"
-    text: >
-      Gestion de mots de passe
+    githubLink: "https://github.com/dani-garcia/vaultwarden"
+    alternatives:
+      - name: "1Password"
+        icon: "images/services/alternatives/1password.svg"
+      - name: "LastPass"
+        icon: "images/services/alternatives/lastpass.svg"
+      - name: "Dashlane"
+        icon: "images/services/alternatives/dashlane.svg"
+    highlights:
+      - "Partage sécurisé des accès et collections par club"
+      - "Compatible avec les applications et extensions Bitwarden"
+      - "Générateur de mots de passe et codes 2FA (TOTP)"
+    text: "Coffre-fort chiffré pour gérer et partager les accès de votre équipe."
     details: >
-      Nous offrons un accès à Vaultwarden, une solution libre et sécurisée de gestion de mots de passe.
-      Ce service vous permet de sauvegarder vos mots de passe, générer des mots de passe sécurisés, et partager des accès en équipe.
-  - title: "Authentik"
-    subtitle: "Fournisseur d'identité"
-    icon: "bi bi-person-fill-lock"
-    iconColor: "bg-secondary"
+      Évitez les mots de passe partagés sur Discord. Sauvegardez vos identifiants, clés API et codes 2FA dans des collections partagées par équipe, entièrement compatibles avec les extensions et applications Bitwarden.
+
+  - id: "authentik"
+    title: "Authentik"
+    accentColor: "#FD4B2D"
+    tileGradient: "linear-gradient(145deg, #a62411 0%, #FD4B2D 100%)"
+    iconImage: "images/services/icons/authentik.svg"
+    previewImage: "images/services/previews/authentik.jpg"
     serviceLink: "https://auth.etsmtl.club"
+    serviceLinkLabel: "Accéder au portail SSO"
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/authentik-djlqcn1rDo"
-    text: >
-      Authentification centralisée (SSO)
+    githubLink: "https://github.com/goauthentik/authentik"
+    alternatives:
+      - name: "Okta"
+        icon: "images/services/alternatives/okta.svg"
+      - name: "Auth0"
+        icon: "images/services/alternatives/auth0.svg"
+      - name: "Microsoft Entra ID"
+        icon: "images/services/alternatives/microsoft-entra.svg"
+    highlights:
+      - "Intégré aux comptes institutionnels de l'ÉTS"
+      - "Support OIDC, SAML 2.0, OAuth2 et LDAP"
+      - "Authentification multifacteur (MFA & Passkeys)"
+    text: "Connexion unique (SSO) intégrée aux comptes institutionnels de l'ÉTS."
     details: >
-      Grâce à Authentik, nous proposons un fournisseur d'identité (SSO) permettant une authentification centralisée sur plusieurs de nos services.
-      Ce système est intégré aux comptes étudiants de l'ÉTS, ce qui vous permet de vous connecter en utilisant votre courriel et mot de passe institutionnels.
-  - title: "Outline"
-    subtitle: "Outline"
-    icon: "bi bi-file-earmark"
-    iconColor: "bg-warning"
+      Unifiez l'accès à vos outils grâce à un fournisseur d'identité moderne supportant OIDC, SAML et LDAP. Vos membres se connectent avec leur compte étudiant de l'ÉTS et gèrent leurs permissions par club depuis un seul portail.
+
+  - id: "outline"
+    title: "Outline"
+    accentColor: "#F4F4F5"
+    tileGradient: "linear-gradient(145deg, #ffffff 0%, #e5e7eb 100%)"
+    iconImage: "images/services/icons/outline.svg"
+    previewImage: "images/services/previews/outline.png"
+    serviceLink: "https://wiki.etsmtl.club"
+    serviceLinkLabel: "Explorer le wiki inter-club"
+    secondaryServiceLink: "/contact/"
+    secondaryServiceLinkLabel: "Demander un wiki privé"
+    secondaryServiceLinkExternal: false
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/outline-tS2qu2MKkB"
-    text: >
-      Base de connaissances (Wiki)
+    githubLink: "https://github.com/outline"
+    alternatives:
+      - name: "Notion"
+        icon: "images/services/alternatives/notion.svg"
+      - name: "Confluence"
+        icon: "images/services/alternatives/confluence.svg"
+      - name: "Google Docs"
+        icon: "images/services/alternatives/google-docs.svg"
+    highlights:
+      - "Édition collaborative temps réel"
+      - "Gestion des permissions et partage public"
+      - "Intégrations natives et aperçus intégrés (Figma, Miro, GitHub, API et webhooks)"
+    text: "Base de connaissances rapide et collaborative."
     details: >
-      Nous fournissons gratuitement Outline comme service wiki pour les clubs. Chaque club peut obtenir sa propre instance dédiée en suivant les démarches présentées dans la documentation. Le lien ci-dessous vous mènera vers une instance de Outline réservée à la collaboration inter-clubs et au partage de connaissances utiles à tous. Un exemple est le wiki inter-club à l'adresse https://wiki.etsmtl.club.
+      Préservez le savoir-faire de votre club avec un wiki gratuit et puissant. Chaque club peut obtenir sa propre instance dédiée, en plus de contribuez au wiki inter-clubs partagé.
+
+  - id: "forgejo"
+    title: "Forgejo"
+    accentColor: "#FF6600"
+    tileGradient: "linear-gradient(145deg, #c23b00 0%, #FF6600 100%)"
+    iconImage: "images/services/icons/forgejo.svg"
+    previewImage: "images/services/previews/forgejo.png"
+    serviceLink: "https://git.etsmtl.club"
+    serviceLinkLabel: "Accéder à Forgejo"
+    wikiLink: "https://cedille.etsmtl.club/s/services/doc/forgejo-git-2sdrdAjWmD"
+    repoLink: "https://codeberg.org/forgejo/forgejo"
+    repoLabel: "Codeberg"
+    repoIcon: "bi-git"
+    alternatives:
+      - name: "GitHub"
+        icon: "images/services/alternatives/github.svg"
+      - name: "GitLab"
+        icon: "images/services/alternatives/gitlab.svg"
+      - name: "Bitbucket"
+        icon: "images/services/alternatives/bitbucket.svg"
+    highlights:
+      - "CI/CD intégré avec Forgejo Actions et analyse SonarQube"
+      - "Authentification SSO Authentik et gestion des équipes par club"
+    text: "Forge Git libre et autohébergée."
+    details: >
+      Hébergez le code source, les tickets et les merge requests de votre club. Automatisez vos tests et déploiements avec Forgejo Actions et analysez votre code avec SonarQube.
 ---
