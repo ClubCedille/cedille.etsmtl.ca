@@ -1,4 +1,4 @@
-commits: 1648
+commits: 1652
 contributors:
 - svc-cedille-user
 - EdvinHonda
@@ -43,5 +43,5 @@ languages:
 name: cedille.etsmtl.ca
 open_issues: 2
 owner: ClubCedille
-pulls: 3
+pulls: 2
 stargazers_count: 2
