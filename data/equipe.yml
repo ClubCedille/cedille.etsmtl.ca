@@ -118,6 +118,15 @@ membres:
       url: "https://www.linkedin.com/in/thierry-dorion-3988a3211/"
     image: "images/membres/thierry.jpg"
 
+  - name: "Paul Nguyen"
+    post: "Membre"
+    social:
+      - title: github
+        url: "https://github.com/nqlp"
+      - title: linkedin
+        url: "https://www.linkedin.com/in/nqlpaul/"
+    image: "images/membres/nqlp.jpg"
+
 anciensmembres:
   - name: "Jonathan Lopez"
     post: "Ancien capitaine"
