@@ -3,7 +3,7 @@ enable: true
 title: "Propulsé par les serveurs de CEDILLE"
 subtitle: "Plus de 15 clubs scientifiques et regroupements étudiants de l'ÉTS comptent sur nos clusters pour héberger leurs sites web, wikis et applications."
 stats:
-  - number: "15+"
+  - number: "25+"
     label: "Clubs & initiatives hébergés"
     icon: "bi bi-hdd-rack-fill"
   - number: "5+"

@@ -12,45 +12,82 @@ baseURL = 'https://cedille.etsmtl.ca'
 # main menu
 [menu]
     [[menu.main]]
-        identifier = "a-propos"
-        name = "À propos"
-        url = "/a-propos/"
-        weight = 1
-    [[menu.main]]
         identifier = "services"
         name = "Services"
         url = "/services/"
+        weight = 1
+
+    [[menu.main]]
+        identifier = "activites"
+        name = "Activités"
         weight = 2
     [[menu.main]]
-        identifier = "equipe"
-        name = "Équipe"
-        url = "/equipe/"
-        weight = 3
-    [[menu.main]]
         identifier = "projets"
+        parent = "activites"
         name = "Projets"
         url = "/projets/"
-        weight = 4
+        weight = 1
+        [menu.main.params]
+            icon = "bi bi-code-slash"
+            description = "Logiciels open-source et réalisations du club"
     [[menu.main]]
         identifier = "evenements"
+        parent = "activites"
         name = "Événements"
         url = "/evenements/"
-        weight = 5
+        weight = 2
+        [menu.main.params]
+            icon = "bi bi-calendar-event"
+            description = "Ateliers, conférences et rencontres à venir"
+
+    [[menu.main]]
+        identifier = "club"
+        name = "Le club"
+        weight = 3
+    [[menu.main]]
+        identifier = "a-propos"
+        parent = "club"
+        name = "À propos"
+        url = "/a-propos/"
+        weight = 1
+        [menu.main.params]
+            icon = "bi bi-info-circle"
+            description = "Notre mission, philosophie et valeurs"
+    [[menu.main]]
+        identifier = "equipe"
+        parent = "club"
+        name = "Équipe"
+        url = "/equipe/"
+        weight = 2
+        [menu.main.params]
+            icon = "bi bi-people"
+            description = "Les membres actuels et anciens de CEDILLE"
     [[menu.main]]
         identifier = "partenaires"
+        parent = "club"
         name = "Partenaires"
         url = "/partenaires/"
-        weight = 6
+        weight = 3
+        [menu.main.params]
+            icon = "bi bi-award"
+            description = "Collaborateurs, commanditaires et soutien"
     [[menu.main]]
         identifier = "kit-media"
+        parent = "club"
         name = "Kit média"
         url = "/kit-media/"
-        weight = 7
+        weight = 4
+        [menu.main.params]
+            icon = "bi bi-palette"
+            description = "Logos officiels, couleurs et typographie"
+
     [[menu.main]]
         identifier = "contact"
         name = "Contactez-nous"
         url = "/contact/"
-        weight = 8
+        weight = 4
+        [menu.main.params]
+            cta = true
 
 [params]
     titleFollowUs = "Suivez-nous"
