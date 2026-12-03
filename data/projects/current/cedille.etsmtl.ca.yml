@@ -1,4 +1,4 @@
-commits: 1659
+commits: 1660
 contributors:
 - svc-cedille-user
 - EdvinHonda
@@ -33,13 +33,13 @@ contributors:
 description: Site web du club CEDILLE
 forks: 6
 languages:
-  CSS: 0.3015692517625654
-  Dockerfile: 0.0013576749987939435
-  HTML: 0.5978869890627907
-  JavaScript: 0.09430672428170722
-  Makefile: 0.003928298219860649
-  Nix: 0.0008959276641787445
-  Shell: 5.513401010330735e-05
+  CSS: 0.3464728976697062
+  Dockerfile: 0.0010395558932792975
+  HTML: 0.5119575312394461
+  JavaScript: 0.136793946301925
+  Makefile: 0.0030078520770010133
+  Nix: 0.0006860013508949679
+  Shell: 4.2215467747382644e-05
 name: cedille.etsmtl.ca
 open_issues: 3
 owner: ClubCedille

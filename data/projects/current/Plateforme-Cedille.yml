@@ -1,4 +1,4 @@
-commits: 1384
+commits: 1389
 contributors:
 - SonOfLope
 - Simon-Boyer
@@ -21,6 +21,7 @@ contributors:
 - github-actions[bot]
 - Endlessflow
 - GreatSymphonia
+- nqlp
 - Vianpyro
 - lamiphil
 - notpeelz
@@ -33,5 +34,5 @@ languages:
 name: Plateforme-Cedille
 open_issues: 229
 owner: ClubCedille
-pulls: 1
+pulls: 0
 stargazers_count: 11
