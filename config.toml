@@ -1,4 +1,4 @@
-languageCode = 'fr-ca'
+locale = 'fr-ca'
 defaultContentLanguage = "fr-ca"
 title = 'CEDILLE'
 theme = 'cedille'

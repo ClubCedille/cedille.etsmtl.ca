@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $address := .Site.Params.address }}
-{{ $formContact := .Site.Data.formContact }}
+{{ $formContact := hugo.Data.formContact }}
 
 <!-- leaflet css -->
 <link rel="stylesheet" href="{{ "leaflet/leaflet.css" | relURL }}" />

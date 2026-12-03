@@ -41,12 +41,12 @@
       <button type="button" class="btn btn-dark text-white rounded-lg px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 border-0 shadow-sm" id="btn-toggle-current">
         <i class="fa-solid fa-bolt text-warning"></i>
         <span>Projets en cours</span>
-        <span class="badge bg-warning text-dark rounded-pill">{{ len $.Site.Data.projects.current }}</span>
+        <span class="badge bg-warning text-dark rounded-pill">{{ len hugo.Data.projects.current }}</span>
       </button>
       <button type="button" class="btn btn-light text-muted rounded-lg px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 border-0" id="btn-toggle-archived">
         <i class="fa-solid fa-box-archive"></i>
         <span>Projets archivés</span>
-        <span class="badge bg-secondary text-white rounded-pill">{{ len $.Site.Data.projects.archived }}</span>
+        <span class="badge bg-secondary text-white rounded-pill">{{ len hugo.Data.projects.archived }}</span>
       </button>
     </div>
   </div>
@@ -56,7 +56,7 @@
     <!-- active projects -->
     <div id="section-current" class="d-block">
       <div class="row g-4">
-        {{ range $name, $val := $.Site.Data.projects.current }}
+        {{ range $name, $val := hugo.Data.projects.current }}
           <div class="col-12 col-md-6 col-lg-4">
             {{ partial "project_card" (dict "name" $name "project" $val "status" "current") }}
           </div>
@@ -67,7 +67,7 @@
     <!-- archived projects -->
     <div id="section-archived" class="d-none">
       <div class="row g-4">
-        {{ range $name, $val := $.Site.Data.projects.archived }}
+        {{ range $name, $val := hugo.Data.projects.archived }}
           <div class="col-12 col-md-6 col-lg-4">
             {{ partial "project_card" (dict "name" $name "project" $val "status" "archived") }}
           </div>

@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ with $.Site.Data.partenaires }}
+{{ with hugo.Data.partenaires }}
 {{ $pdf := resources.Get "/documents/plan-partenariat.pdf"}}
 
 <div class="partenaires-section my-5">
@@ -34,7 +34,7 @@
     <!-- sponsors -->
     {{ range $tier := .tiers }}
       {{ $tierPartners := slice }}
-      {{ range $.Site.Data.partenaires.partnerships }}
+      {{ range hugo.Data.partenaires.partnerships }}
         {{ if eq .tier $tier.id }}
           {{ $tierPartners = $tierPartners | append . }}
         {{ end }}
@@ -97,7 +97,7 @@
           </a>
           {{ with $pdf }}
           <a href="{{ .Permalink }}" target="_blank" rel="noopener noreferrer" class="btn btn-warning px-5 py-2 fw-bold">
-            <i class="fa-solid fa-file-pdf me-2"></i>{{ $.Site.Data.partenaires.partnerLink.buttonFormulas }}
+            <i class="fa-solid fa-file-pdf me-2"></i>{{ hugo.Data.partenaires.partnerLink.buttonFormulas }}
           </a>
           {{ end }}
         </div>

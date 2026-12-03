@@ -1,4 +1,4 @@
-{{ with .Site.Data.aboutUs }}
+{{ with hugo.Data.aboutUs }}
 {{ if .enable }}
 
 {{ partial "page-header.html" (dict "title" .title "subtitle" .subtitle) }}
