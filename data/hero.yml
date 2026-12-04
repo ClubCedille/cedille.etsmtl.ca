@@ -4,7 +4,7 @@ logoCedille: "images/cedille-new-logo.png"
 content: 
   title:
     fr-ca: "Faire le pont entre l'éducation et l'industrie"
-    en: "Bringing education and industry together"
+    en: "Bridging the gap between education and industry"
   subtitle:
     fr-ca: "Contribuez à des logicielles open-source, orchestrez des clusters Kubernetes en production et développez des compétences concrètes en DevOps et SRE au sein d'une communauté étudiante passionnée."
     en: "Contribute to open-source software, run production Kubernetes clusters, and build practical skills in DevOps and SRE alongside fellow students."
