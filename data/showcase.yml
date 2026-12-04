@@ -124,7 +124,7 @@ callout:
     en: "Does your club need hosting or cloud tools?"
   description:
     fr-ca: "En tant que club scientifique à l’ÉTS, vous avez accès <strong class=\"text-white\">gratuitement</strong> aux services offerts par CEDILLE. Ceux-ci incluent notamment l’hébergement sur notre infrastructure à l'ÉTS ainsi qu'une multitude d’alternatives à des outils comme Notion et Google Drive. Si vous avez un besoin particulier, n’hésitez pas à nous en faire part sur Discord ou par courriel!"
-    en: "ÉTS science clubs get <strong class=\"text-white\">free</strong> access to CEDILLE services, including hosting on our ÉTS infrastructure and alternatives to tools like Notion and Google Drive. If you have a specific need, reach out on Discord or by email."
+    en: "Scientific clubs at ÉTS get <strong class=\"text-white\">free</strong> access to our services, this includes hosting services on our infrastructure at ÉTS and alternatives to tools such as Notion and Google Drive. If you have a specific need, reach out on Discord or by email."
   button:
     text:
       fr-ca: "Explorer nos services"
