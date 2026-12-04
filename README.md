@@ -1,6 +1,6 @@
 # Site web du club CEDILLE
 
-[![Argo CD status](https://argocd.etsmtl.club/api/badge?name=cedille-shared&showAppName=true)](https://argocd.etsmtl.club/applications/cedille-shared) [![Gatus status](https://status.cedille.club/api/v1/endpoints/production_cedille-etsmtl-ca/health/badge.svg)](https://status.cedille.club/)
+[![Argo CD status](https://argocd.etsmtl.club/api/badge?name=cedille-shared&showAppName=true)](https://argocd.etsmtl.club/applications/cedille-shared) [![Gatus status](https://status.cedille.club/api/v1/endpoints/production_cedille-etsmtl-ca/health/badge.svg)](https://status.cedille.club/) [![Gatus status](https://status.cedille.club/api/v1/endpoints/production_cedille-etsmtl-ca/health/badge.svg)](https://status.cedille.club/) [![Uptime 30d](https://status.cedille.club/api/v1/endpoints/production_cedille-etsmtl-ca/uptimes/30d/badge.svg)](https://status.cedille.club/)
 
 Presenting [CEDILLE](https://cedille.etsmtl.ca/) Homepage v2.0, generated with Hugo and a theme designed from scratch.
 # Getting started
