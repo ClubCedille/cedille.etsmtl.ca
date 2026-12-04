@@ -427,21 +427,6 @@
     max-width: 58ch;
 }
 
-.stage-panel.is-active {
-    animation: stagePanelIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes stagePanelIn {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 .stage-title-row {
     display: flex;
     align-items: center;
@@ -961,7 +946,6 @@
     .stage-dock-controls,
     .stage-tile-frame,
     .stage-tile-icon,
-    .stage-panel.is-active,
     .stage-details-collapse,
     .stage-details-chevron,
     .stage-btn,

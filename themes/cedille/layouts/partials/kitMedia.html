@@ -1,4 +1,4 @@
-{{ with .Site.Data.kitMedia }}
+{{ with hugo.Data.kitMedia }}
 {{ if .enable }}
 
 {{ partial "page-header.html" (dict "title" .title "subtitle" .subtitle) }}

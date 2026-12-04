@@ -1,4 +1,4 @@
-{{ with .Site.Data.services }}
+{{ with hugo.Data.services }}
 {{ if .enable }}
 {{ $services := .sections }}
 {{ $total := len $services }}
