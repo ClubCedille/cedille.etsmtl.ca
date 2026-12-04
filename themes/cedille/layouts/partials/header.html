@@ -1,54 +1,121 @@
-<header>
-  <nav class="navbar navbar-expand-xl py-3">
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg cedille-navbar" aria-label="Navigation principale">
     <div class="container">
-      {{ if not .IsHome }}
-      <div class="shell-prompt">
-        <a class="navbar-brand" href="{{ relref . "/" }}">
-          {{ .Site.Title | upper }}
-        </a>
-        <span contenteditable="true" id="editable-underscore" role="textbox" aria-label="Terminal CEDILLE"
-          aria-multiline="false" spellcheck="false"></span>
+      <div class="shell-wrapper">
+        <div class="shell-prompt" title="Terminal interactif CEDILLE — tapez help">
+          <a class="navbar-brand" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+            {{ .Site.Title | upper }}
+          </a>
+          <span class="shell-chevron" aria-hidden="true">&gt;</span>
+          <span class="shell-field">
+            <input
+              type="text"
+              id="shell-input"
+              class="shell-input"
+              aria-label="Terminal CEDILLE (tapez help)"
+              placeholder="help"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+            >
+            <span class="shell-cursor" aria-hidden="true"></span>
+          </span>
+        </div>
+        <div class="shell-output">
+          <div id="responseId" class="shell-status" aria-live="polite" hidden></div>
+        </div>
       </div>
-      <span id="responseId" class="shell-status" aria-live="polite" hidden></span>
-      <span id="loading" class="shell-status" role="status" hidden>processing...</span>
-      {{ end }}
-      <button class="navbar-toggler ms-auto collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
         <span class="toggler-icon top-bar"></span>
         <span class="toggler-icon middle-bar"></span>
         <span class="toggler-icon bottom-bar"></span>
       </button>
-      <div class="navbar-collapse collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto align-items-center">
-          {{ $current := .}}
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        {{ $current := . }}
+        {{ $currentPath := strings.TrimSuffix "/" $current.RelPermalink }}
+        {{ $ctaItem := false }}
+
+        <ul class="navbar-nav ms-auto align-items-lg-center cedille-nav-list">
           {{ range .Site.Menus.main }}
-          {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
-          {{ $active = or $active (eq .Name $current.Title) }}
-          {{ $active = or $active (and (eq .Name "À propos") (eq $current.Section "a-propos")) }}
-          {{ $active = or $active (and (eq .Name "Équipe") (eq $current.Section "equipe")) }}
-          {{ $active = or $active (and (eq .Name "Projets") ( eq $current.Section "projets")) }}
-          {{ $active = or $active (and (eq .Name "Événements") ( eq $current.Section "evenements")) }}
-          {{ $active = or $active (and (eq .Name "Partenaires") (eq $current.Section "partenaires")) }}
-          {{ $active = or $active (and (eq .Name "Joignez l'équipe") (eq $current.Section "contact")) }}
-          <li class="{{ if $current.IsMenuCurrent "main" . }}active{{ end }} nav-item">
-            {{ if eq .Name "Contactez-nous" }}
-            <a class="link-navbar btn p-1 ms-3 {{ if $active }}active{{ end }} nav-item" href="{{ .URL | relURL }}">
-              {{ .Name }}
-            </a>
+            {{ if .Params.cta }}
+              {{ $ctaItem = . }}
+            {{ else if .HasChildren }}
+              {{ $sectionActive := false }}
+              {{ range .Children }}
+                {{ $childPath := strings.TrimSuffix "/" (.URL | relURL) }}
+                {{ $isChildActive := or ($current.IsMenuCurrent "main" .) (and (ne $childPath "") (eq $currentPath $childPath)) (and (ne $current.Section "") (eq $current.Section .Identifier)) }}
+                {{ if $isChildActive }}
+                  {{ $sectionActive = true }}
+                {{ end }}
+              {{ end }}
+
+              <li class="nav-item dropdown cedille-dropdown">
+                <button class="nav-link cedille-nav-link dropdown-toggle{{ if $sectionActive }} active{{ end }}"
+                  type="button" id="nav-section-{{ .Identifier }}" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <span>{{ .Name }}</span>
+                  <i class="bi bi-chevron-down cedille-chevron" aria-hidden="true"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-lg-end cedille-dropdown-menu"
+                  aria-labelledby="nav-section-{{ .Identifier }}">
+                  {{ range .Children }}
+                    {{ $childPath := strings.TrimSuffix "/" (.URL | relURL) }}
+                    {{ $childActive := or ($current.IsMenuCurrent "main" .) (and (ne $childPath "") (eq $currentPath $childPath)) (and (ne $current.Section "") (eq $current.Section .Identifier)) }}
+                    <li>
+                      <a class="dropdown-item cedille-dropdown-item{{ if $childActive }} active{{ end }}"
+                        href="{{ .URL | relURL }}"{{ if $childActive }} aria-current="page"{{ end }}>
+                        {{ with .Params.icon }}
+                        <span class="cedille-dropdown-icon" aria-hidden="true">
+                          <i class="{{ . }}"></i>
+                        </span>
+                        {{ end }}
+                        <span class="cedille-dropdown-copy">
+                          <span class="cedille-dropdown-title">
+                            {{ .Name }}
+                            {{ if $childActive }}<span class="cedille-active-dot" aria-hidden="true"></span>{{ end }}
+                          </span>
+                          {{ with .Params.description }}
+                          <span class="cedille-dropdown-desc">{{ . }}</span>
+                          {{ end }}
+                        </span>
+                      </a>
+                    </li>
+                  {{ end }}
+                </ul>
+              </li>
             {{ else }}
-            <a class="{{ if $active }}active{{ end }} nav-item" href="{{ .URL | relURL }}">
-              {{ .Name }}
-            </a>
+              {{ $itemPath := strings.TrimSuffix "/" (.URL | relURL) }}
+              {{ $active := or ($current.IsMenuCurrent "main" .) (and (ne $itemPath "") (eq $currentPath $itemPath)) (and (ne $current.Section "") (eq $current.Section .Identifier)) }}
+              <li class="nav-item">
+                <a class="nav-link cedille-nav-link{{ if $active }} active{{ end }}"
+                  href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>
+                  {{ .Name }}
+                </a>
+              </li>
             {{ end }}
-          </li>
           {{ end }}
         </ul>
+
+        {{ with $ctaItem }}
+          {{ $ctaPath := strings.TrimSuffix "/" (.URL | relURL) }}
+          {{ $ctaActive := or ($current.IsMenuCurrent "main" .) (and (ne $ctaPath "") (eq $currentPath $ctaPath)) (and (ne $current.Section "") (eq $current.Section .Identifier)) }}
+          <div class="cedille-nav-divider d-none d-lg-block" aria-hidden="true"></div>
+          <div class="cedille-nav-actions">
+            <a class="btn btn-warning cedille-nav-cta{{ if $ctaActive }} active{{ end }}"
+              href="{{ .URL | relURL }}"{{ if $ctaActive }} aria-current="page"{{ end }}>
+              <span>{{ .Name }}</span>
+              <i class="bi bi-arrow-right cedille-cta-arrow" aria-hidden="true"></i>
+            </a>
+          </div>
+        {{ end }}
       </div>
     </div>
   </nav>
 </header>
 
-{{ if not .IsHome }}
-  {{ $shellJS := resources.Get "js/shell-handler.js" | resources.Minify | resources.Fingerprint }}
-  <script src="{{ $shellJS.RelPermalink }}" defer></script>
-{{ end }}
+{{ $shellJS := resources.Get "js/shell-handler.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $shellJS.RelPermalink }}" defer></script>

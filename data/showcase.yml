@@ -9,8 +9,8 @@ stats:
   - number: "5+"
     label: "Services cloud en libre-service"
     icon: "bi bi-cloud-check-fill"
-  - number: "0$"
-    label: "Gratuit pour les clubs de l'ÉTS"
+  - number: "GRATUIT"
+    label: "Pour les clubs de l'ÉTS"
     icon: "bi bi-bag-heart"
   - number: "10+"
     label: "Années d'impact à l'ÉTS"
@@ -104,4 +104,11 @@ logos:
   - image: /images/sitesHeberges/fraternite.png
     url: "https://commande.fraternitedupiranha.com/"
     alt: "Fraternité du Piranha"
+callout:
+  title: "Vous êtes un club en besoin d'hébergement ou d'outils cloud?"
+  description: "En tant que club scientifique à l’ÉTS, vous avez accès <strong class='text-white'>gratuitement</strong> aux services offerts par CEDILLE. Ceux-ci incluent notamment l’hébergement sur notre infrastructure à l'ÉTS ainsi qu'une multitude d’alternatives à des outils comme Notion et Google Drive. Si vous avez un besoin particulier, n’hésitez pas à nous en faire part sur Discord ou par courriel!"
+  button:
+    text: "Explorer nos services"
+    url: "/services/"
+    icon: "bi bi-cloud-check-fill"
 ---

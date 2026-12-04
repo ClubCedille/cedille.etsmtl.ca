@@ -1,9 +1,9 @@
-FROM floryn90/hugo:0.136.5
+FROM floryn90/hugo:0.170.0
 
 EXPOSE 3000
 
 WORKDIR /src
 
-COPY . .
+COPY --chown=hugo:hugo . .
 
 ENTRYPOINT [ "hugo", "server","--disableFastRender", "--bind", "0.0.0.0", "-p", "3000"]

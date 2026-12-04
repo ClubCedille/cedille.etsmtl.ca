@@ -1,5 +1,7 @@
 # Site web du club CEDILLE
 
+[![Argo CD status](https://argocd.etsmtl.club/api/badge?name=cedille-shared&showAppName=true)](https://argocd.etsmtl.club/applications/cedille-shared)
+
 Presenting [CEDILLE](https://cedille.etsmtl.ca/) Homepage v2.0, generated with Hugo and a theme designed from scratch.
 # Getting started
 

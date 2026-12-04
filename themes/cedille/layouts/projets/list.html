@@ -9,8 +9,8 @@
         Infrastructure cloud-native, microservices et logiciels libres conçus et maintenus par les membres de CEDILLE.
       </p>
       <p class="fs-6 text-muted">
-        CEDILLE utilise principalement Github pour ses projets. Néanmoins, nous hébergeons certains repos
-        sur notre instance <a href="https://git.etsmtl.club">Forgejo</a> pour mieux adhérer à notre philosophie.
+        CEDILLE utilise principalement <a href="https://github.com/ClubCedille">GitHub</a> pour ses projets. Néanmoins, nous hébergeons certains repos
+        sur notre <a href="https://git.etsmtl.club">Forgejo</a> pour mieux adhérer à notre <a href="/a-propos/">philosophie</a>
       </p>
     </div>
   </div>
@@ -37,16 +37,16 @@
     </div>
 
     <!-- title -->
-    <div class="p-1 bg-white rounded-lg shadow-sm border d-inline-flex gap-1 text-nowrap" id="projects-toggle-container">
+    <div class="p-1 bg-white rounded-lg shadow-sm border d-inline-flex gap-1" id="projects-toggle-container">
       <button type="button" class="btn btn-dark text-white rounded-lg px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 border-0 shadow-sm" id="btn-toggle-current">
         <i class="fa-solid fa-bolt text-warning"></i>
         <span>Projets en cours</span>
-        <span class="badge bg-warning text-dark rounded-pill">{{ len $.Site.Data.projects.current }}</span>
+        <span class="badge bg-warning text-dark rounded-pill">{{ len hugo.Data.projects.current }}</span>
       </button>
       <button type="button" class="btn btn-light text-muted rounded-lg px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 border-0" id="btn-toggle-archived">
         <i class="fa-solid fa-box-archive"></i>
         <span>Projets archivés</span>
-        <span class="badge bg-secondary text-white rounded-pill">{{ len $.Site.Data.projects.archived }}</span>
+        <span class="badge bg-secondary text-white rounded-pill">{{ len hugo.Data.projects.archived }}</span>
       </button>
     </div>
   </div>
@@ -59,7 +59,7 @@
     <!-- active projects -->
     <div id="section-current" class="d-block">
       <div class="row g-4">
-        {{ range $repo := $.Site.Data.projects.current }}
+        {{ range $name, $val := hugo.Data.projects.current }}
           <div class="col-12 col-md-6 col-lg-4">
             {{ partial "project_card" (dict "name" $repo "owner" $owner "project" (index $statsMap $repo) "status" "current") }}
           </div>
@@ -70,7 +70,7 @@
     <!-- archived projects -->
     <div id="section-archived" class="d-none">
       <div class="row g-4">
-        {{ range $repo := $.Site.Data.projects.archived }}
+        {{ range $name, $val := hugo.Data.projects.archived }}
           <div class="col-12 col-md-6 col-lg-4">
             {{ partial "project_card" (dict "name" $repo "owner" $owner "project" (index $statsMap $repo) "status" "archived") }}
           </div>
@@ -86,7 +86,7 @@
           <div class="mb-3 text-warning fs-1">
             <i class="fa-solid fa-code-fork fa-xl"></i>
           </div>
-          <h4 class="fw-bold mb-2">Vous voulez contribuer à CEDILLE?</h4>
+          <h4 class="fw-bold mb-2">Vous souhaitez contribuer à CEDILLE?</h4>
           <p class="text-muted mx-auto mb-4" style="max-width: 620px;">
             CEDILLE développe activement des projets open-source d'infrastructure, de cloud et d'automatisation. Rejoignez l'équipe et venez contribuer!
           </p>

@@ -1,4 +1,4 @@
-{{ with .Site.Data.hero }}
+{{ with hugo.Data.hero }}
 {{ if .enable }}
 <section class="py-5 text-white position-relative" style="background-color: #080808;">
     <div class="container py-lg-4">
@@ -23,10 +23,10 @@
                         <span>Discord</span>
                     </a>
                     {{ end }}
-                    <!-- project link -->
+                    <!-- projects link -->
                     {{ with .buttons.projects }}
                     <a href="{{ .url | relURL }}" class="btn btn-warning btn-lg fw-bold px-4 d-inline-flex align-items-center shadow-sm">
-                        <span>{{ .text | default "Découvrir nos projets" }}</span>
+                        <span>{{ .text }}</span>
                         <i class="bi bi-arrow-right ms-2"></i>
                     </a>
                     {{ end }}

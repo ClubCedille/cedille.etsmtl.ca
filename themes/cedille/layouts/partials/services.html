@@ -1,81 +1,333 @@
-{{ with .Site.Data.services }}
+{{ with hugo.Data.services }}
 {{ if .enable }}
-{{ partial "page-header.html" (dict "title" .title "subtitle" .subtitle) }}
-<div class="row mt-4">
-  {{/*  <!-- Sidebar section -->
-  <div class="sidebar col-2">
-    <nav class="sticky-top text-end py-2">
-      <h6 class="mb-2"><b>{{ .title }}</b></h6>
-      <ul class="list-unstyled list">
-        {{ range .sections }}
-        <li class="mb-1"><a href="#{{ .title }}">{{ .title }}</a></li>
-        {{ end }}
-      </ul>
-    </nav>
-  </div>
-  <!-- end sidebar section -->
-  */}}
+{{ $services := .sections }}
+{{ $total := len $services }}
+{{ $first := index $services 0 }}
+{{ $overview := .overview }}
 
-  <div class="container my-4">
-    <div class="row">
-      {{ range .sections }}
-      <div class="col-md-6 mb-4">
-        <div class="card shadow-sm h-100"  >
-          <div class="card-body" style="display: flex; flex-direction:column;justify-content: space-between">
-            <div class="d-flex align-items-start mb-3">
-              <i class="icon-circle {{ .icon }} {{.iconColor}}"></i>
-              <div>
-                <h4 class="card-title"><b>{{ .title }}</b></h4>
-		<h6 class="card-text">{{ .text }}</h6>
-	      </div>
-	    </div>
-            <p class="text-justify">{{ .details }}</p>
-
-	    <!-- Service link -->
-	    <div class="row w-30" style="display: flex; justify-content: space-between">
-	      <div class="pt-3 border-top d-flex flex-wrap gap-2">
-	      </div>
-	      {{ if .serviceLink }}
-	      <a href="{{ .serviceLink }}" target="_blank" rel="noopener noreferrer"
-		 class="btn btn-primary btn-sm d-inline-flex align-items-center">
-		<i class="bi bi-box-arrow-up-right me-2"></i>
-		Accéder au service
-	      </a>
-	      {{ end }}
-	      {{ if .wikiLink }}
-	      <!-- Wiki/documentation link -->
-	      <a href="{{ .wikiLink }}" target="_blank" rel="noopener noreferrer"
-		 class="btn btn-sm d-inline-flex align-items-center">
-		<i class="bi bi-book me-2"></i>
-		Documentation
-	      </a>
-	      {{ end }}
-
-	    </div>
-	  </div>
-	</div>
-      </div>
+<section
+  class="services-stage is-overview"
+  data-services-stage
+  style="--service-accent: #FFA500;"
+  aria-label="{{ .title }}"
+>
+  <!-- Full-bleed crossfading preview backdrops -->
+  <div class="stage-backdrops" aria-hidden="true">
+    {{ range $index, $svc := $services }}
+    <div
+      class="stage-backdrop"
+      data-stage-backdrop="{{ $svc.id }}"
+      {{ printf `style="--backdrop-accent: %s;"` ($svc.accentColor | default "#FFA500") | safeHTMLAttr }}
+    >
+      {{ if $svc.previewImage }}
+      <img
+        src="{{ $svc.previewImage | relURL }}"
+        alt=""
+        class="stage-backdrop-img"
+        loading="lazy"
+        decoding="async"
+      >
       {{ end }}
+      <div class="stage-backdrop-glow"></div>
     </div>
+    {{ end }}
+    <div class="stage-scrim"></div>
   </div>
 
-  <!-- Contact Section -->
-  <div class="mt-5 text-center">
-    <div class="p-5 rounded-3 text-white" style="background: linear-gradient(to right, orange, orangered);">
-      <h2 class="fs-4 fw-bold mb-3">
-	Prêt à utiliser nos services ?
-      </h2>
-      <p class="text-light mb-4 mx-auto" style="max-width: 40rem;">
-	Contactez-nous pour commencer à utiliser nos services gratuits ou pour obtenir plus d'informations.
-      </p>
-      <a href="{{ .button.url }}" class="btn contact-btn">
-	<i class="bi bi-envelope-fill me-2"></i>
-	{{ .button.getInvolved }}
-      </a>
+  <!-- Foreground interactive shell -->
+  <div class="stage-shell">
+    <!-- Top horizontal icon rail -->
+    <div class="stage-topbar">
+      <div class="container">
+        <div class="stage-dock-wrap">
+          <div
+            class="stage-dock"
+            role="tablist"
+            aria-label="Choisir un service open source"
+            data-stage-dock
+          >
+            {{ range $index, $svc := $services }}
+            <button
+              type="button"
+              class="stage-tile-btn"
+              role="tab"
+              id="tab-{{ $svc.id }}"
+              aria-selected="false"
+              aria-controls="panel-{{ $svc.id }}"
+              tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}"
+              data-stage-tile="{{ $svc.id }}"
+              data-service-index="{{ $index }}"
+              data-service-accent="{{ $svc.accentColor | default "#FFA500" }}"
+              {{ printf `style="--tile-accent: %s; --tile-bg: %s;"` ($svc.accentColor | default "#FFA500") ($svc.tileGradient | default "linear-gradient(145deg, #1f2937 0%, #111827 100%)") | safeHTMLAttr }}
+            >
+              <span class="stage-tile-frame">
+                {{ if $svc.iconImage }}
+                <img
+                  src="{{ $svc.iconImage | relURL }}"
+                  alt=""
+                  class="stage-tile-icon"
+                  width="48"
+                  height="48"
+                >
+                {{ else if $svc.icon }}
+                <i class="{{ $svc.icon }} stage-tile-fallback-icon" aria-hidden="true"></i>
+                {{ end }}
+              </span>
+              <span class="stage-tile-label">{{ $svc.title }}</span>
+            </button>
+            {{ end }}
+          </div>
+
+          <div class="stage-dock-controls d-none d-md-flex">
+            <span class="stage-kbd-hint d-none d-lg-inline-flex" aria-hidden="true">
+              <kbd>←</kbd><kbd>→</kbd> naviguer
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center-left Hero Details -->
+    <div class="stage-main">
+      <div class="container">
+        <!-- Default / Unselected Overview Panel -->
+        <article
+          class="stage-panel stage-panel-overview is-active"
+          id="panel-overview"
+          data-stage-panel="overview"
+          aria-label="Vue d'ensemble des services"
+        >
+          <h2 class="stage-title">{{ $overview.title | default .title }}</h2>
+          <p class="stage-overview-text">{{ $overview.text | markdownify }}</p>
+        </article>
+
+        {{ range $index, $svc := $services }}
+        <article
+          class="stage-panel"
+          role="tabpanel"
+          id="panel-{{ $svc.id }}"
+          aria-labelledby="tab-{{ $svc.id }}"
+          data-stage-panel="{{ $svc.id }}"
+          hidden
+        >
+          <!-- Title & Tagline -->
+          <div class="stage-title-row">
+            {{ if $svc.iconImage }}
+            <span
+              class="stage-title-logo"
+              {{ printf `style="--tile-bg: %s; --tile-accent: %s;"` ($svc.tileGradient | default "linear-gradient(145deg, #000000 0%, #141416 100%)") ($svc.accentColor | default "#FFA500") | safeHTMLAttr }}
+              aria-hidden="true"
+            >
+              <img
+                src="{{ $svc.iconImage | relURL }}"
+                alt=""
+                class="stage-title-logo-img"
+                width="36"
+                height="36"
+              >
+            </span>
+            {{ end }}
+            <h2 class="stage-title">{{ $svc.title }}</h2>
+          </div>
+          <p class="stage-tagline">{{ $svc.text }}</p>
+
+          <!-- Primary Access Actions -->
+          {{ if or $svc.serviceLink $svc.secondaryServiceLink }}
+          <div class="stage-actions">
+            {{ if $svc.serviceLink }}
+            {{ $isExternal := ne $svc.serviceLinkExternal false }}
+            <a
+              href="{{ if $isExternal }}{{ $svc.serviceLink }}{{ else }}{{ $svc.serviceLink | relURL }}{{ end }}"
+              {{ if $isExternal }}target="_blank" rel="noopener noreferrer"{{ end }}
+              class="stage-btn stage-btn-primary"
+            >
+              <span>{{ $svc.serviceLinkLabel }}</span>
+              <i class="bi {{ if $isExternal }}bi-box-arrow-up-right{{ else }}bi-arrow-right{{ end }}" aria-hidden="true"></i>
+            </a>
+            {{ end }}
+
+            {{ if $svc.secondaryServiceLink }}
+            {{ $isSecondaryExternal := ne $svc.secondaryServiceLinkExternal false }}
+            <a
+              href="{{ if $isSecondaryExternal }}{{ $svc.secondaryServiceLink }}{{ else }}{{ $svc.secondaryServiceLink | relURL }}{{ end }}"
+              {{ if $isSecondaryExternal }}target="_blank" rel="noopener noreferrer"{{ end }}
+              class="stage-btn stage-btn-glass"
+            >
+              <span>{{ $svc.secondaryServiceLinkLabel }}</span>
+              <i class="bi {{ if $isSecondaryExternal }}bi-box-arrow-up-right{{ else }}bi-arrow-right{{ end }}" aria-hidden="true"></i>
+            </a>
+            {{ end }}
+          </div>
+          {{ end }}
+
+
+          <!-- Collapsible Details, Highlights & Links -->
+          {{ $repoLink := $svc.repoLink | default $svc.githubLink }}
+          {{ if or $svc.details $svc.highlights $svc.wikiLink $repoLink }}
+          <div class="stage-details-block" data-stage-details>
+            <button
+              type="button"
+              class="stage-details-toggle"
+              data-stage-details-toggle
+              aria-expanded="false"
+              aria-controls="stage-details-{{ $svc.id }}"
+            >
+              <span
+                data-stage-details-label
+                data-label-closed="Plus de détails"
+                data-label-open="Masquer les détails"
+              >Plus de détails</span>
+              <i class="bi bi-chevron-down stage-details-chevron" aria-hidden="true"></i>
+            </button>
+
+            <div
+              id="stage-details-{{ $svc.id }}"
+              class="stage-details-collapse"
+              data-stage-details-content
+              aria-hidden="true"
+              inert
+            >
+              <div class="stage-details-inner">
+                <div class="stage-details-content">
+
+                  <!-- Propretary Alternatives Showcase -->
+                  {{ with $svc.alternatives }}
+                  <div class="stage-alternatives" aria-label="Alternatives propriétaires remplacées">
+                    <span class="stage-alternatives-label">
+                      <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+                      <span>Alternative libre à</span>
+                    </span>
+                    <ul class="stage-alternatives-list">
+                      {{ range . }}
+                      <li class="stage-alternative-pill">
+                        {{ if reflect.IsMap . }}
+                          {{ with .icon }}
+                          <img
+                            src="{{ . | relURL }}"
+                            alt=""
+                            class="stage-alternative-icon"
+                            width="16"
+                            height="16"
+                            loading="lazy"
+                            aria-hidden="true"
+                          >
+                          {{ end }}
+                          <span>{{ .name }}</span>
+                        {{ else }}
+                          <span>{{ . }}</span>
+                        {{ end }}
+                      </li>
+                      {{ end }}
+                    </ul>
+                  </div>
+                  {{ end }}
+
+                  {{ with $svc.details }}
+                  <p class="stage-description">{{ . }}</p>
+                  {{ end }}
+
+                  {{ with $svc.highlights }}
+                  <ul class="stage-highlights">
+                    {{ range . }}
+                    <li>
+                      <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                      <span>{{ . | markdownify }}</span>
+                    </li>
+                    {{ end }}
+                  </ul>
+                  {{ end }}
+
+                  {{ if or $svc.wikiLink $repoLink }}
+                  <div class="stage-actions stage-actions-secondary">
+                    {{ if $svc.wikiLink }}
+                    <a
+                      href="{{ $svc.wikiLink }}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="stage-btn stage-btn-glass"
+                    >
+                      <i class="bi bi-book" aria-hidden="true"></i>
+                      <span>Documentation</span>
+                    </a>
+                    {{ end }}
+
+                    {{ if $repoLink }}
+                    {{ $repoLabel := $svc.repoLabel | default "GitHub" }}
+                    {{ $repoIcon := $svc.repoIcon | default "bi-github" }}
+                    <a
+                      href="{{ $repoLink }}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="stage-btn stage-btn-glass"
+                      aria-label="Dépôt {{ $repoLabel }} de {{ $svc.title }}"
+                    >
+                      <i class="bi {{ $repoIcon }}" aria-hidden="true"></i>
+                      <span>{{ $repoLabel }}</span>
+                    </a>
+                    {{ end }}
+                  </div>
+                  {{ end }}
+                </div>
+              </div>
+            </div>
+          </div>
+          {{ end }}
+        </article>
+        {{ end }}
+      </div>
+    </div>
+
+    <!-- Bottom Progress Bar & Next Service Teaser -->
+    <div class="stage-bottombar">
+      <div class="container">
+        <div class="stage-bottombar-inner">
+          <div class="stage-progress-group">
+            <span class="stage-counter" data-stage-counter>
+              &mdash; <span class="stage-counter-sep">/</span> {{ printf "%02d" $total }}
+            </span>
+            <div class="stage-dots" role="presentation">
+              {{ range $index, $svc := $services }}
+              <button
+                type="button"
+                class="stage-dot"
+                data-stage-dot="{{ $svc.id }}"
+                data-service-index="{{ $index }}"
+                aria-label="Afficher {{ $svc.title }}"
+              ></button>
+              {{ end }}
+            </div>
+            <button
+              type="button"
+              class="stage-clear-btn"
+              data-stage-clear
+              hidden
+            >
+              <i class="bi bi-grid" aria-hidden="true"></i>
+              <span>Vue d'ensemble</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="stage-next-teaser"
+            data-stage-next
+            aria-label="Explorer le premier service"
+          >
+            <span
+              class="stage-next-eyebrow"
+              data-stage-next-eyebrow
+              data-label-overview="Découvrir"
+              data-label-selected="Service suivant"
+            >Découvrir</span>
+            <span class="stage-next-name" data-stage-next-name>
+              {{- $first.title -}}
+            </span>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
-
-  <!-- end aside section -->
-</div>
+</section>
 {{ end }}
 {{ end }}
