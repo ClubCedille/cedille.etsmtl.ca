@@ -1,23 +1,23 @@
-commits: 254
+commits: 259
 contributors:
 - SonOfLope
 - EdvinHonda
 - ClubSynapsETS
 - Jackdamiel
-- renovate[bot]
 - alexvegas22
+- renovate[bot]
 - Maerakk
 description: Site web du club SynapsÉTS
 forks: 1
 languages:
-  CSS: 0.007998027101396604
-  Dockerfile: 0.0005217797622137999
-  HTML: 0.06348580032189398
-  JavaScript: 0.036659571154145684
-  Makefile: 0.0005373552775037641
-  SCSS: 0.8907974663828462
+  CSS: 0.00799827625594484
+  Dockerfile: 0.0005243920167805446
+  HTML: 0.06346441403086125
+  JavaScript: 0.036660713173142824
+  Makefile: 0.0005373720171959046
+  SCSS: 0.8908148325060746
 name: synapsets.etsmtl.ca
 open_issues: 1
 owner: ClubCedille
-pulls: 2
+pulls: 0
 stargazers_count: 3
