@@ -2,7 +2,7 @@ FROM floryn90/hugo:0.170.0 AS build
 
 WORKDIR /src
 
-COPY . .
+COPY --chown=hugo:hugo . .
 
 RUN hugo
 
