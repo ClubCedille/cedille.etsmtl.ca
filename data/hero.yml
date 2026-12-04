@@ -7,7 +7,7 @@ content:
     en: "Bridging the gap between education and industry"
   subtitle:
     fr-ca: "Contribuez à des logicielles open-source, orchestrez des clusters Kubernetes en production et développez des compétences concrètes en DevOps et SRE au sein d'une communauté étudiante passionnée."
-    en: "Contribute to open-source software, run production Kubernetes clusters, and build practical skills in DevOps and SRE alongside fellow students."
+    en: "Contribute to open-source software, orchestrate production Kubernetes clusters, and build hands-on DevOps and SRE skills within a passionate student community."
 buttons:
   projects:
     text:
