@@ -53,12 +53,15 @@
 
   <!-- projects -->
   <div id="projects-sections">
+    {{ $statsMap := $.Site.Data.projects_stats | default dict }}
+    {{ $owner := $.Site.Data.projects.owner | default "ClubCedille" }}
+
     <!-- active projects -->
     <div id="section-current" class="d-block">
       <div class="row g-4">
         {{ range $name, $val := hugo.Data.projects.current }}
           <div class="col-12 col-md-6 col-lg-4">
-            {{ partial "project_card" (dict "name" $name "project" $val "status" "current") }}
+            {{ partial "project_card" (dict "name" $repo "owner" $owner "project" (index $statsMap $repo) "status" "current") }}
           </div>
         {{ end }}
       </div>
@@ -69,7 +72,7 @@
       <div class="row g-4">
         {{ range $name, $val := hugo.Data.projects.archived }}
           <div class="col-12 col-md-6 col-lg-4">
-            {{ partial "project_card" (dict "name" $name "project" $val "status" "archived") }}
+            {{ partial "project_card" (dict "name" $repo "owner" $owner "project" (index $statsMap $repo) "status" "archived") }}
           </div>
         {{ end }}
       </div>
