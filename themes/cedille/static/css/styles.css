@@ -155,36 +155,74 @@ body{
     outline: none;
 }
 
-#editable-underscore {
-    display: inline-block;
-    padding: 0.1rem 0.15rem;
-    color: #f3f4f6;
+.shell-chevron {
+    color: #FFA500;
     font-size: 0.875rem;
-    line-height: 1.2;
-    caret-shape: underscore;
-    caret-color: #FFA500;
-    min-width: 1.5rem;
-    max-width: 11rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    outline: none;
-}
-
-#editable-underscore::-webkit-scrollbar {
-    display: none;
-}
-
-#editable-underscore::before {
-    content: "> ";
-    color: #FFA500;
     font-weight: 700;
+    line-height: 1.2;
+    user-select: none;
+    flex-shrink: 0;
 }
 
-#editable-underscore::after {
-    content: "█";
-    color: #FFA500;
-    margin-left: 1px;
-    animation: blinker 0.9s steps(1, end) infinite;
+.shell-field {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.shell-input {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    margin: 0;
+    padding: 0.1rem 0.15rem 0.1rem 0;
+    color: #f3f4f6;
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    width: 0.9rem;
+    min-width: 0;
+    caret-color: #FFA500;
+    outline: none;
+    transition: width 0.2s ease;
+}
+
+.shell-input::placeholder {
+    color: transparent;
+    transition: color 0.18s ease;
+}
+
+.shell-prompt:hover .shell-input:placeholder-shown:not(:focus) {
+    width: 3rem;
+}
+
+.shell-prompt:hover .shell-input::placeholder,
+.shell-input:focus::placeholder {
+    color: rgba(255, 255, 255, 0.36);
+}
+
+.shell-input:focus,
+.shell-input:not(:placeholder-shown) {
+    width: 10.5rem;
+}
+
+.shell-cursor {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.52em;
+    height: 1.05em;
+    background-color: #FFA500;
+    border-radius: 1px;
+    pointer-events: none;
+    animation: blinker 1s steps(1, end) infinite;
+}
+
+.shell-prompt:hover .shell-cursor,
+.shell-prompt:focus-within .shell-cursor,
+.shell-input:not(:placeholder-shown) + .shell-cursor {
+    display: none;
 }
 
 @keyframes blinker {
@@ -204,28 +242,28 @@ body{
 .shell-status {
     display: inline-block;
     pointer-events: auto;
-    background-color: #121212;
+    background-color: #101012;
     color: #e5e7eb;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 10px;
-    padding: 0.55rem 0.85rem;
+    padding: 0.65rem 0.9rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    max-width: min(440px, calc(100vw - 2rem));
+    font-size: 0.8rem;
+    line-height: 1.5;
+    max-width: min(460px, calc(100vw - 2rem));
     width: max-content;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
 }
 
 .shell-status[hidden] {
     display: none;
 }
 
-.shell-status--loading {
-    color: #FFA500;
-    border-color: rgba(255, 165, 0, 0.35);
+.shell-status[data-state="info"] {
+    color: #e5e7eb;
+    border-color: rgba(255, 165, 0, 0.28);
 }
 
 .shell-status[data-state="success"] {
@@ -236,6 +274,46 @@ body{
 .shell-status[data-state="error"] {
     color: #ff8080;
     border-color: rgba(255, 107, 107, 0.4);
+}
+
+.shell-status-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.52);
+}
+
+.shell-status-cmd {
+    color: #FFA500;
+    font-weight: 600;
+}
+
+.shell-status-close {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1;
+    padding: 0 0.15rem;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.shell-status-close:hover,
+.shell-status-close:focus-visible {
+    color: #ffffff;
+    outline: none;
+}
+
+.shell-status-body {
+    margin: 0;
 }
 
 /* Primary Nav Links & Section Triggers */
@@ -493,8 +571,9 @@ body{
 
 /* Mobile & Tablet Collapsible Drawer */
 @media only screen and (max-width: 991.98px) {
-    #editable-underscore {
-        max-width: 7.5rem;
+    .shell-input:focus,
+    .shell-input:not(:placeholder-shown) {
+        width: 7rem;
     }
 
     .cedille-navbar .navbar-collapse {
@@ -548,9 +627,13 @@ body{
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #editable-underscore::after,
+    .shell-cursor,
     .cedille-dropdown-menu.show {
         animation: none;
+    }
+
+    .shell-input {
+        transition: none;
     }
 }
 

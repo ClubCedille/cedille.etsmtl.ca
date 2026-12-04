@@ -102,16 +102,8 @@
   function showPanel(targetId) {
     panels.forEach((panel) => {
       const isActive = panel.dataset.stagePanel === targetId;
-      if (isActive) {
-        panel.hidden = false;
-        panel.classList.remove("is-active");
-        // Force reflow so the subtle entry animation replays cleanly
-        void panel.offsetWidth;
-        panel.classList.add("is-active");
-      } else {
-        panel.classList.remove("is-active");
-        panel.hidden = true;
-      }
+      panel.hidden = !isActive;
+      panel.classList.toggle("is-active", isActive);
     });
   }
 

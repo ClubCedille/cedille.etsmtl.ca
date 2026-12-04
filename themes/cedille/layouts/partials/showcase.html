@@ -51,6 +51,35 @@
         </div>
     </div>
     {{ end }}
+
+    <!-- club callout -->
+    {{ with .callout }}
+    <div class="container mt-4">
+        <div class="card bg-black border border-secondary rounded-3 text-white shadow-sm overflow-hidden">
+            <div class="card-body p-4 p-lg-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-lg-8">
+                        <h3 class="fw-bold text-white mb-2">
+                            {{ .title | markdownify | safeHTML }}
+                        </h3>
+                        <p class="text-muted mb-0 lead fs-6" style="max-width: 680px;">
+                            {{ .description | markdownify | safeHTML }}
+                        </p>
+                    </div>
+                    <div class="col-12 col-lg-4 text-center text-lg-end">
+                        {{ with .button }}
+                        <a href="{{ .url | relURL }}" class="btn btn-warning btn-lg fw-bold px-3 py-2 shadow-sm d-inline-flex align-items-center">
+                            {{ with .icon }}<i class="{{ . }} me-2"></i>{{ end }}
+                            <span>{{ .text }}</span>
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{ end }}
 </section>
 {{ end }}
 {{ end }}
