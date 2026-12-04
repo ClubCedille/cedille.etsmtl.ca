@@ -10,7 +10,7 @@ stats:
   - number: "15+"
     label:
       fr-ca: "Clubs & initiatives hébergés"
-      en: "Clubs and initiatives hosted"
+      en: "Hosted clubs & initiatives"
     icon: "bi bi-hdd-rack-fill"
   - number: "5+"
     label:
