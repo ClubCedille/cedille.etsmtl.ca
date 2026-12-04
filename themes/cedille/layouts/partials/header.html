@@ -25,7 +25,7 @@
         </div>
         <div class="shell-output">
           {{ $shellMessages := dict }}
-          {{ range slice "shell_close" "shell_help" "shell_secrets" "shell_secrets_complete" "shell_secret_found" "shell_secret_known" "shell_secret_count" "shell_readme" "shell_tools" "shell_navigating" "shell_at_home" "shell_missing_directory" "shell_targets" "shell_opening" "shell_unknown_target" "shell_cat_usage" "shell_missing_file" "shell_emacs" "shell_vim" "shell_reset" "shell_insufficient" "shell_unknown_command" }}
+          {{ range slice "shell_close" "shell_help" "shell_secrets" "shell_secrets_complete" "shell_secret_found" "shell_secret_known" "shell_secret_count" "shell_readme" "shell_tools" "shell_navigating" "shell_at_home" "shell_missing_directory" "shell_targets" "shell_opening" "shell_unknown_target" "shell_cat_usage" "shell_missing_file" "shell_emacs" "shell_vim" "shell_reset" "shell_insufficient" "shell_rm_secret" "shell_rm_root_denied" "shell_rm_denied" "shell_unknown_command" }}
             {{ $shellMessages = merge $shellMessages (dict . (T .)) }}
           {{ end }}
           <div id="responseId" class="shell-status" aria-live="polite" hidden

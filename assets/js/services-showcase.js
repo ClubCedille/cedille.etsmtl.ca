@@ -278,27 +278,6 @@
     btn.addEventListener("click", () => stepService(1));
   });
 
-  // Collapsible details & highlights per service (collapsed by default)
-  stage.querySelectorAll("[data-stage-details]").forEach((block) => {
-    const toggle = block.querySelector("[data-stage-details-toggle]");
-    const content = block.querySelector("[data-stage-details-content]");
-    const label = block.querySelector("[data-stage-details-label]");
-    if (!toggle || !content) return;
-
-    toggle.addEventListener("click", () => {
-      const isOpen = content.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      content.setAttribute("aria-hidden", isOpen ? "false" : "true");
-      content.inert = !isOpen;
-
-      if (label) {
-        label.textContent = isOpen
-          ? label.dataset.labelOpen || "Masquer les détails"
-          : label.dataset.labelClosed || "Plus de détails";
-      }
-    });
-  });
-
   document.addEventListener("cedille:languagechange", () => {
     const showingOverview = activeIndex === -1;
     if (nextEyebrowEl) {
@@ -309,12 +288,6 @@
     if (nextNameEl) nextNameEl.textContent = serviceName((activeIndex + 1) % total);
     nextButtons.forEach(btn => {
       btn.setAttribute("aria-label", showingOverview ? btn.dataset.labelFirst : btn.dataset.labelNext);
-    });
-    stage.querySelectorAll("[data-stage-details-toggle]").forEach(toggle => {
-      const label = toggle.querySelector("[data-stage-details-label]");
-      label.textContent = toggle.getAttribute("aria-expanded") === "true"
-        ? label.dataset.labelOpen
-        : label.dataset.labelClosed;
     });
   });
 

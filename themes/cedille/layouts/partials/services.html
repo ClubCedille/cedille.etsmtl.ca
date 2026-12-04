@@ -161,115 +161,70 @@
           {{ end }}
 
 
-          <!-- Collapsible Details, Highlights & Links -->
+          <!-- Details, Highlights & Links (always visible) -->
           {{ $repoLink := $svc.repoLink | default $svc.githubLink }}
           {{ if or $svc.details $svc.highlights $svc.wikiLink $repoLink }}
-          <div class="stage-details-block" data-stage-details>
-            <button
-              type="button"
-              class="stage-details-toggle"
-              data-stage-details-toggle
-              aria-expanded="false"
-              aria-controls="stage-details-{{ $svc.id }}"
-            >
-              <span
-                data-stage-details-label
-                data-language-key="services-detail-labels" data-language-attributes="data-label-closed data-label-open"
-                data-label-closed="{{ T "services_details_closed" }}"
-                data-label-open="{{ T "services_details_open" }}"
-              >{{ T "services_details_closed" }}</span>
-              <i class="bi bi-chevron-down stage-details-chevron" aria-hidden="true"></i>
-            </button>
+          <div class="stage-details-block">
+            <div class="stage-details-content">
 
-            <div
-              id="stage-details-{{ $svc.id }}"
-              class="stage-details-collapse"
-              data-stage-details-content
-              aria-hidden="true"
-              inert
-            >
-              <div class="stage-details-inner">
-                <div class="stage-details-content">
-
-                  <!-- Propretary Alternatives Showcase -->
-                  {{ with $svc.alternatives }}
-                  <div class="stage-alternatives" data-language-key="services-alternatives-label" data-language-attributes="aria-label" aria-label="{{ T "services_alternatives_label" }}">
-                    <span class="stage-alternatives-label">
-                      <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
-                      <span data-language-key="services-alternatives-copy" data-language-content="text">{{ T "services_alternatives" }}</span>
-                    </span>
-                    <ul class="stage-alternatives-list">
-                      {{ range . }}
-                      <li class="stage-alternative-pill">
-                        {{ if reflect.IsMap . }}
-                          {{ with .icon }}
-                          <img
-                            src="{{ . | relURL }}"
-                            alt=""
-                            class="stage-alternative-icon"
-                            width="16"
-                            height="16"
-                            loading="lazy"
-                            aria-hidden="true"
-                          >
-                          {{ end }}
-                          <span>{{ .name }}</span>
-                        {{ else }}
-                          <span>{{ . }}</span>
-                        {{ end }}
-                      </li>
+              {{ with $svc.alternatives }}
+              <div class="stage-alternatives" data-language-key="services-alternatives-label" data-language-attributes="aria-label" aria-label="{{ T "services_alternatives_label" }}">
+                <span class="stage-alternatives-label">
+                  <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+                  <span data-language-key="services-alternatives-copy" data-language-content="text">{{ T "services_alternatives" }}</span>
+                </span>
+                <ul class="stage-alternatives-list">
+                  {{ range . }}
+                  <li class="stage-alternative-pill">
+                    {{ if reflect.IsMap . }}
+                      {{ with .icon }}
+                      <img src="{{ . | relURL }}" alt="" class="stage-alternative-icon" width="16" height="16" loading="lazy" aria-hidden="true">
                       {{ end }}
-                    </ul>
-                  </div>
-                  {{ end }}
-
-                  {{ with $svc.details }}
-                  <p class="stage-description" data-language-key="services-details" data-language-content="text">{{ partial "localized-text.html" . }}</p>
-                  {{ end }}
-
-                  {{ with $svc.highlights }}
-                  <ul class="stage-highlights">
-                    {{ range . }}
-                    <li>
-                      <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                      <span data-language-key="services-highlight" data-language-content="html">{{ partial "localized-text.html" . | markdownify }}</span>
-                    </li>
+                      <span>{{ .name }}</span>
+                    {{ else }}
+                      <span>{{ . }}</span>
                     {{ end }}
-                  </ul>
+                  </li>
                   {{ end }}
-
-                  {{ if or $svc.wikiLink $repoLink }}
-                  <div class="stage-actions stage-actions-secondary">
-                    {{ if $svc.wikiLink }}
-                    <a
-                      href="{{ $svc.wikiLink }}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="stage-btn stage-btn-glass"
-                    >
-                      <i class="bi bi-book" aria-hidden="true"></i>
-                      <span data-language-key="services-wiki" data-language-content="text">{{ T "services_docs" }}</span>
-                    </a>
-                    {{ end }}
-
-                    {{ if $repoLink }}
-                    {{ $repoLabel := $svc.repoLabel | default "GitHub" }}
-                    {{ $repoIcon := $svc.repoIcon | default "bi-github" }}
-                    <a
-                      href="{{ $repoLink }}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="stage-btn stage-btn-glass"
-                      data-language-key="services-repo-label" data-language-attributes="aria-label" aria-label="{{ T "services_repo" (dict "Host" $repoLabel "Service" (partial "localized-text.html" $svc.title)) }}"
-                    >
-                      <i class="bi {{ $repoIcon }}" aria-hidden="true"></i>
-                      <span>{{ $repoLabel }}</span>
-                    </a>
-                    {{ end }}
-                  </div>
-                  {{ end }}
-                </div>
+                </ul>
               </div>
+              {{ end }}
+
+              {{ with $svc.details }}
+              <p class="stage-description" data-language-key="services-details" data-language-content="text">{{ partial "localized-text.html" . }}</p>
+              {{ end }}
+
+              {{ with $svc.highlights }}
+              <ul class="stage-highlights">
+                {{ range . }}
+                <li>
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  <span data-language-key="services-highlight" data-language-content="html">{{ partial "localized-text.html" . | markdownify }}</span>
+                </li>
+                {{ end }}
+              </ul>
+              {{ end }}
+
+              {{ if or $svc.wikiLink $repoLink }}
+              <div class="stage-actions stage-actions-secondary">
+                {{ if $svc.wikiLink }}
+                <a href="{{ $svc.wikiLink }}" target="_blank" rel="noopener noreferrer" class="stage-btn stage-btn-glass">
+                  <i class="bi bi-book" aria-hidden="true"></i>
+                  <span data-language-key="services-wiki" data-language-content="text">{{ T "services_docs" }}</span>
+                </a>
+                {{ end }}
+
+                {{ if $repoLink }}
+                {{ $repoLabel := $svc.repoLabel | default "GitHub" }}
+                {{ $repoIcon := $svc.repoIcon | default "bi-github" }}
+                <a href="{{ $repoLink }}" target="_blank" rel="noopener noreferrer" class="stage-btn stage-btn-glass" data-language-key="services-repo-label" data-language-attributes="aria-label" aria-label="{{ T "services_repo" (dict "Host" $repoLabel "Service" (partial "localized-text.html" $svc.title)) }}">
+                  <i class="bi {{ $repoIcon }}" aria-hidden="true"></i>
+                  <span>{{ $repoLabel }}</span>
+                </a>
+                {{ end }}
+              </div>
+              {{ end }}
+
             </div>
           </div>
           {{ end }}

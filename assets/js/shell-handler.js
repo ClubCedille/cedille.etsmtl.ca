@@ -52,7 +52,7 @@ const EXTERNAL_LINKS = {
   statut: { label: "Statut des services", url: "https://status.cedille.club" }
 };
 
-const SECRET_IDS = ["emacs", "vim"];
+const SECRET_IDS = ["emacs", "vim", "rmrf"];
 const TOTAL_SECRETS = SECRET_IDS.length;
 const SECRETS_STORAGE_KEY = "cedille_shell_secrets";
 
@@ -309,10 +309,29 @@ if (shellInput && responseMessage) {
         return;
       }
 
-      case "sudo":
+      case "sudo": {
+        if (argText === "rm -rf /" || argText === "rm -r -f /") {
+          const isNew = recordSecret("rmrf");
+          const content = document.getElementById("content");
+          if (content) content.replaceChildren();
+          document.querySelector("footer")?.remove();
+          renderOutput(
+            () => translate("shell_rm_secret") + secretSuffix(isNew),
+            "success",
+            command
+          );
+          return;
+        }
         // TODO: add backend logic with calidum-rotae
         renderOutput(() => translate("shell_insufficient"), "error", command);
         return;
+      }
+
+      case "rm": {
+        const message = argText === "-rf /" ? "shell_rm_root_denied" : "shell_rm_denied";
+        renderOutput(() => translate(message), "error", command);
+        return;
+      }
 
       default:
         renderOutput(() => translate("shell_unknown_command", {command: cmd}), "error", command);
