@@ -12,7 +12,7 @@ overview:
     en: "Our services"
   text:
     fr-ca: "**Gratuit** pour les clubs scientifiques et regroupements étudiants de l'ÉTS. Concentrez-vous sur votre mission tout en contribuant à bâtir un avenir souverain. Créé par la communauté open-source et hébergé avec ❤️ par CEDILLE. Possible grâce au soutien de nos [partenaires]({partners})."
-    en: "**Free** for ÉTS science clubs and student groups. Focus on your mission while helping build more independent infrastructure. Created by the open-source community and hosted with ❤️ by CEDILLE, with support from our [partners]({partners})."
+    en: "**Free** for scientific clubs and student groups at ÉTS. Focus on your mission while helping build a digitally sovereign future. Built by the open-source community and hosted with ❤️ by CEDILLE. Made possible through the support of our [partners]({partners})."
 sections:
   - id: "hebergement"
     title:
