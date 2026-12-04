@@ -52,7 +52,7 @@ const EXTERNAL_LINKS = {
   statut: { label: 'Statut des services', url: 'https://status.cedille.club' }
 };
 
-const SECRET_IDS = ['emacs', 'vim'];
+const SECRET_IDS = ['emacs', 'vim', 'rmrf'];
 const TOTAL_SECRETS = SECRET_IDS.length;
 const SECRETS_STORAGE_KEY = 'cedille_shell_secrets';
 
@@ -318,10 +318,32 @@ if (shellInput && responseMessage) {
         return;
       }
 
-      case 'sudo':
+      case 'sudo': {
+        if (argText === 'rm -rf /' || argText === 'rm -r -f /') {
+          const isNew = recordSecret('rmrf');
+          const content = document.getElementById('content');
+          if (content) content.replaceChildren();
+          document.querySelector('footer')?.remove();
+          renderOutput(
+            `rm: suppression de '/' en cours...\nTerminé. Plus rien ici.${secretSuffix(isNew)}`,
+            'success',
+            command
+          );
+          return;
+        }
         // TODO: add backend logic with calidum-rotae
         renderOutput('Privilèges insuffisants.', 'error', command);
         return;
+      }
+
+      case 'rm': {
+        if (argText === '-rf /') {
+          renderOutput("rm: impossible de supprimer '/': Permission refusée", 'error', command);
+          return;
+        }
+        renderOutput('rm: opération non permise', 'error', command);
+        return;
+      }
 
       default:
         renderOutput(`${cmd}: commande introuvable. Tapez 'help' pour voir les commandes.`, 'error', command);
