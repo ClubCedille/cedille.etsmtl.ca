@@ -4,20 +4,19 @@
       <i class="bi bi-tools fs-3"></i>
     </div>
   </div>
-  <h4 class="fw-bold mb-2">Formulaire en cours d'amélioration</h4>
-  <p class="text-muted mx-auto mb-4" style="max-width: 650px; font-size: 1.05rem; line-height: 1.6;">
-    Notre formulaire de contact est temporairement désactivé pendant que nous travaillons à son amélioration.
-    Pour toute demande d'adhésion, proposition de partenariat ou question générale, n'hésitez pas à nous écrire directement par courriel ou à venir échanger sur notre Discord.
+  <h4 data-language-key="form-contact-contact-form-heading" data-language-content="text" class="fw-bold mb-2">{{ T "contact_form_heading" }}</h4>
+  <p data-language-key="form-contact-contact-form-body" data-language-content="text" class="text-muted mx-auto mb-4" style="max-width: 650px; font-size: 1.05rem; line-height: 1.6;">
+    {{ T "contact_form_body" }}
   </p>
 
   <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 mb-3">
     <a href="mailto:cedille@etsmtl.net" class="btn btn-warning fw-bold px-4 py-2 shadow-sm d-inline-flex align-items-center">
       <i class="bi bi-envelope-fill me-2"></i>
-      <span>Écrivez-nous à cedille@etsmtl.net</span>
+      <span data-language-key="form-contact-contact-email" data-language-content="text">{{ T "contact_email" }}</span>
     </a>
     <a href="https://discord.com/invite/2g9bVMyGtj" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark fw-bold px-4 py-2 shadow-sm d-inline-flex align-items-center">
       <i class="fa-brands fa-discord me-2 text-warning"></i>
-      <span>Rejoindre notre Discord</span>
+      <span data-language-key="form-contact-contact-discord" data-language-content="text">{{ T "contact_discord" }}</span>
       <i class="bi bi-box-arrow-up-right ms-2 small text-muted"></i>
     </a>
   </div>
@@ -25,10 +24,10 @@
   {{ with resources.Get "/documents/plan-partenariat.pdf" }}
   <div class="pt-3 border-top mt-4 text-center">
     <span class="small text-muted">
-      <i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> Vous représentez une entreprise ou un partenaire potentiel?
+      <i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> <span data-language-key="form-contact-contact-partnership-question" data-language-content="text">{{ T "contact_partnership_question" }}</span>
     </span>
-    <a href="{{ .RelPermalink }}" target="_blank" rel="noopener noreferrer" class="small text-decoration-underline fw-semibold text-dark">
-      Consultez notre plan de partenariat (PDF) &rarr;
+    <a href="{{ .RelPermalink }}" hreflang="fr-CA" target="_blank" rel="noopener noreferrer" class="small text-decoration-underline fw-semibold text-dark">
+      <span data-language-key="form-contact-contact-partnership-pdf" data-language-content="text">{{ T "contact_partnership_pdf" }}</span> &rarr;
     </a>
   </div>
   {{ end }}

@@ -1,75 +1,76 @@
 const SITE_PAGES = [
-  'accueil',
-  'a-propos',
-  'contact',
-  'equipe',
-  'evenements',
-  'kit-media',
-  'partenaires',
-  'projets',
-  'services'
+  "accueil",
+  "a-propos",
+  "contact",
+  "equipe",
+  "evenements",
+  "kit-media",
+  "partenaires",
+  "projets",
+  "services"
 ];
 
 const ROUTE_ALIASES = {
-  '': '/',
-  '/': '/',
-  '~': '/',
-  accueil: '/',
-  home: '/',
-  'a-propos': '/a-propos/',
-  apropos: '/a-propos/',
-  about: '/a-propos/',
-  services: '/services/',
-  equipe: '/equipe/',
-  team: '/equipe/',
-  projets: '/projets/',
-  projects: '/projets/',
-  evenements: '/evenements/',
-  events: '/evenements/',
-  partenaires: '/partenaires/',
-  partners: '/partenaires/',
-  'kit-media': '/kit-media/',
-  kitmedia: '/kit-media/',
-  media: '/kit-media/',
-  contact: '/contact/'
+  "": "/",
+  "/": "/",
+  "~": "/",
+  accueil: "/",
+  home: "/",
+  "a-propos": "/a-propos/",
+  apropos: "/a-propos/",
+  about: "/a-propos/",
+  services: "/services/",
+  equipe: "/equipe/",
+  team: "/equipe/",
+  projets: "/projets/",
+  projects: "/projets/",
+  evenements: "/evenements/",
+  events: "/evenements/",
+  partenaires: "/partenaires/",
+  partners: "/partenaires/",
+  "kit-media": "/kit-media/",
+  kitmedia: "/kit-media/",
+  media: "/kit-media/",
+  contact: "/contact/"
 };
 
 const EXTERNAL_LINKS = {
-  discord: { label: 'Discord CEDILLE', url: 'https://discord.com/invite/2g9bVMyGtj' },
-  github: { label: 'GitHub ClubCedille', url: 'https://github.com/ClubCedille' },
-  wiki: { label: 'Outline (Wiki)', url: 'https://wiki.etsmtl.club' },
-  outline: { label: 'Outline (Wiki)', url: 'https://wiki.etsmtl.club' },
-  git: { label: 'Forgejo', url: 'https://git.etsmtl.club' },
-  forgejo: { label: 'Forgejo', url: 'https://git.etsmtl.club' },
-  nextcloud: { label: 'Nextcloud', url: 'https://nextcloud.etsmtl.club' },
-  cloud: { label: 'Nextcloud', url: 'https://nextcloud.etsmtl.club' },
-  vaultwarden: { label: 'Vaultwarden', url: 'https://vaultwarden.etsmtl.club' },
-  vault: { label: 'Vaultwarden', url: 'https://vaultwarden.etsmtl.club' },
-  authentik: { label: 'Authentik (SSO)', url: 'https://auth.etsmtl.club' },
-  auth: { label: 'Authentik (SSO)', url: 'https://auth.etsmtl.club' },
-  sso: { label: 'Authentik (SSO)', url: 'https://auth.etsmtl.club' },
-  status: { label: 'Statut des services', url: 'https://status.cedille.club' },
-  statut: { label: 'Statut des services', url: 'https://status.cedille.club' }
+  discord: { label: "Discord CEDILLE", url: "https://discord.com/invite/2g9bVMyGtj" },
+  github: { label: "GitHub ClubCedille", url: "https://github.com/ClubCedille" },
+  wiki: { label: "Outline (Wiki)", url: "https://wiki.etsmtl.club" },
+  outline: { label: "Outline (Wiki)", url: "https://wiki.etsmtl.club" },
+  git: { label: "Forgejo", url: "https://git.etsmtl.club" },
+  forgejo: { label: "Forgejo", url: "https://git.etsmtl.club" },
+  nextcloud: { label: "Nextcloud", url: "https://nextcloud.etsmtl.club" },
+  cloud: { label: "Nextcloud", url: "https://nextcloud.etsmtl.club" },
+  vaultwarden: { label: "Vaultwarden", url: "https://vaultwarden.etsmtl.club" },
+  vault: { label: "Vaultwarden", url: "https://vaultwarden.etsmtl.club" },
+  authentik: { label: "Authentik (SSO)", url: "https://auth.etsmtl.club" },
+  auth: { label: "Authentik (SSO)", url: "https://auth.etsmtl.club" },
+  sso: { label: "Authentik (SSO)", url: "https://auth.etsmtl.club" },
+  status: { label: "Statut des services", url: "https://status.cedille.club" },
+  statut: { label: "Statut des services", url: "https://status.cedille.club" }
 };
 
-const SECRET_IDS = ['emacs', 'vim', 'rmrf'];
+const SECRET_IDS = ["emacs", "vim", "rmrf"];
 const TOTAL_SECRETS = SECRET_IDS.length;
-const SECRETS_STORAGE_KEY = 'cedille_shell_secrets';
+const SECRETS_STORAGE_KEY = "cedille_shell_secrets";
 
 const VIRTUAL_FILES = {
-  '.secret': `${TOTAL_SECRETS} secrets se cachent dans ce terminal...`,
-  'README.md': "CEDILLE — Club d'Expérimentation DevOps et d'Intégration de Logiciels Libres de l'ÉTS.\nEssayez 'cd services' ou 'open discord'."
+  ".secret": "shell_secret_count",
+  "readme.md": "shell_readme",
+  readme: "shell_readme"
 };
 
 const OPEN_TARGETS = [
-  'discord',
-  'github',
-  'wiki',
-  'git',
-  'nextcloud',
-  'vaultwarden',
-  'authentik',
-  'status'
+  "discord",
+  "github",
+  "wiki",
+  "git",
+  "nextcloud",
+  "vaultwarden",
+  "authentik",
+  "status"
 ];
 
 function loadDiscoveredSecrets() {
@@ -93,13 +94,13 @@ function saveDiscoveredSecrets(secrets) {
 }
 
 function normalizePathArg(value) {
-  return value.trim().toLowerCase().replace(/^\/+|\/+$/g, '');
+  return value.trim().toLowerCase().replace(/^\/+|\/+$/g, "");
 }
 
-const shellInput = document.getElementById('shell-input');
-const responseMessage = document.getElementById('responseId');
-const shellWrapper = document.querySelector('.shell-wrapper');
-const shellPrompt = document.querySelector('.shell-prompt');
+const shellInput = document.getElementById("shell-input");
+const responseMessage = document.getElementById("responseId");
+const shellWrapper = document.querySelector(".shell-wrapper");
+const shellPrompt = document.querySelector(".shell-prompt");
 
 if (shellInput && responseMessage) {
   const discoveredSecrets = loadDiscoveredSecrets();
@@ -113,69 +114,63 @@ if (shellInput && responseMessage) {
     return isNew;
   };
 
+  let messages = JSON.parse(responseMessage.dataset.shellMessages);
+  let updateOutput;
+  const localePath = route => responseMessage.dataset.shellHome + route.slice(1);
+  const translate = (key, values = {}) =>
+    messages[key].replace(/\{(\w+)\}/g, (_, field) => values[field] ?? "");
+  const secretCount = () => ({count: discoveredSecrets.size, total: TOTAL_SECRETS});
   const getHelpText = () => {
-    const count = discoveredSecrets.size;
-    const secretsLine =
-      count === TOTAL_SECRETS
-        ? `Secrets : (${count}/${TOTAL_SECRETS}) ★`
-        : `Secrets : ${count}/${TOTAL_SECRETS}`;
-
-    return [
-      'Commandes disponibles :',
-      '  help            Afficher cette aide',
-      '  ls [-a]         Lister les pages du site',
-      '  cd <page>       Naviguer vers une page',
-      '  open <service>  Ouvrir un outil (discord, wiki, git...)',
-      '  cat <fichier>   Lire un fichier (README.md)',
-      '  reset           Réinitialiser les secrets',
-      '',
-      secretsLine
-    ].join('\n');
+    const suffix = discoveredSecrets.size === TOTAL_SECRETS ? " ★" : "";
+    return translate("shell_help") + "\n\n" + translate("shell_secrets", secretCount()) + suffix;
   };
-
   const secretSuffix = isNew => {
-    const count = discoveredSecrets.size;
-    if (count === TOTAL_SECRETS) {
-      return isNew
-        ? `\n\nTous les secrets trouvés! (${count}/${TOTAL_SECRETS})`
-        : `\n\nSecrets : ${count}/${TOTAL_SECRETS}`;
-    }
-    return isNew
-      ? `\n\nSecret découvert! (${count}/${TOTAL_SECRETS})`
-      : `\n\nSecret déjà trouvé (${count}/${TOTAL_SECRETS})`;
+    const complete = discoveredSecrets.size === TOTAL_SECRETS;
+    const key = complete
+      ? (isNew ? "shell_secrets_complete" : "shell_secrets")
+      : (isNew ? "shell_secret_found" : "shell_secret_known");
+    return "\n\n" + translate(key, secretCount());
   };
+  document.addEventListener("cedille:languagechange", () => {
+    messages = JSON.parse(responseMessage.dataset.shellMessages);
+    updateOutput?.();
+  });
 
   const hideOutput = () => {
     responseMessage.hidden = true;
+    updateOutput = undefined;
     responseMessage.replaceChildren();
     delete responseMessage.dataset.state;
   };
 
-  const renderOutput = (text, state = 'info', echoedCommand = '') => {
+  const renderOutput = (text, state = "info", echoedCommand = "") => {
     responseMessage.replaceChildren();
 
-    const head = document.createElement('div');
-    head.className = 'shell-status-head';
+    const head = document.createElement("div");
+    head.className = "shell-status-head";
 
-    const cmdLabel = document.createElement('span');
-    cmdLabel.className = 'shell-status-cmd';
-    cmdLabel.textContent = echoedCommand ? `> ${echoedCommand}` : 'cedille-sh';
+    const cmdLabel = document.createElement("span");
+    cmdLabel.className = "shell-status-cmd";
+    cmdLabel.textContent = echoedCommand ? `> ${echoedCommand}` : "cedille-sh";
 
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'shell-status-close';
-    closeBtn.setAttribute('aria-label', 'Fermer la sortie du terminal');
-    closeBtn.textContent = '×';
-    closeBtn.addEventListener('click', () => {
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "shell-status-close";
+    closeBtn.textContent = "×";
+    closeBtn.addEventListener("click", () => {
       hideOutput();
       shellInput.focus();
     });
 
     head.append(cmdLabel, closeBtn);
 
-    const body = document.createElement('div');
-    body.className = 'shell-status-body';
-    body.textContent = text;
+    const body = document.createElement("div");
+    body.className = "shell-status-body";
+    updateOutput = () => {
+      body.textContent = typeof text === "function" ? text() : text;
+      closeBtn.setAttribute("aria-label", translate("shell_close"));
+    };
+    updateOutput();
 
     responseMessage.append(head, body);
     responseMessage.dataset.state = state;
@@ -185,199 +180,192 @@ if (shellInput && responseMessage) {
   const executeCommand = rawCommand => {
     const command = rawCommand.trim();
     if (!command) {
-      renderOutput(getHelpText(), 'info', 'help');
+      renderOutput(getHelpText, "info", "help");
       return;
     }
 
     const tokens = command.split(/\s+/);
     const cmd = tokens[0].toLowerCase();
     const args = tokens.slice(1);
-    const argText = args.join(' ');
+    const argText = args.join(" ");
 
     switch (cmd) {
-      case 'help':
-        renderOutput(getHelpText(), 'info', command);
+      case "help":
+        renderOutput(getHelpText, "info", command);
         return;
 
-      case 'ls': {
-        const showHidden = args.some(a => a === '-a' || a === '-la' || a === '-al' || a === '--all');
-        const target = args.find(a => !a.startsWith('-'));
-        if (target && normalizePathArg(target) === 'services') {
+      case "ls": {
+        const showHidden = args.some(a => a === "-a" || a === "-la" || a === "-al" || a === "--all");
+        const target = args.find(a => !a.startsWith("-"));
+        if (target && normalizePathArg(target) === "services") {
           renderOutput(
-            'hebergement  nextcloud  vaultwarden  authentik  outline  forgejo\n\nAstuce : cd services  ou  open <service>',
-            'info',
+            () => translate("shell_tools"),
+            "info",
             command
           );
           return;
         }
         const entries = SITE_PAGES.map(page => `${page}/`);
-        entries.push('README.md');
+        entries.push("README.md");
         if (showHidden) {
-          entries.unshift('.secret');
+          entries.unshift(".secret");
         }
-        renderOutput(entries.join('  '), 'info', command);
+        renderOutput(entries.join("  "), "info", command);
         return;
       }
 
-      case 'cd': {
+      case "cd": {
         const rawTarget = argText.trim();
-        if (!rawTarget || rawTarget === '~' || rawTarget === '/') {
-          renderOutput('Navigation vers / ...', 'success', command);
-          window.location.href = '/';
+        if (!rawTarget || rawTarget === "~" || rawTarget === "/") {
+          renderOutput(() => translate("shell_navigating", {route: localePath("/")}), "success", command);
+          window.location.href = localePath("/");
           return;
         }
-        if (rawTarget === '..') {
-          if (window.location.pathname === '/' || window.location.pathname === '') {
-            renderOutput('Vous êtes déjà à la racine (/).', 'info', command);
+        if (rawTarget === "..") {
+          if (window.location.pathname === localePath("/")) {
+            renderOutput(() => translate("shell_at_home", {route: localePath("/")}), "info", command);
           } else {
-            renderOutput('Navigation vers / ...', 'success', command);
-            window.location.href = '/';
+            renderOutput(() => translate("shell_navigating", {route: localePath("/")}), "success", command);
+            window.location.href = localePath("/");
           }
           return;
         }
         const normalized = normalizePathArg(rawTarget);
-        const route = ROUTE_ALIASES[normalized];
+        const route = Object.hasOwn(ROUTE_ALIASES, normalized) ? localePath(ROUTE_ALIASES[normalized]) : null;
         if (route) {
-          renderOutput(`Navigation vers ${route} ...`, 'success', command);
+          renderOutput(() => translate("shell_navigating", {route}), "success", command);
           window.location.href = route;
         } else {
-          renderOutput(`cd: ${rawTarget}: dossier introuvable (tapez 'ls')`, 'error', command);
+          renderOutput(() => translate("shell_missing_directory", {target: rawTarget}), "error", command);
         }
         return;
       }
 
-      case 'open': {
+      case "open": {
         const target = normalizePathArg(argText);
         if (!target) {
-          renderOutput(`Cibles disponibles :\n  ${OPEN_TARGETS.join('  ')}\n\nExemple : open discord`, 'info', command);
+          renderOutput(() => translate("shell_targets", {targets: OPEN_TARGETS.join("  ")}), "info", command);
           return;
         }
-        if (EXTERNAL_LINKS[target]) {
+        if (Object.hasOwn(EXTERNAL_LINKS, target)) {
           const item = EXTERNAL_LINKS[target];
-          window.open(item.url, '_blank', 'noopener,noreferrer');
-          renderOutput(`Ouverture de ${item.label}\n${item.url}`, 'success', command);
+          window.open(item.url, "_blank", "noopener,noreferrer");
+          renderOutput(() => translate("shell_opening", {label: item.url === "https://status.cedille.club" ? translate("nav_status") : item.label, url: item.url}), "success", command);
           return;
         }
-        if (ROUTE_ALIASES[target]) {
-          renderOutput(`Navigation vers ${ROUTE_ALIASES[target]} ...`, 'success', command);
-          window.location.href = ROUTE_ALIASES[target];
+        if (Object.hasOwn(ROUTE_ALIASES, target)) {
+          renderOutput(() => translate("shell_navigating", {route: localePath(ROUTE_ALIASES[target])}), "success", command);
+          window.location.href = localePath(ROUTE_ALIASES[target]);
           return;
         }
-        renderOutput(`open: '${argText}' inconnu. Essayez : ${OPEN_TARGETS.join(', ')}`, 'error', command);
+        renderOutput(() => translate("shell_unknown_target", {target: argText, targets: OPEN_TARGETS.join(", ")}), "error", command);
         return;
       }
 
-      case 'cat': {
+      case "cat": {
         const file = argText.trim();
         if (!file) {
-          renderOutput('Usage : cat <fichier> (ex: cat README.md)', 'error', command);
+          renderOutput(() => translate("shell_cat_usage"), "error", command);
           return;
         }
-        const cleaned = file.replace(/^\.\//, '');
+        const cleaned = file.replace(/^\.\//, "");
         const lower = cleaned.toLowerCase();
-        const content =
-          VIRTUAL_FILES[cleaned] ||
-          VIRTUAL_FILES[lower] ||
-          (lower === 'readme' || lower === 'readme.md' ? VIRTUAL_FILES['README.md'] : null);
-        if (content) {
-          renderOutput(content, 'info', command);
+        if (Object.hasOwn(VIRTUAL_FILES, lower)) {
+          renderOutput(() => translate(VIRTUAL_FILES[lower], secretCount()), "info", command);
         } else {
-          renderOutput(`cat: ${file}: Aucun fichier de ce type`, 'error', command);
+          renderOutput(() => translate("shell_missing_file", {file}), "error", command);
         }
         return;
       }
 
-      case 'emacs': {
-        const isNew = recordSecret('emacs');
+      case "emacs": {
+        const isNew = recordSecret("emacs");
         renderOutput(
-          `Emacs est un excellent système d'exploitation, il ne lui manque qu'un bon éditeur de texte.${secretSuffix(isNew)}`,
-          'success',
+          () => translate("shell_emacs") + secretSuffix(isNew),
+          "success",
           command
         );
         return;
       }
 
-      case 'vim': {
-        const isNew = recordSecret('vim');
+      case "vim": {
+        const isNew = recordSecret("vim");
         renderOutput(
-          `Impossible de quitter Vim. Vous faites maintenant partie de CEDILLE.${secretSuffix(isNew)}`,
-          'success',
+          () => translate("shell_vim") + secretSuffix(isNew),
+          "success",
           command
         );
         return;
       }
 
-      case 'reset': {
+      case "reset": {
         discoveredSecrets.clear();
         try {
           window.localStorage.removeItem(SECRETS_STORAGE_KEY);
         } catch (_) {
           // Ignore storage errors.
         }
-        renderOutput(`Secrets réinitialisé (0/${TOTAL_SECRETS})`, 'info', command);
+        renderOutput(() => translate("shell_reset", secretCount()), "info", command);
         return;
       }
 
-      case 'sudo': {
-        if (argText === 'rm -rf /' || argText === 'rm -r -f /') {
-          const isNew = recordSecret('rmrf');
-          const content = document.getElementById('content');
+      case "sudo": {
+        if (argText === "rm -rf /" || argText === "rm -r -f /") {
+          const isNew = recordSecret("rmrf");
+          const content = document.getElementById("content");
           if (content) content.replaceChildren();
-          document.querySelector('footer')?.remove();
+          document.querySelector("footer")?.remove();
           renderOutput(
-            `rm: suppression de '/' en cours...\nTerminé. Plus rien ici.${secretSuffix(isNew)}`,
-            'success',
+            () => translate("shell_rm_secret") + secretSuffix(isNew),
+            "success",
             command
           );
           return;
         }
         // TODO: add backend logic with calidum-rotae
-        renderOutput('Privilèges insuffisants.', 'error', command);
+        renderOutput(() => translate("shell_insufficient"), "error", command);
         return;
       }
 
-      case 'rm': {
-        if (argText === '-rf /') {
-          renderOutput("rm: impossible de supprimer '/': Permission refusée", 'error', command);
-          return;
-        }
-        renderOutput('rm: opération non permise', 'error', command);
+      case "rm": {
+        const message = argText === "-rf /" ? "shell_rm_root_denied" : "shell_rm_denied";
+        renderOutput(() => translate(message), "error", command);
         return;
       }
 
       default:
-        renderOutput(`${cmd}: commande introuvable. Tapez 'help' pour voir les commandes.`, 'error', command);
+        renderOutput(() => translate("shell_unknown_command", {command: cmd}), "error", command);
     }
   };
 
   if (shellPrompt) {
-    shellPrompt.addEventListener('click', event => {
-      if (!event.target.closest('a')) {
+    shellPrompt.addEventListener("click", event => {
+      if (!event.target.closest("a")) {
         shellInput.focus();
       }
     });
   }
 
-  document.addEventListener('click', event => {
+  document.addEventListener("click", event => {
     if (!responseMessage.hidden && shellWrapper && !shellWrapper.contains(event.target)) {
       hideOutput();
     }
   });
 
-  shellInput.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
+  shellInput.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
       hideOutput();
       shellInput.blur();
       return;
     }
 
-    if (event.key !== 'Enter') {
+    if (event.key !== "Enter") {
       return;
     }
 
     event.preventDefault();
     const command = shellInput.value;
-    shellInput.value = '';
+    shellInput.value = "";
     executeCommand(command);
   });
 }

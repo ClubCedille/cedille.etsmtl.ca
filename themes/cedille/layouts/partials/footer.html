@@ -1,4 +1,4 @@
-<footer>
+<footer id="site-footer">
     {{ $info := .Site.Params.footer }}
     {{ $currentYear := now.Year }}
     {{ $owner := default .Site.Title $info.owner }}
@@ -6,15 +6,15 @@
         <div class="row g-4 g-lg-5 mb-5 text-start">
             <!-- logo -->
             <div class="col-12 col-md-6 col-lg-4">
-                <a href="{{ "/" | relURL }}" class="d-inline-block mb-3" title="{{ .Site.Title }}">
-                    <img style="width: 150px; max-width: 100%; height: auto;" src="{{ .Site.Params.general.logoCedille | relURL }}" alt="{{ .Site.Title }} logo" class="img-fluid">
+                <a data-language-key="footer-href" data-language-attributes="href" href="{{ .Site.Home.RelPermalink }}" class="d-inline-block mb-3" title="{{ .Site.Title }}">
+                    <img data-language-key="footer-alt" data-language-attributes="alt" style="width: 150px; max-width: 100%; height: auto;" src="{{ .Site.Params.general.logoCedille | relURL }}" alt="{{ T "site_logo" }}" class="img-fluid">
                 </a>
-                <p class="text-secondary small mb-4 pe-lg-3" style="line-height: 1.6;">
-                    {{ $info.tagline }}
+                <p data-language-key="footer-footer-tagline" data-language-content="text" class="text-secondary small mb-4 pe-lg-3" style="line-height: 1.6;">
+                    {{ T "footer_tagline" }}
                 </p>
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     {{ range .Site.Params.Footer.social }}
-                    <a target="_blank" rel="noopener noreferrer" href="{{ .url }}" class="footer-social-btn" aria-label="{{ .icon }}" title="{{ .icon }}">
+                    <a target="_blank" rel="noopener noreferrer" href="{{ .url }}" class="footer-social-btn" aria-label="{{ .name }}" title="{{ .name }}">
                         <i class="{{ .icon }}"></i>
                     </a>
                     {{ end }}
@@ -23,15 +23,15 @@
 
             <!-- navlinks -->
             <div class="col-6 col-md-3 col-lg-2">
-                <h6 class="text-uppercase fw-bold text-white small mb-3">
-                    Navigation
+                <h6 data-language-key="footer-footer-nav" data-language-content="text" class="text-uppercase fw-bold text-white small mb-3">
+                    {{ T "footer_nav" }}
                 </h6>
                 <ul class="list-unstyled mb-0">
                     {{ range sort .Site.Params.footer.menu "weight" }}
-                    {{ if not (hasPrefix .url "http") }}
+                    {{ if .page }}
                     <li class="mb-2">
-                        <a href="{{ .url | relURL }}" class="footer-link small">
-                            {{ .name }}
+                        <a data-language-scope="{{ .identifier }}" data-language-key="footer-menu-label" data-language-attributes="href" data-language-content="text" href="{{ partial "page-url.html" .page }}" class="footer-link small">
+                            {{ T (printf "nav_%s" .identifier) }}
                         </a>
                     </li> 
                     {{ end }}
@@ -41,22 +41,22 @@
 
             <!-- ext. links -->
             <div class="col-6 col-md-3 col-lg-3">
-                <h6 class="text-uppercase fw-bold text-white small mb-3">
-                    Ressources
+                <h6 data-language-key="footer-footer-links" data-language-content="text" class="text-uppercase fw-bold text-white small mb-3">
+                    {{ T "footer_links" }}
                 </h6>
                 <ul class="list-unstyled mb-0">
                     {{ range sort .Site.Params.footer.menu "weight" }}
-                    {{ if hasPrefix .url "http" }}
+                    {{ if .url }}
                     <li class="mb-2">
                         <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="footer-link small d-inline-flex align-items-center">
-                            {{ if eq .name "Statut des services" }}
+                            {{ if eq .identifier "status" }}
                             <span class="d-inline-block rounded-circle bg-success me-2 align-middle flex-shrink-0" style="width: 8px; height: 8px; box-shadow: 0 0 6px rgba(40, 167, 69, 0.7);"></span>
-                            {{ else if eq .name "Faire un don" }}
+                            {{ else if eq .identifier "donate" }}
                             <i class="fa-solid fa-heart text-danger me-2 flex-shrink-0"></i>
                             {{ else }}
                             <i class="bi bi-box-arrow-up-right text-warning me-2 flex-shrink-0"></i>
                             {{ end }}
-                            <span>{{ .name }}</span>
+                            <span data-language-scope="{{ .identifier }}" data-language-key="footer-menu-label-2" data-language-content="text">{{ T (printf "nav_%s" .identifier) }}</span>
                             <i class="bi bi-box-arrow-up-right ms-1 text-muted" style="font-size: 0.7rem;"></i>
                         </a>
                     </li> 
@@ -67,15 +67,15 @@
 
             <!-- contact cta -->
             <div class="col-12 col-md-6 col-lg-3">
-                <h6 class="text-uppercase fw-bold text-white small mb-3">
-                    Une question ?
+                <h6 data-language-key="footer-footer-question" data-language-content="text" class="text-uppercase fw-bold text-white small mb-3">
+                    {{ T "footer_question" }}
                 </h6>
-                <p class="text-secondary small mb-3" style="line-height: 1.6;">
-                  Vous souhaitez intégrer CEDILLE dans votre club, rejoindre l'équipe ou collaborer avec nous? Quel que soit votre enquête, nous sommes à l'écoute!
+                <p data-language-key="footer-footer-contact-intro" data-language-content="text" class="text-secondary small mb-3" style="line-height: 1.6;">
+                  {{ T "footer_contact_intro" }}
                 </p>
                 <div class="mb-3">
-                    <a href="{{ "/contact/" | relURL }}" class="btn btn-warning fw-bold px-3 py-2 shadow-sm d-inline-flex align-items-center">
-                        <span>Nous contacter</span>
+                    <a data-language-key="footer-href-2" data-language-attributes="href" href="{{ partial "page-url.html" "/contact" }}" class="btn btn-warning fw-bold px-3 py-2 shadow-sm d-inline-flex align-items-center">
+                        <span data-language-key="footer-contact-us" data-language-content="text">{{ T "contact_us" }}</span>
                     </a>
                 </div>
             </div>
@@ -86,13 +86,14 @@
             <div class="row align-items-center g-2 text-center text-md-start">
                 <div class="col-12 col-md-6">
                     <p class="text-secondary small mb-0">
-                        <span class="copyleft">&copy;</span> {{ $currentYear }} {{ $owner }} &middot; Tous droits réservés.
+                        <span class="copyleft">&copy;</span> {{ $currentYear }} {{ $owner }} &middot; <span data-language-key="footer-footer-rights" data-language-content="text">{{ T "footer_rights" }}</span>
                     </p>
                 </div>
-                <div class="col-12 col-md-6 text-md-end">
-                    <p class="text-secondary small mb-0">
-                        Hébergé par CEDILLE
+                <div class="col-12 col-md-6 d-flex flex-wrap align-items-center justify-content-center justify-content-md-end gap-2">
+                    <p data-language-key="footer-footer-hosted" data-language-content="text" class="text-secondary small mb-0">
+                        {{ T "footer_hosted" }}
                     </p>
+                    {{ partial "language-switch.html" (dict "page" . "fragment" "#site-footer") }}
                 </div>
             </div>
         </div>

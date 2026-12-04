@@ -1,20 +1,31 @@
 ---
 enable: true
-title: "Services offerts"
-subtitle: "Découvrez nos services gratuits dédiés aux clubs étudiants et organisations de l'ÉTS."
+title:
+  fr-ca: "Services offerts"
+  en: "Our services"
+subtitle:
+  fr-ca: "Découvrez nos services gratuits dédiés aux clubs étudiants et organisations de l'ÉTS."
+  en: "Discover the free services we offer to ÉTS student clubs and organizations."
 overview:
-  title: "Services offerts"
-  text: >
-    **Gratuit** pour les clubs scientifiques et regroupements étudiants de l'ÉTS. Concentrez-vous sur votre mission tout en contribuant à bâtir un avenir souverain. Créé par la communauté open-source et hébergé avec ❤️ par CEDILLE. Possible grâce au soutien de nos [partenaires](/partenaires/).
+  title:
+    fr-ca: "Services offerts"
+    en: "Our services"
+  text:
+    fr-ca: "**Gratuit** pour les clubs scientifiques et regroupements étudiants de l'ÉTS. Concentrez-vous sur votre mission tout en contribuant à bâtir un avenir souverain. Créé par la communauté open-source et hébergé avec ❤️ par CEDILLE. Possible grâce au soutien de nos [partenaires]({partners})."
+    en: "**Free** for scientific clubs and student groups at ÉTS. Focus on your mission while helping build a digitally sovereign future. Built by the open-source community and hosted with ❤️ by CEDILLE. Made possible through the support of our [partners]({partners})."
 sections:
   - id: "hebergement"
-    title: "Hébergement"
+    title:
+      fr-ca: "Hébergement"
+      en: "Hosting"
     accentColor: "#326CE5"
     tileGradient: "linear-gradient(145deg, #1d3f91 0%, #326CE5 100%)"
     iconImage: "images/services/icons/kubernetes.svg"
     previewImage: "images/services/previews/hebergement.png"
     serviceLink: "/contact/"
-    serviceLinkLabel: "Demander un hébergement"
+    serviceLinkLabel:
+      fr-ca: "Demander un hébergement"
+      en: "Request hosting"
     serviceLinkExternal: false
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/hebergement-0V0oWdUG7Z"
     githubLink: "https://github.com/kubernetes"
@@ -28,12 +39,18 @@ sections:
       - name: "Render"
         icon: "images/services/alternatives/render.svg"
     highlights:
-      - "Déploiement depuis Dockerfile ou image Docker publique"
-      - "HTTPS automatique sur votre domaine ou un sous-domaine de `*.etsmtl.club`"
-      - "Orchestration haute disponibilité sur Kubernetes"
-    text: "Déploiement gratuit de sites web, API et applications conteneurisées."
-    details: >
-      Évitez les coûts d'hébergement qui impacte vos dépenses de club. Fournissez simplement un Dockerfile ou une image Docker publique, et CEDILLE déploie votre projet sur notre infrastructure Kubernetes. Nous sommes aussi ouvert à des demandes spécifiques!
+      - fr-ca: "Déploiement depuis Dockerfile ou image Docker publique"
+        en: "Deploy from a Dockerfile or a public Docker image"
+      - fr-ca: "HTTPS automatique sur votre domaine ou un sous-domaine de `*.etsmtl.club`"
+        en: "Automatic HTTPS on your domain or a subdomain of *.etsmtl.club"
+      - fr-ca: "Orchestration haute disponibilité sur Kubernetes"
+        en: "High-availability orchestration on Kubernetes"
+    text:
+      fr-ca: "Déploiement gratuit de sites web, API et applications conteneurisées."
+      en: "Free deployment for websites, APIs, and containerized applications."
+    details:
+      fr-ca: "Évitez les coûts d'hébergement qui impacte vos dépenses de club. Fournissez simplement un Dockerfile ou une image Docker publique, et CEDILLE déploie votre projet sur notre infrastructure Kubernetes. Nous sommes aussi ouvert à des demandes spécifiques!"
+      en: "Keep hosting costs out of your club budget. Supply a Dockerfile or public Docker image and CEDILLE will deploy your project on our Kubernetes infrastructure. We also welcome requests with specific needs!"
 
   - id: "nextcloud"
     title: "Nextcloud"
@@ -42,7 +59,9 @@ sections:
     iconImage: "images/services/icons/nextcloud.svg"
     previewImage: "images/services/previews/nextcloud.webp"
     serviceLink: "https://nextcloud.etsmtl.club"
-    serviceLinkLabel: "Accéder à Nextcloud"
+    serviceLinkLabel:
+      fr-ca: "Accéder à Nextcloud"
+      en: "Open Nextcloud"
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/nextcloud-ReYENi6cCm"
     githubLink: "https://github.com/nextcloud"
     alternatives:
@@ -53,12 +72,18 @@ sections:
       - name: "Dropbox"
         icon: "images/services/alternatives/dropbox.svg"
     highlights:
-      - "Synchronisation PC, macOS, Linux et mobile"
-      - "Partage de dossiers d'équipe et liens publics"
-      - "Suite bureaucratique avec Collabora Online"
-    text: "Stockage, synchronisation et partage de fichiers."
-    details: >
-      Centralisez les documents, plans CAO, budgets et médias de votre club dans un espace cloud privé hébergé à l'ÉTS. Collaborez en temps réel depuis le navigateur ou synchronisez vos dossiers directement sur Windows, macOS, Linux et mobile.
+      - fr-ca: "Synchronisation PC, macOS, Linux et mobile"
+        en: "Sync across Windows, macOS, Linux, and mobile"
+      - fr-ca: "Partage de dossiers d'équipe et liens publics"
+        en: "Share team folders and public links"
+      - fr-ca: "Suite bureaucratique avec Collabora Online"
+        en: "Office tools with Collabora Online"
+    text:
+      fr-ca: "Stockage, synchronisation et partage de fichiers."
+      en: "File storage, synchronization, and sharing."
+    details:
+      fr-ca: "Centralisez les documents, plans CAO, budgets et médias de votre club dans un espace cloud privé hébergé à l'ÉTS. Collaborez en temps réel depuis le navigateur ou synchronisez vos dossiers directement sur Windows, macOS, Linux et mobile."
+      en: "Store your club’s documents, CAD files, budgets, and media in a private cloud hosted at ÉTS. Collaborate in your browser or sync folders directly across Windows, macOS, Linux, and mobile."
 
   - id: "vaultwarden"
     title: "Vaultwarden"
@@ -67,7 +92,9 @@ sections:
     iconImage: "images/services/icons/vaultwarden.svg"
     previewImage: "images/services/previews/vaultwarden.png"
     serviceLink: "https://vaultwarden.etsmtl.club"
-    serviceLinkLabel: "Accéder à Vaultwarden"
+    serviceLinkLabel:
+      fr-ca: "Accéder à Vaultwarden"
+      en: "Open Vaultwarden"
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/vaultwarden-Nk1czv4QL6"
     githubLink: "https://github.com/dani-garcia/vaultwarden"
     alternatives:
@@ -78,12 +105,18 @@ sections:
       - name: "Dashlane"
         icon: "images/services/alternatives/dashlane.svg"
     highlights:
-      - "Partage sécurisé des accès et collections par club"
-      - "Compatible avec les applications et extensions Bitwarden"
-      - "Générateur de mots de passe et codes 2FA (TOTP)"
-    text: "Coffre-fort chiffré pour gérer et partager les accès de votre équipe."
-    details: >
-      Évitez les mots de passe partagés sur Discord. Sauvegardez vos identifiants, clés API et codes 2FA dans des collections partagées par équipe, entièrement compatibles avec les extensions et applications Bitwarden.
+      - fr-ca: "Partage sécurisé des accès et collections par club"
+        en: "Secure access sharing and collections for each club"
+      - fr-ca: "Compatible avec les applications et extensions Bitwarden"
+        en: "Works with Bitwarden apps and extensions"
+      - fr-ca: "Générateur de mots de passe et codes 2FA (TOTP)"
+        en: "Password generator and two-factor codes (TOTP)"
+    text:
+      fr-ca: "Coffre-fort chiffré pour gérer et partager les accès de votre équipe."
+      en: "An encrypted vault for managing and sharing your team’s credentials."
+    details:
+      fr-ca: "Évitez les mots de passe partagés sur Discord. Sauvegardez vos identifiants, clés API et codes 2FA dans des collections partagées par équipe, entièrement compatibles avec les extensions et applications Bitwarden."
+      en: "Keep passwords out of Discord. Store credentials, API keys, and two-factor codes in shared team collections that work with Bitwarden apps and extensions."
 
   - id: "authentik"
     title: "Authentik"
@@ -92,7 +125,9 @@ sections:
     iconImage: "images/services/icons/authentik.svg"
     previewImage: "images/services/previews/authentik.jpg"
     serviceLink: "https://auth.etsmtl.club"
-    serviceLinkLabel: "Accéder au portail SSO"
+    serviceLinkLabel:
+      fr-ca: "Accéder au portail SSO"
+      en: "Open the SSO portal"
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/authentik-djlqcn1rDo"
     githubLink: "https://github.com/goauthentik/authentik"
     alternatives:
@@ -103,12 +138,18 @@ sections:
       - name: "Microsoft Entra ID"
         icon: "images/services/alternatives/microsoft-entra.svg"
     highlights:
-      - "Intégré aux comptes institutionnels de l'ÉTS"
-      - "Support OIDC, SAML 2.0, OAuth2 et LDAP"
-      - "Authentification multifacteur (MFA & Passkeys)"
-    text: "Connexion unique (SSO) intégrée aux comptes institutionnels de l'ÉTS."
-    details: >
-      Unifiez l'accès à vos outils grâce à un fournisseur d'identité moderne supportant OIDC, SAML et LDAP. Vos membres se connectent avec leur compte étudiant de l'ÉTS et gèrent leurs permissions par club depuis un seul portail.
+      - fr-ca: "Intégré aux comptes institutionnels de l'ÉTS"
+        en: "Integrated with ÉTS institutional accounts"
+      - fr-ca: "Support OIDC, SAML 2.0, OAuth2 et LDAP"
+        en: "Supports OIDC, SAML 2.0, OAuth2, and LDAP"
+      - fr-ca: "Authentification multifacteur (MFA & Passkeys)"
+        en: "Multifactor authentication and passkeys"
+    text:
+      fr-ca: "Connexion unique (SSO) intégrée aux comptes institutionnels de l'ÉTS."
+      en: "Single sign-on (SSO) integrated with ÉTS institutional accounts."
+    details:
+      fr-ca: "Unifiez l'accès à vos outils grâce à un fournisseur d'identité moderne supportant OIDC, SAML et LDAP. Vos membres se connectent avec leur compte étudiant de l'ÉTS et gèrent leurs permissions par club depuis un seul portail."
+      en: "Use one identity provider across your tools. Authentik supports OIDC, SAML, and LDAP. Your members can sign in with their ÉTS student accounts and manage club permissions from one portal."
 
   - id: "outline"
     title: "Outline"
@@ -117,9 +158,13 @@ sections:
     iconImage: "images/services/icons/outline.svg"
     previewImage: "images/services/previews/outline.png"
     serviceLink: "https://wiki.etsmtl.club"
-    serviceLinkLabel: "Explorer le wiki inter-club"
+    serviceLinkLabel:
+      fr-ca: "Explorer le wiki inter-club"
+      en: "Explore the shared club wiki"
     secondaryServiceLink: "/contact/"
-    secondaryServiceLinkLabel: "Demander un wiki privé"
+    secondaryServiceLinkLabel:
+      fr-ca: "Demander un wiki privé"
+      en: "Request a private wiki"
     secondaryServiceLinkExternal: false
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/outline-tS2qu2MKkB"
     githubLink: "https://github.com/outline"
@@ -131,12 +176,18 @@ sections:
       - name: "Google Docs"
         icon: "images/services/alternatives/google-docs.svg"
     highlights:
-      - "Édition collaborative temps réel"
-      - "Gestion des permissions et partage public"
-      - "Intégrations natives et aperçus intégrés (Figma, Miro, GitHub, API et webhooks)"
-    text: "Base de connaissances rapide et collaborative."
-    details: >
-      Préservez le savoir-faire de votre club avec un wiki gratuit et puissant. Chaque club peut obtenir sa propre instance dédiée, en plus de contribuez au wiki inter-clubs partagé.
+      - fr-ca: "Édition collaborative temps réel"
+        en: "Real-time collaborative editing"
+      - fr-ca: "Gestion des permissions et partage public"
+        en: "Permission management and public sharing"
+      - fr-ca: "Intégrations natives et aperçus intégrés (Figma, Miro, GitHub, API et webhooks)"
+        en: "Native integrations and previews for Figma, Miro, GitHub, APIs, and webhooks"
+    text:
+      fr-ca: "Base de connaissances rapide et collaborative."
+      en: "A fast, collaborative knowledge base."
+    details:
+      fr-ca: "Préservez le savoir-faire de votre club avec un wiki gratuit et puissant. Chaque club peut obtenir sa propre instance dédiée, en plus de contribuez au wiki inter-clubs partagé."
+      en: "Document what your club has learned with a free wiki. Each club can request its own instance and contribute to the shared wiki for all clubs."
 
   - id: "forgejo"
     title: "Forgejo"
@@ -145,7 +196,9 @@ sections:
     iconImage: "images/services/icons/forgejo.svg"
     previewImage: "images/services/previews/forgejo.png"
     serviceLink: "https://git.etsmtl.club"
-    serviceLinkLabel: "Accéder à Forgejo"
+    serviceLinkLabel:
+      fr-ca: "Accéder à Forgejo"
+      en: "Open Forgejo"
     wikiLink: "https://cedille.etsmtl.club/s/services/doc/forgejo-git-2sdrdAjWmD"
     repoLink: "https://codeberg.org/forgejo/forgejo"
     repoLabel: "Codeberg"
@@ -158,9 +211,14 @@ sections:
       - name: "Bitbucket"
         icon: "images/services/alternatives/bitbucket.svg"
     highlights:
-      - "CI/CD intégré avec Forgejo Actions et analyse SonarQube"
-      - "Authentification SSO Authentik et gestion des équipes par club"
-    text: "Forge Git libre et autohébergée."
-    details: >
-      Hébergez le code source, les tickets et les merge requests de votre club. Automatisez vos tests et déploiements avec Forgejo Actions et analysez votre code avec SonarQube.
+      - fr-ca: "CI/CD intégré avec Forgejo Actions et analyse SonarQube"
+        en: "CI/CD with Forgejo Actions and SonarQube analysis"
+      - fr-ca: "Authentification SSO Authentik et gestion des équipes par club"
+        en: "Authentik SSO and club-level team management"
+    text:
+      fr-ca: "Forge Git libre et autohébergée."
+      en: "A self-hosted, open-source Git forge."
+    details:
+      fr-ca: "Hébergez le code source, les tickets et les merge requests de votre club. Automatisez vos tests et déploiements avec Forgejo Actions et analysez votre code avec SonarQube."
+      en: "Host your club’s source code, issues, and merge requests. Automate tests and deployments with Forgejo Actions and analyze your code with SonarQube."
 ---

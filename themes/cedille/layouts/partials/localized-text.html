@@ -1,0 +1,5 @@
+{{- $text := . -}}
+{{- if reflect.IsMap . -}}
+  {{- $text = or (index . site.Language.Name) (index . site.Sites.Default.Language.Name) -}}
+{{- end -}}
+{{- return $text -}}

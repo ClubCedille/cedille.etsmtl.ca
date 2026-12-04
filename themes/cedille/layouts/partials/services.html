@@ -9,7 +9,7 @@
   class="services-stage is-overview"
   data-services-stage
   style="--service-accent: #FFA500;"
-  aria-label="{{ .title }}"
+  data-language-key="services-region-label" data-language-attributes="aria-label" aria-label="{{ partial "localized-text.html" .title }}"
 >
   <!-- Full-bleed crossfading preview backdrops -->
   <div class="stage-backdrops" aria-hidden="true">
@@ -43,7 +43,7 @@
           <div
             class="stage-dock"
             role="tablist"
-            aria-label="Choisir un service open source"
+            data-language-key="services-dock-label" data-language-attributes="aria-label" aria-label="{{ T "services_choose" }}"
             data-stage-dock
           >
             {{ range $index, $svc := $services }}
@@ -55,7 +55,7 @@
               aria-selected="false"
               aria-controls="panel-{{ $svc.id }}"
               tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}"
-              data-stage-tile="{{ $svc.id }}"
+              data-stage-tile="{{ $svc.id }}" data-language-scope="{{ $svc.id }}"
               data-service-index="{{ $index }}"
               data-service-accent="{{ $svc.accentColor | default "#FFA500" }}"
               {{ printf `style="--tile-accent: %s; --tile-bg: %s;"` ($svc.accentColor | default "#FFA500") ($svc.tileGradient | default "linear-gradient(145deg, #1f2937 0%, #111827 100%)") | safeHTMLAttr }}
@@ -73,14 +73,14 @@
                 <i class="{{ $svc.icon }} stage-tile-fallback-icon" aria-hidden="true"></i>
                 {{ end }}
               </span>
-              <span class="stage-tile-label">{{ $svc.title }}</span>
+              <span class="stage-tile-label" data-language-key="services-tile-title" data-language-content="text">{{ partial "localized-text.html" $svc.title }}</span>
             </button>
             {{ end }}
           </div>
 
           <div class="stage-dock-controls d-none d-md-flex">
             <span class="stage-kbd-hint d-none d-lg-inline-flex" aria-hidden="true">
-              <kbd>←</kbd><kbd>→</kbd> naviguer
+              <kbd>←</kbd><kbd>→</kbd> <span data-language-key="services-keyboard-hint" data-language-content="text">{{ T "services_keyboard_hint" }}</span>
             </span>
           </div>
         </div>
@@ -95,10 +95,10 @@
           class="stage-panel stage-panel-overview is-active"
           id="panel-overview"
           data-stage-panel="overview"
-          aria-label="Vue d'ensemble des services"
+          data-language-key="services-overview-label" data-language-attributes="aria-label" aria-label="{{ T "services_overview_label" }}"
         >
-          <h2 class="stage-title">{{ $overview.title | default .title }}</h2>
-          <p class="stage-overview-text">{{ $overview.text | markdownify }}</p>
+          <h2 class="stage-title" data-language-key="services-overview-title" data-language-content="text">{{ partial "localized-text.html" ($overview.title | default .title) }}</h2>
+          <p class="stage-overview-text" data-language-key="services-overview-copy" data-language-content="html">{{ replace (partial "localized-text.html" $overview.text) "{partners}" (partial "page-url.html" "/partenaires") | markdownify }}</p>
         </article>
 
         {{ range $index, $svc := $services }}
@@ -107,7 +107,7 @@
           role="tabpanel"
           id="panel-{{ $svc.id }}"
           aria-labelledby="tab-{{ $svc.id }}"
-          data-stage-panel="{{ $svc.id }}"
+          data-stage-panel="{{ $svc.id }}" data-language-scope="{{ $svc.id }}"
           hidden
         >
           <!-- Title & Tagline -->
@@ -127,9 +127,9 @@
               >
             </span>
             {{ end }}
-            <h2 class="stage-title">{{ $svc.title }}</h2>
+            <h2 class="stage-title" data-language-key="services-panel-title" data-language-content="text">{{ partial "localized-text.html" $svc.title }}</h2>
           </div>
-          <p class="stage-tagline">{{ $svc.text }}</p>
+          <p class="stage-tagline" data-language-key="services-panel-tagline" data-language-content="text">{{ partial "localized-text.html" $svc.text }}</p>
 
           <!-- Primary Access Actions -->
           {{ if or $svc.serviceLink $svc.secondaryServiceLink }}
@@ -137,11 +137,11 @@
             {{ if $svc.serviceLink }}
             {{ $isExternal := ne $svc.serviceLinkExternal false }}
             <a
-              href="{{ if $isExternal }}{{ $svc.serviceLink }}{{ else }}{{ $svc.serviceLink | relURL }}{{ end }}"
+              data-language-key="services-primary-link" data-language-attributes="href" href="{{ if $isExternal }}{{ $svc.serviceLink }}{{ else }}{{ partial "page-url.html" $svc.serviceLink }}{{ end }}"
               {{ if $isExternal }}target="_blank" rel="noopener noreferrer"{{ end }}
               class="stage-btn stage-btn-primary"
             >
-              <span>{{ $svc.serviceLinkLabel }}</span>
+              <span data-language-key="services-primary-label" data-language-content="text">{{ partial "localized-text.html" $svc.serviceLinkLabel }}</span>
               <i class="bi {{ if $isExternal }}bi-box-arrow-up-right{{ else }}bi-arrow-right{{ end }}" aria-hidden="true"></i>
             </a>
             {{ end }}
@@ -149,11 +149,11 @@
             {{ if $svc.secondaryServiceLink }}
             {{ $isSecondaryExternal := ne $svc.secondaryServiceLinkExternal false }}
             <a
-              href="{{ if $isSecondaryExternal }}{{ $svc.secondaryServiceLink }}{{ else }}{{ $svc.secondaryServiceLink | relURL }}{{ end }}"
+              data-language-key="services-secondary-link" data-language-attributes="href" href="{{ if $isSecondaryExternal }}{{ $svc.secondaryServiceLink }}{{ else }}{{ partial "page-url.html" $svc.secondaryServiceLink }}{{ end }}"
               {{ if $isSecondaryExternal }}target="_blank" rel="noopener noreferrer"{{ end }}
               class="stage-btn stage-btn-glass"
             >
-              <span>{{ $svc.secondaryServiceLinkLabel }}</span>
+              <span data-language-key="services-secondary-label" data-language-content="text">{{ partial "localized-text.html" $svc.secondaryServiceLinkLabel }}</span>
               <i class="bi {{ if $isSecondaryExternal }}bi-box-arrow-up-right{{ else }}bi-arrow-right{{ end }}" aria-hidden="true"></i>
             </a>
             {{ end }}
@@ -168,10 +168,10 @@
             <div class="stage-details-content">
 
               {{ with $svc.alternatives }}
-              <div class="stage-alternatives" aria-label="Alternatives propriétaires remplacées">
+              <div class="stage-alternatives" data-language-key="services-alternatives-label" data-language-attributes="aria-label" aria-label="{{ T "services_alternatives_label" }}">
                 <span class="stage-alternatives-label">
                   <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
-                  <span>Alternative libre à</span>
+                  <span data-language-key="services-alternatives-copy" data-language-content="text">{{ T "services_alternatives" }}</span>
                 </span>
                 <ul class="stage-alternatives-list">
                   {{ range . }}
@@ -191,7 +191,7 @@
               {{ end }}
 
               {{ with $svc.details }}
-              <p class="stage-description">{{ . }}</p>
+              <p class="stage-description" data-language-key="services-details" data-language-content="text">{{ partial "localized-text.html" . }}</p>
               {{ end }}
 
               {{ with $svc.highlights }}
@@ -199,7 +199,7 @@
                 {{ range . }}
                 <li>
                   <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                  <span>{{ . | markdownify }}</span>
+                  <span data-language-key="services-highlight" data-language-content="html">{{ partial "localized-text.html" . | markdownify }}</span>
                 </li>
                 {{ end }}
               </ul>
@@ -210,14 +210,14 @@
                 {{ if $svc.wikiLink }}
                 <a href="{{ $svc.wikiLink }}" target="_blank" rel="noopener noreferrer" class="stage-btn stage-btn-glass">
                   <i class="bi bi-book" aria-hidden="true"></i>
-                  <span>Documentation</span>
+                  <span data-language-key="services-wiki" data-language-content="text">{{ T "services_docs" }}</span>
                 </a>
                 {{ end }}
 
                 {{ if $repoLink }}
                 {{ $repoLabel := $svc.repoLabel | default "GitHub" }}
                 {{ $repoIcon := $svc.repoIcon | default "bi-github" }}
-                <a href="{{ $repoLink }}" target="_blank" rel="noopener noreferrer" class="stage-btn stage-btn-glass" aria-label="Dépôt {{ $repoLabel }} de {{ $svc.title }}">
+                <a href="{{ $repoLink }}" target="_blank" rel="noopener noreferrer" class="stage-btn stage-btn-glass" data-language-key="services-repo-label" data-language-attributes="aria-label" aria-label="{{ T "services_repo" (dict "Host" $repoLabel "Service" (partial "localized-text.html" $svc.title)) }}">
                   <i class="bi {{ $repoIcon }}" aria-hidden="true"></i>
                   <span>{{ $repoLabel }}</span>
                 </a>
@@ -248,7 +248,7 @@
                 class="stage-dot"
                 data-stage-dot="{{ $svc.id }}"
                 data-service-index="{{ $index }}"
-                aria-label="Afficher {{ $svc.title }}"
+                data-language-scope="{{ $svc.id }}" data-language-key="services-dot-label" data-language-attributes="aria-label" aria-label="{{ T "services_show" (dict "Service" (partial "localized-text.html" $svc.title)) }}"
               ></button>
               {{ end }}
             </div>
@@ -259,7 +259,7 @@
               hidden
             >
               <i class="bi bi-grid" aria-hidden="true"></i>
-              <span>Vue d'ensemble</span>
+              <span data-language-key="services-overview-button" data-language-content="text">{{ T "services_overview" }}</span>
             </button>
           </div>
 
@@ -267,16 +267,20 @@
             type="button"
             class="stage-next-teaser"
             data-stage-next
-            aria-label="Explorer le premier service"
+            data-language-key="services-next-labels" data-language-attributes="data-label-first data-label-next"
+            data-label-first="{{ T "services_first" }}"
+            data-label-next="{{ T "services_next" }}"
+            aria-label="{{ T "services_first" }}"
           >
             <span
               class="stage-next-eyebrow"
               data-stage-next-eyebrow
-              data-label-overview="Découvrir"
-              data-label-selected="Service suivant"
-            >Découvrir</span>
+              data-language-key="services-next-captions" data-language-attributes="data-label-overview data-label-selected"
+              data-label-overview="{{ T "services_discover" }}"
+              data-label-selected="{{ T "services_next_caption" }}"
+            >{{ T "services_discover" }}</span>
             <span class="stage-next-name" data-stage-next-name>
-              {{- $first.title -}}
+              {{- partial "localized-text.html" $first.title -}}
             </span>
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>

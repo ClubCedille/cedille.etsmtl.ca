@@ -105,6 +105,42 @@ body{
     padding: 0.75rem 0;
 }
 
+.cedille-language-switch {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-inline: 0.5rem;
+    padding: 0.125rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.5rem;
+}
+
+.cedille-language-switch a {
+    display: grid;
+    min-width: 2rem;
+    min-height: 2rem;
+    place-items: center;
+    border-radius: 0.375rem;
+    color: #f3f4f6;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cedille-language-switch a:hover {
+    text-decoration: underline;
+}
+
+.cedille-language-switch a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+}
+
+.cedille-language-switch [aria-current="page"] {
+    color: #080808;
+    background-color: #ffa500;
+}
+
 /* Brand & Interactive Shell */
 .shell-wrapper {
     position: relative;
@@ -571,6 +607,14 @@ body{
 
 /* Mobile & Tablet Collapsible Drawer */
 @media only screen and (max-width: 991.98px) {
+    .shell-wrapper {
+        position: static;
+    }
+
+    .shell-output {
+        left: 0.75rem;
+    }
+
     .shell-input:focus,
     .shell-input:not(:placeholder-shown) {
         width: 7rem;

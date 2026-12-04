@@ -1,30 +1,50 @@
 ---
 enable: true
-title: "Des compétences pour le monde professionnel"
-subtitle: "CEDILLE est un complément à vos études et une opportunité d'appliquer votre expertise sur des systèmes de production réels."
+title:
+  fr-ca: "Des compétences pour le monde professionnel"
+  en: "Skills you’ll use in the workplace"
+subtitle:
+  fr-ca: "CEDILLE est un complément à vos études et une opportunité d'appliquer votre expertise sur des systèmes de production réels."
+  en: "Put what you learn at ÉTS into practice by working on real production systems with CEDILLE."
 pillars:
-  - title: "Infonuagique & DevOps"
+  - title:
+      fr-ca: "Infonuagique & DevOps"
+      en: "Cloud & DevOps"
     icon: "bi bi-cloud-arrow-up-fill"
     color: "#ff6b00"
     bgColor: "rgba(255, 107, 0, 0.12)"
-    description: "Automatisation de pipelines CI/CD, conteneurisation Docker, orchestration Kubernetes cloud-native et infrastructure-as-code avec Terraform et Ansible."
+    description:
+      fr-ca: "Automatisation de pipelines CI/CD, conteneurisation Docker, orchestration Kubernetes cloud-native et infrastructure-as-code avec Terraform et Ansible."
+      en: "CI/CD pipeline automation, Docker containers, cloud-native Kubernetes orchestration, and infrastructure as code with Terraform and Ansible."
     tags: ["Kubernetes", "Docker", "CI/CD", "Linux", "Bash", "Terraform", "HashiCorp Vault", "Ansible"]
-  - title: "Développement"
+  - title:
+      fr-ca: "Développement"
+      en: "Software development"
     icon: "bi bi-code-slash"
     color: "#0d6efd"
     bgColor: "rgba(13, 110, 253, 0.12)"
-    description: "Conception de systèmes distribués, de microservices, de CLIs et d’outils d’automatisation."
+    description:
+      fr-ca: "Conception de systèmes distribués, de microservices, de CLIs et d’outils d’automatisation."
+      en: "Design distributed systems, microservices, command-line interfaces, and automation tools."
     tags: ["Go", "Python", "Systèmes distribués", "Microservices", "Cloud-Native", "Backend"]
-  - title: "SRE & Fiabilité Systèmes"
+  - title:
+      fr-ca: "SRE & Fiabilité Systèmes"
+      en: "SRE & systems reliability"
     icon: "bi bi-shield-check"
     color: "#198754"
     bgColor: "rgba(25, 135, 84, 0.12)"
-    description: "Surveillance en temps réel, métriques avec Netdata et Coroot, gestion des incidents et maintien d'une haute disponibilité."
+    description:
+      fr-ca: "Surveillance en temps réel, métriques avec Netdata et Coroot, gestion des incidents et maintien d'une haute disponibilité."
+      en: "Real-time monitoring, metrics with Netdata and Coroot, incident management, and high availability."
     tags: ["Prometheus", "Grafana", "Netdata", "Coroot", "Logs", "Metrics", "Trace"]
-  - title: "Hébergement & Services Cloud"
+  - title:
+      fr-ca: "Hébergement & Services Cloud"
+      en: "Hosting & cloud services"
     icon: "bi bi-hdd-network-fill"
     color: "#6f42c1"
     bgColor: "rgba(111, 66, 193, 0.12)"
-    description: "Déploiement et maintien d'outils souverains et gratuits pour les clubs de l'ÉTS (Authentik, Nextcloud, Vaultwarden, Outline)."
+    description:
+      fr-ca: "Déploiement et maintien d'outils souverains et gratuits pour les clubs de l'ÉTS (Authentik, Nextcloud, Vaultwarden, Outline)."
+      en: "Deploy and maintain free, independently operated tools for ÉTS clubs, including Authentik, Nextcloud, Vaultwarden, and Outline."
     tags: ["Authentik", "Nextcloud", "Vaultwarden", "Outline"]
 ---

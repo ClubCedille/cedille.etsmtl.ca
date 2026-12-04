@@ -1,0 +1,11 @@
+{{- $current := .page.Language.Name -}}
+{{- $fragment := .fragment | default "" -}}
+{{- if .page.IsTranslated }}
+<div data-language-scope="{{ if $fragment }}footer{{ else }}header{{ end }}"
+  data-language-key="selector" data-language-attributes="aria-label" class="cedille-language-switch" role="group" aria-label="{{ T "language_selector" }}">
+  {{- range .page.AllTranslations }}
+    <a href="{{ printf "%s%s" .RelPermalink $fragment }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}"
+      aria-label="{{ .Language.Label }}" data-language-choice="{{ .Language.Name }}"{{ if eq $current .Language.Name }} aria-current="page"{{ end }}>{{ index (split .Language.Name "-") 0 | upper }}</a>
+  {{- end }}
+</div>
+{{- end }}

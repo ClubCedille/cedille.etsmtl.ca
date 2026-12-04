@@ -1,16 +1,28 @@
 ---
 enable: true
-title: "Équipe"
-subtitle: "L'équipe d'étudiants passionnés qui administre l'infrastructure, développe nos projets et promeut les technologies open source à l'ÉTS."
+title:
+  fr-ca: "Équipe"
+  en: "Team"
+subtitle:
+  fr-ca: "L'équipe d'étudiants passionnés qui administre l'infrastructure, développe nos projets et promeut les technologies open source à l'ÉTS."
+  en: "Meet the students who run our infrastructure, build our projects, and promote open-source technologies at ÉTS."
 teamImage: "images/membres/team-wide.jpg"
 button:
-  becomingMember: "Rejoindre l'équipe"
+  becomingMember:
+    fr-ca: "Rejoindre l'équipe"
+    en: "Join the team"
   url: "/contact/"
-  tagline: "Envie de participer à CEDILLE?"
-  description: "Que vous soyez passionné de Linux, d'administration système, de DevOps, de développement logiciel ou simplement curieux d'apprendre au sein d'une équipe motivée, rejoignez-nous !"
+  tagline:
+    fr-ca: "Envie de participer à CEDILLE?"
+    en: "Want to get involved with CEDILLE?"
+  description:
+    fr-ca: "Que vous soyez passionné de Linux, d'administration système, de DevOps, de développement logiciel ou simplement curieux d'apprendre au sein d'une équipe motivée, rejoignez-nous !"
+    en: "Whether you’re passionate about Linux, systems administration, DevOps, or software development, or just curious to learn with a motivated team, join us!"
 responsables:
   - name: "Alexandre Baudouin Vegas"
-    post: "Capitaine & Responsable Partenariat"
+    post:
+      fr-ca: "Capitaine & Responsable Partenariat"
+      en: "Captain & Partnerships Lead"
     social:
       - title: github
         url: "https://github.com/alexvegas22"
@@ -19,7 +31,9 @@ responsables:
     image: "images/membres/photoalex.jpg"
 
   - name: "Julien Giguère"
-    post: "Co-Capitaine & Responsable SRE"
+    post:
+      fr-ca: "Co-Capitaine & Responsable SRE"
+      en: "Co-captain & SRE Lead"
     social:
       - title: github
         url: "https://github.com/JulienGiguere"
@@ -28,7 +42,9 @@ responsables:
     image: "images/membres/julieng.jpg"
 
   - name: "Andrei Anton"
-    post: "Trésorier & Responsable Déploiement"
+    post:
+      fr-ca: "Trésorier & Responsable Déploiement"
+      en: "Treasurer & Deployment Lead"
     social:
       - title: github
         url: "https://github.com/andrei22131"
@@ -37,7 +53,9 @@ responsables:
     image: "images/membres/andrei-anton.jpg"
 
   - name: "Emilien Busson"
-    post: "Responsable Cloud"
+    post:
+      fr-ca: "Responsable Cloud"
+      en: "Cloud Lead"
     social:
         - title: github
           url: "https://github.com/Emilinkb"
@@ -46,7 +64,9 @@ responsables:
     image: "images/membres/emilien-busson.jpg"
 
   - name: "Yann Mijatovic"
-    post: "Responsable Services"
+    post:
+      fr-ca: "Responsable Services"
+      en: "Services Lead"
     social:
       - title: github
         url: "https://github.com/Oxsw1ng"
@@ -55,7 +75,9 @@ responsables:
     image: "images/membres/yann.jpg"
 
   - name: "Louis Raymond"
-    post: "Responsable Infrastructure"
+    post:
+      fr-ca: "Responsable Infrastructure"
+      en: "Infrastructure Lead"
     social:
       - title: github
         url: "https://github.com/greatsymphonia"
@@ -64,7 +86,9 @@ responsables:
     image: "images/membres/louis.jpg"
 
   - name: "Mathieu Gouveia Sousa"
-    post: "Responsable Développement & Adj. Partenariat"
+    post:
+      fr-ca: "Responsable Développement & Adj. Partenariat"
+      en: "Development Lead & Deputy Partnerships Lead"
     social:
       - title: github
         url: "https://github.com/hodux"
@@ -74,7 +98,9 @@ responsables:
 
 membres:
   - name: "Hassaan Bahsoun"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/HassaanBahsoun"
@@ -83,7 +109,9 @@ membres:
     image: "images/membres/hassaan.jpg"
 
   - name: "Ethan Chea"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/Thanthan77"
@@ -92,7 +120,9 @@ membres:
     image: "images/membres/Ethan_Chea.png"
 
   - name: "Oumaima Lairani"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
         - title: github
           url: "https://github.com/Aeneid201"
@@ -101,7 +131,9 @@ membres:
     image: "images/membres/oumaima-lairani.jpg"
 
   - name: "Ahmed Azibe Bouhari"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/Ahmedchalack"
@@ -110,7 +142,9 @@ membres:
     image: "images/membres/ahmedChalack.jpg"
 
   - name: "Thierry Dorion"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
     - title: github
       url: "https://github.com/Kyohkotsu"
@@ -119,7 +153,9 @@ membres:
     image: "images/membres/thierry.jpg"
 
   - name: "Paul Nguyen"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/nqlp"
@@ -129,7 +165,9 @@ membres:
 
 anciensmembres:
   - name: "Jonathan Lopez"
-    post: "Ancien capitaine"
+    post:
+      fr-ca: "Ancien capitaine"
+      en: "Former captain"
     social:
       - title: github
         url: "https://github.com/SonOfLope"
@@ -138,7 +176,9 @@ anciensmembres:
     image: "images/membres/jolopez.jpg"
 
   - name: "Simon Boyer"
-    post: "Ancien Trésorier"
+    post:
+      fr-ca: "Ancien Trésorier"
+      en: "Former treasurer"
     social:
       - title: github
         url: "https://github.com/Simon-Boyer"
@@ -147,7 +187,9 @@ anciensmembres:
     image: "images/membres/simon-boyer.jpg"
 
   - name: "Michael Sakellaropoulos"
-    post: "Exec"
+    post:
+      fr-ca: "Exec"
+      en: "Executive"
     social:
       - title: github
         url: "https://github.com/mj-sakellaropoulos"
@@ -156,7 +198,9 @@ anciensmembres:
     image: "images/membres/msakellaropoulos.png"
 
   - name: "James Talbi"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/Endlessflow"
@@ -165,7 +209,9 @@ anciensmembres:
     image: "images/membres/jamestalbi.jpg"
 
   - name: "Edvin Honda"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/EdvinHonda"
@@ -173,7 +219,9 @@ anciensmembres:
         url: "https://www.linkedin.com/in/edvin-honda-00b941220/"
 
   - name: "Sebastian Perez"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/Epsot"
@@ -182,7 +230,9 @@ anciensmembres:
     image: "images/membres/sebastianPerez.jpg"
 
   - name: "Etienne Ouellette-Halle"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/etienneoh"
@@ -191,7 +241,9 @@ anciensmembres:
     image: "images/membres/etienneOuelletteHalle.jpg"
     
   - name: "William Lemire"
-    post: "Ancien Trésorier"
+    post:
+      fr-ca: "Ancien Trésorier"
+      en: "Former treasurer"
     social:
       - title: github
         url: "https://github.com/RussellJimmies"
@@ -200,7 +252,9 @@ anciensmembres:
     image: "images/membres/williamlemire.jpg"
 
   - name: "Roch D'amour"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/notarock"
@@ -209,11 +263,15 @@ anciensmembres:
     image: "images/membres/Roch.jpg"
 
   - name: "Guyllaume Rousseau"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     image: "images/membres/guyllaume.jpg"
 
   - name: "Thomas Cardin"
-    post: "Co-Capitaine"
+    post:
+      fr-ca: "Co-Capitaine"
+      en: "Co-captain"
     social:
       - title: github
         url: "https://github.com/ThomasCardin"
@@ -222,7 +280,9 @@ anciensmembres:
     image: "images/membres/tcardin.jpg"
 
   - name: "Bayes Diarra"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://github.com/bayes-diarra"
@@ -230,16 +290,22 @@ anciensmembres:
         url: "https://www.linkedin.com/in/bayes-diarra-b67537177"
 
   - name: "Bryan Ndjeutcha"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://gitlab.com/snakedye"
 
   - name: "Tristan Gosselin-Hane"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
 
   - name: "Antoine Abel"
-    post: "Trésorier 2020-2022"
+    post:
+      fr-ca: "Trésorier 2020-2022"
+      en: "Treasurer, 2020–2022"
     social:
       - title: github
         url: "https://github.com/AntoineAbel164"
@@ -248,7 +314,9 @@ anciensmembres:
     image: "images/membres/antoine.jpeg"
 
   - name: "Charles Guertin"
-    post: "Ancien Chef d'équipe SRE / Ancien Capitaine 2019-2021"
+    post:
+      fr-ca: "Ancien Chef d'équipe SRE / Ancien Capitaine 2019-2021"
+      en: "Former SRE Team Lead / Former Captain, 2019–2021"
     social:
       - title: github
         url: "https://github.com/cguertin14/"
@@ -257,7 +325,9 @@ anciensmembres:
     image: "images/membres/cguertz.jpg"
 
   - name: "Nicolas Berbiche"
-    post: "Ancien Co-Capitaine"
+    post:
+      fr-ca: "Ancien Co-Capitaine"
+      en: "Former co-captain"
     social:
       - title: github
         url: "https://github.com/berbiche"
@@ -266,7 +336,9 @@ anciensmembres:
     image: "images/membres/nberbiche.jpg"
 
   - name: "Alexandre-Xavier Labonté-Lamoureux"
-    post: "Ancien Membre et Mentor / Précédemment: Trésorier et chef de projet"
+    post:
+      fr-ca: "Ancien Membre et Mentor / Précédemment: Trésorier et chef de projet"
+      en: "Former Member and Mentor / Previously Treasurer and Project Lead"
     social:
       - title: github
         url: "https://github.com/axdoomer"
@@ -275,24 +347,32 @@ anciensmembres:
     image: "images/membres/axdoomer.jpg"
 
   - name: "Lydia Akrour"
-    post: "Ancien capitaine"
+    post:
+      fr-ca: "Ancien capitaine"
+      en: "Former captain"
     social: []
     image: "images/membres/anonyme.jpg"
 
   - name: "Mauricio Figueroa"
-    post: "Ancien trésorier"
+    post:
+      fr-ca: "Ancien trésorier"
+      en: "Former treasurer"
     social: []
     image: "images/membres/anonyme.jpg"
 
   - name: "Yamlal Gotame"
-    post: "Ancien capitaine"
+    post:
+      fr-ca: "Ancien capitaine"
+      en: "Former captain"
     social:
       - title: linkedin
         url: "https://ca.linkedin.com/in/ygotame"
     image: "images/membres/batman.jpg"
 
   - name: "Jalil Bengoufa"
-    post: "Membre / Anciennement: Co-Capitaine"
+    post:
+      fr-ca: "Membre / Anciennement: Co-Capitaine"
+      en: "Member / Former Co-captain"
     social:
       - title: github
         url: "https://github.com/jalilbengoufa"
@@ -301,51 +381,69 @@ anciensmembres:
     image: "images/membres/jalil.jpg"
 
   - name: "Van Duc Nguyen"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social: []
     image: "images/membres/duc.jpg"
 
   - name: "Xavier Langlais-Savage"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social: []
     image: "images/membres/anonyme.jpg"
 
   - name: "Javier Beltran"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social: []
     image: "images/membres/javier.jpg"
 
   - name: "Ilyass Arbaoui"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social: []
     image: "images/membres/anonyme.jpg"
 
   - name: "Bernard Claing"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social: []
     image: "images/membres/bernard.jpg"
 
   - name: "Patrick Laurin"
-    post: "Ancien capitaine et cofondateur"
+    post:
+      fr-ca: "Ancien capitaine et cofondateur"
+      en: "Former captain and co-founder"
     social:
       - title: linkedin
         url: "https://ca.linkedin.com/in/laurinpatrick"
     image: "images/membres/mosieurlaurin.jpg"
 
   - name: "Arthur Gambet"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social: []
     image: "images/membres/arthur.jpg"
 
   - name: "Samuel Cardinal"
-    post: "Ancien capitaine"
+    post:
+      fr-ca: "Ancien capitaine"
+      en: "Former captain"
     social:
       - title: linkedin
         url: "https://ca.linkedin.com/in/samuelcardinal"
     image: "images/membres/samuel.jpg"
 
   - name: "Julien Robitaille"
-    post: "Ancien Co-Capitaine"
+    post:
+      fr-ca: "Ancien Co-Capitaine"
+      en: "Former co-captain"
     social:
       - title: github
         url: "https://www.github.com/JulienRobitaille"
@@ -354,21 +452,27 @@ anciensmembres:
     image: "images/membres/julien.jpg"
 
   - name: "Michael Faille"
-    post: "Architecte DevOps et leader en fiabilité / Anciennement: initiateur, cofondateur et capitaine"
+    post:
+      fr-ca: "Architecte DevOps et leader en fiabilité / Anciennement: initiateur, cofondateur et capitaine"
+      en: "DevOps Architect and Reliability Lead / Previously Initiator, Co-founder, and Captain"
     social:
       - title: github
         url: "https://www.github.com/mikefaille"
     image: "images/membres/michael.jpg"
 
   - name: "Raphaël Bouchard"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social:
       - title: github
         url: "https://www.github.com/waldo121"
     image: "images/membres/raphaël.jpg"
 
   - name: "Vincent Perrier"
-    post: "Membre"
+    post:
+      fr-ca: "Membre"
+      en: "Member"
     social: []
     image: "images/membres/anonyme.jpg"
 

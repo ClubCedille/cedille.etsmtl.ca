@@ -13,23 +13,23 @@
         <div class="row g-3 g-md-4 justify-content-center mb-4">
           <div class="col-12 col-md-6">
             <div class="card border-0 shadow-sm overflow-hidden rounded-3">
-              <img src="{{ .image1 | relURL }}" alt="Partenariat CEDILLE" class="img-fluid w-100" style="height: 280px; object-fit: cover;">
+              <img data-language-key="partenaires-alt" data-language-attributes="alt" src="{{ .image1 | relURL }}" alt="{{ T "partners_image_alt" }}" class="img-fluid w-100" style="height: 280px; object-fit: cover;">
             </div>
           </div>
           <div class="col-12 col-md-6">
             <div class="card border-0 shadow-sm overflow-hidden rounded-3">
-              <img src="{{ .image2 | relURL }}" alt="Partenariat CEDILLE" class="img-fluid w-100" style="height: 280px; object-fit: cover;">
+              <img data-language-key="partenaires-alt-2" data-language-attributes="alt" src="{{ .image2 | relURL }}" alt="{{ T "partners_image_alt" }}" class="img-fluid w-100" style="height: 280px; object-fit: cover;">
             </div>
           </div>
         </div>
-        <p class="lead mx-auto mb-0" style="max-width: 820px;">
-          {{ .text }}
+        <p data-language-key="partenaires-text" data-language-content="text" class="lead mx-auto mb-0" style="max-width: 820px;">
+          {{ partial "localized-text.html" .text }}
         </p>
       </div>
     </div>
     {{ end }}
 
-    {{ $emptyTierText := .emptyTierText | default "Aucun en ce moment, soyez le premier!" }}
+    {{ $emptyTierText := partial "localized-text.html" .emptyTierText }}
 
     <!-- sponsors -->
     {{ range $tier := .tiers }}
@@ -40,10 +40,10 @@
         {{ end }}
       {{ end }}
 
-      <div class="tier-section mb-5 text-center" id="tier-{{ $tier.id }}">
+      <div data-language-scope="{{ $tier.id }}" class="tier-section mb-5 text-center" id="tier-{{ $tier.id }}">
         <div class="mb-4 d-flex flex-column align-items-center">
-          <h3 class="fw-bold m-4">
-            {{ $tier.name }}
+          <h3 data-language-key="partenaires-name" data-language-content="text" class="fw-bold m-4">
+            {{ partial "localized-text.html" $tier.name }}
           </h3>
           <div style="height: 3px; width: 450px; max-width: 85%; background-color: {{ $tier.color }}; border-radius: 2px;"></div>
         </div>
@@ -66,14 +66,14 @@
           {{ end }}
         </div>
         {{ else }}
-        <p class="text-muted my-4 pb-4">{{ $emptyTierText }}</p>
+        <p data-language-key="partenaires-empty-tier" data-language-content="text" class="text-muted my-4 pb-4">{{ $emptyTierText }}</p>
         {{ end }}
       </div>
       {{ if eq $tier.id "bronze" }}
       <div class="my-5">
         <div class="p-3 rounded-3 text-center bg-light shadow-sm border" style="max-width: 1000px; margin: 0 auto;">
-          <p class="mb-0 text-muted">
-            Nous sommes un fier club étudiant de l'ÉTS et nous les remercions pour notre espace au sein de l'école.
+          <p data-language-key="partenaires-partners-ets-thanks" data-language-content="text" class="mb-0 text-muted">
+            {{ T "partners_ets_thanks" }}
           </p>
         </div>
       </div>
@@ -87,17 +87,17 @@
         <div class="mb-3 text-warning fs-1">
           <i class="fa-solid fa-handshake"></i>
         </div>
-        <h4 class="fw-bold mb-2">{{ .partnerLink.title }}</h4>
-        <p class="text-muted mx-auto mb-4" style="max-width: 640px;">
-          {{ .partnerLink.text }}
+        <h4 data-language-key="partenaires-title" data-language-content="text" class="fw-bold mb-2">{{ partial "localized-text.html" .partnerLink.title }}</h4>
+        <p data-language-key="partenaires-text-2" data-language-content="text" class="text-muted mx-auto mb-4" style="max-width: 640px;">
+          {{ partial "localized-text.html" .partnerLink.text }}
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-          <a href="/contact/" class="btn btn-warning px-5 py-2 fw-bold">
-            <i class="fa-solid fa-envelope me-2"></i>{{ .partnerLink.buttonContactLink }}
+          <a data-language-key="partenaires-href" data-language-attributes="href" href="{{ partial "page-url.html" "/contact" }}" class="btn btn-warning px-5 py-2 fw-bold">
+            <i class="fa-solid fa-envelope me-2"></i><span data-language-key="partenaires-button-contact-link" data-language-content="text">{{ partial "localized-text.html" .partnerLink.buttonContactLink }}</span>
           </a>
           {{ with $pdf }}
-          <a href="{{ .Permalink }}" target="_blank" rel="noopener noreferrer" class="btn btn-warning px-5 py-2 fw-bold">
-            <i class="fa-solid fa-file-pdf me-2"></i>{{ hugo.Data.partenaires.partnerLink.buttonFormulas }}
+          <a href="{{ .Permalink }}" hreflang="fr-CA" target="_blank" rel="noopener noreferrer" class="btn btn-warning px-5 py-2 fw-bold">
+            <i class="fa-solid fa-file-pdf me-2"></i><span data-language-key="partenaires-button-formulas" data-language-content="text">{{ partial "localized-text.html" hugo.Data.partenaires.partnerLink.buttonFormulas }}</span>
           </a>
           {{ end }}
         </div>

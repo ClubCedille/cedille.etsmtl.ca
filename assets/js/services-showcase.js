@@ -18,10 +18,11 @@
   if (total === 0) return;
 
   const serviceIds = tiles.map((t) => t.dataset.stageTile);
-  const serviceNames = tiles.map((t) => {
+  const serviceName = (index) => {
+    const t = tiles[index];
     const label = t.querySelector(".stage-tile-label");
     return label ? label.textContent.trim() : t.dataset.stageTile;
-  });
+  };
 
   // -1 represents the default / unselected overview state
   let activeIndex = tiles.findIndex((t) => t.classList.contains("is-active"));
@@ -146,11 +147,11 @@
       }
 
       if (nextNameEl) {
-        nextNameEl.textContent = serviceNames[0];
+        nextNameEl.textContent = serviceName(0);
       }
 
       nextButtons.forEach((btn) => {
-        btn.setAttribute("aria-label", "Explorer le premier service");
+        btn.setAttribute("aria-label", btn.dataset.labelFirst);
       });
     }, animate && wasSelected);
 
@@ -209,11 +210,11 @@
 
       if (nextNameEl) {
         const nextIndex = (normalizedIndex + 1) % total;
-        nextNameEl.textContent = serviceNames[nextIndex];
+        nextNameEl.textContent = serviceName(nextIndex);
       }
 
       nextButtons.forEach((btn) => {
-        btn.setAttribute("aria-label", "Passer au service suivant");
+        btn.setAttribute("aria-label", btn.dataset.labelNext);
       });
     }, animate && wasOverview);
 
@@ -277,24 +278,16 @@
     btn.addEventListener("click", () => stepService(1));
   });
 
-  // Collapsible details & highlights per service (collapsed by default)
-  stage.querySelectorAll("[data-stage-details]").forEach((block) => {
-    const toggle = block.querySelector("[data-stage-details-toggle]");
-    const content = block.querySelector("[data-stage-details-content]");
-    const label = block.querySelector("[data-stage-details-label]");
-    if (!toggle || !content) return;
-
-    toggle.addEventListener("click", () => {
-      const isOpen = content.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      content.setAttribute("aria-hidden", isOpen ? "false" : "true");
-      content.inert = !isOpen;
-
-      if (label) {
-        label.textContent = isOpen
-          ? label.dataset.labelOpen || "Masquer les détails"
-          : label.dataset.labelClosed || "Plus de détails";
-      }
+  document.addEventListener("cedille:languagechange", () => {
+    const showingOverview = activeIndex === -1;
+    if (nextEyebrowEl) {
+      nextEyebrowEl.textContent = showingOverview
+        ? nextEyebrowEl.dataset.labelOverview
+        : nextEyebrowEl.dataset.labelSelected;
+    }
+    if (nextNameEl) nextNameEl.textContent = serviceName((activeIndex + 1) % total);
+    nextButtons.forEach(btn => {
+      btn.setAttribute("aria-label", showingOverview ? btn.dataset.labelFirst : btn.dataset.labelNext);
     });
   });
 

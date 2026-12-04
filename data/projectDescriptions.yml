@@ -1,0 +1,17 @@
+# Translations keyed by GitHub repository name. The sync only writes to data/projects/.
+AnsibleRoles:
+  en: "Ansible roles for managing physical infrastructure for student clubs"
+Plateforme-Cedille:
+  en: "New infrastructure for the CEDILLE club"
+calidum-rotae:
+  en: "Microservices that route membership requests to different messaging platforms."
+cedille.etsmtl.ca:
+  en: "CEDILLE club website"
+k8s-shared:
+  en: "Kubernetes cluster: k8s-shared"
+RocketCam:
+  fr-ca: "Caméra embarquée sur une fusée avec un Raspberry Pi Zero W 🚀"
+jardiniot:
+  en: "A system for autonomous buckets that grow plants"
+mattermost2discord:
+  fr-ca: "Transfère les messages de Mattermost vers Discord."

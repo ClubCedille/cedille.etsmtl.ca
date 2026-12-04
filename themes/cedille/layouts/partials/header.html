@@ -1,9 +1,9 @@
 <header class="site-header">
-  <nav class="navbar navbar-expand-lg cedille-navbar" aria-label="Navigation principale">
+  <nav data-language-key="header-aria-label" data-language-attributes="aria-label" class="navbar navbar-expand-lg cedille-navbar" aria-label="{{ T "nav_main" }}">
     <div class="container">
       <div class="shell-wrapper">
-        <div class="shell-prompt" title="Terminal interactif CEDILLE — tapez help">
-          <a class="navbar-brand" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+        <div data-language-key="header-title" data-language-attributes="title" class="shell-prompt" title="{{ T "shell_prompt" }}">
+          <a data-language-key="header-href" data-language-attributes="href" class="navbar-brand" href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
             {{ .Site.Title | upper }}
           </a>
           <span class="shell-chevron" aria-hidden="true">&gt;</span>
@@ -12,7 +12,8 @@
               type="text"
               id="shell-input"
               class="shell-input"
-              aria-label="Terminal CEDILLE (tapez help)"
+              data-language-key="header-shell-label" data-language-attributes="aria-label"
+              aria-label="{{ T "shell_label" }}"
               placeholder="help"
               autocomplete="off"
               autocorrect="off"
@@ -23,20 +24,28 @@
           </span>
         </div>
         <div class="shell-output">
-          <div id="responseId" class="shell-status" aria-live="polite" hidden></div>
+          {{ $shellMessages := dict }}
+          {{ range slice "shell_close" "shell_help" "shell_secrets" "shell_secrets_complete" "shell_secret_found" "shell_secret_known" "shell_secret_count" "shell_readme" "shell_tools" "shell_navigating" "shell_at_home" "shell_missing_directory" "shell_targets" "shell_opening" "shell_unknown_target" "shell_cat_usage" "shell_missing_file" "shell_emacs" "shell_vim" "shell_reset" "shell_insufficient" "shell_rm_secret" "shell_rm_root_denied" "shell_rm_denied" "shell_unknown_command" }}
+            {{ $shellMessages = merge $shellMessages (dict . (T .)) }}
+          {{ end }}
+          <div id="responseId" class="shell-status" aria-live="polite" hidden
+            data-language-key="header-shell-messages" data-language-attributes="data-shell-messages data-shell-home"
+            data-shell-messages="{{ $shellMessages | jsonify }}" data-shell-home="{{ .Site.Home.RelPermalink }}"></div>
         </div>
       </div>
 
-      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-        aria-controls="navbarNav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
-        <span class="toggler-icon top-bar"></span>
-        <span class="toggler-icon middle-bar"></span>
-        <span class="toggler-icon bottom-bar"></span>
-      </button>
+      <div class="d-flex align-items-center">
+        {{ partial "language-switch.html" (dict "page" .) }}
+        <button data-language-key="header-aria-label-3" data-language-attributes="aria-label" class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="{{ T "nav_toggle" }}">
+          <span class="toggler-icon top-bar"></span>
+          <span class="toggler-icon middle-bar"></span>
+          <span class="toggler-icon bottom-bar"></span>
+        </button>
+      </div>
 
       <div class="collapse navbar-collapse" id="navbarNav">
         {{ $current := . }}
-        {{ $currentPath := strings.TrimSuffix "/" $current.RelPermalink }}
         {{ $ctaItem := false }}
 
         <ul class="navbar-nav ms-auto align-items-lg-center cedille-nav-list">
@@ -46,28 +55,26 @@
             {{ else if .HasChildren }}
               {{ $sectionActive := false }}
               {{ range .Children }}
-                {{ $childPath := strings.TrimSuffix "/" (.URL | relURL) }}
-                {{ $isChildActive := or ($current.IsMenuCurrent "main" .) (and (ne $childPath "") (eq $currentPath $childPath)) (and (ne $current.Section "") (eq $current.Section .Identifier)) }}
-                {{ if $isChildActive }}
+                {{ if eq $current.Section .Identifier }}
                   {{ $sectionActive = true }}
                 {{ end }}
               {{ end }}
 
-              <li class="nav-item dropdown cedille-dropdown">
+              <li class="nav-item dropdown cedille-dropdown" data-language-scope="{{ .Identifier }}">
                 <button class="nav-link cedille-nav-link dropdown-toggle{{ if $sectionActive }} active{{ end }}"
                   type="button" id="nav-section-{{ .Identifier }}" data-bs-toggle="dropdown"
                   aria-expanded="false">
-                  <span>{{ .Name }}</span>
+                  <span data-language-key="header-menu-label" data-language-content="text">{{ T (printf "nav_%s" .Identifier) }}</span>
                   <i class="bi bi-chevron-down cedille-chevron" aria-hidden="true"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-lg-end cedille-dropdown-menu"
                   aria-labelledby="nav-section-{{ .Identifier }}">
                   {{ range .Children }}
-                    {{ $childPath := strings.TrimSuffix "/" (.URL | relURL) }}
-                    {{ $childActive := or ($current.IsMenuCurrent "main" .) (and (ne $childPath "") (eq $currentPath $childPath)) (and (ne $current.Section "") (eq $current.Section .Identifier)) }}
-                    <li>
-                      <a class="dropdown-item cedille-dropdown-item{{ if $childActive }} active{{ end }}"
-                        href="{{ .URL | relURL }}"{{ if $childActive }} aria-current="page"{{ end }}>
+                    {{ $childURL := partial "page-url.html" .PageRef }}
+                    {{ $childActive := eq $current.RelPermalink $childURL }}
+                    <li data-language-scope="{{ .Identifier }}">
+                      <a data-language-key="header-href-2" data-language-attributes="href" class="dropdown-item cedille-dropdown-item{{ if $childActive }} active{{ end }}"
+                        href="{{ $childURL }}"{{ if $childActive }} aria-current="page"{{ end }}>
                         {{ with .Params.icon }}
                         <span class="cedille-dropdown-icon" aria-hidden="true">
                           <i class="{{ . }}"></i>
@@ -75,12 +82,10 @@
                         {{ end }}
                         <span class="cedille-dropdown-copy">
                           <span class="cedille-dropdown-title">
-                            {{ .Name }}
+                            <span data-language-key="header-menu-label-2" data-language-content="text">{{ T (printf "nav_%s" .Identifier) }}</span>
                             {{ if $childActive }}<span class="cedille-active-dot" aria-hidden="true"></span>{{ end }}
                           </span>
-                          {{ with .Params.description }}
-                          <span class="cedille-dropdown-desc">{{ . }}</span>
-                          {{ end }}
+                          <span data-language-key="header-menu-description" data-language-content="text" class="cedille-dropdown-desc">{{ T (printf "nav_%s_description" .Identifier) }}</span>
                         </span>
                       </a>
                     </li>
@@ -88,12 +93,12 @@
                 </ul>
               </li>
             {{ else }}
-              {{ $itemPath := strings.TrimSuffix "/" (.URL | relURL) }}
-              {{ $active := or ($current.IsMenuCurrent "main" .) (and (ne $itemPath "") (eq $currentPath $itemPath)) (and (ne $current.Section "") (eq $current.Section .Identifier)) }}
-              <li class="nav-item">
-                <a class="nav-link cedille-nav-link{{ if $active }} active{{ end }}"
-                  href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>
-                  {{ .Name }}
+              {{ $itemURL := partial "page-url.html" .PageRef }}
+              {{ $active := eq $current.RelPermalink $itemURL }}
+              <li class="nav-item" data-language-scope="{{ .Identifier }}">
+                <a data-language-key="header-menu-label-3" data-language-attributes="href" data-language-content="text" class="nav-link cedille-nav-link{{ if $active }} active{{ end }}"
+                  href="{{ $itemURL }}"{{ if $active }} aria-current="page"{{ end }}>
+                  {{ T (printf "nav_%s" .Identifier) }}
                 </a>
               </li>
             {{ end }}
@@ -101,13 +106,13 @@
         </ul>
 
         {{ with $ctaItem }}
-          {{ $ctaPath := strings.TrimSuffix "/" (.URL | relURL) }}
-          {{ $ctaActive := or ($current.IsMenuCurrent "main" .) (and (ne $ctaPath "") (eq $currentPath $ctaPath)) (and (ne $current.Section "") (eq $current.Section .Identifier)) }}
+          {{ $ctaURL := partial "page-url.html" .PageRef }}
+          {{ $ctaActive := eq $current.RelPermalink $ctaURL }}
           <div class="cedille-nav-divider d-none d-lg-block" aria-hidden="true"></div>
           <div class="cedille-nav-actions">
-            <a class="btn btn-warning cedille-nav-cta{{ if $ctaActive }} active{{ end }}"
-              href="{{ .URL | relURL }}"{{ if $ctaActive }} aria-current="page"{{ end }}>
-              <span>{{ .Name }}</span>
+            <a data-language-key="header-href-3" data-language-attributes="href" class="btn btn-warning cedille-nav-cta{{ if $ctaActive }} active{{ end }}"
+              href="{{ $ctaURL }}"{{ if $ctaActive }} aria-current="page"{{ end }}>
+              <span data-language-key="header-menu-label-4" data-language-content="text">{{ T (printf "nav_%s" .Identifier) }}</span>
               <i class="bi bi-arrow-right cedille-cta-arrow" aria-hidden="true"></i>
             </a>
           </div>
@@ -119,3 +124,5 @@
 
 {{ $shellJS := resources.Get "js/shell-handler.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $shellJS.RelPermalink }}" defer></script>
+{{ $languageJS := resources.Get "js/language-preference.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $languageJS.RelPermalink }}" defer></script>

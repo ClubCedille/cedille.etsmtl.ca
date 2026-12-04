@@ -1,35 +1,67 @@
 ---
-title: "Partenaires"
-subtitle: "Les entreprises et institutions qui propulsent CEDILLE."
-emptyTierText: "Aucun en ce moment, soyez le premier!"
+title:
+  fr-ca: "Partenaires"
+  en: "Partners"
+subtitle:
+  fr-ca: "Les entreprises et institutions qui propulsent CEDILLE."
+  en: "The companies and institutions that support CEDILLE."
+emptyTierText:
+  fr-ca: "Aucun en ce moment, soyez le premier!"
+  en: "This tier is open. Be the first to join!"
 
 partnerLink:
-  title: "Rejoignez notre mission"
-  text: "En tant que partenaire, vous bénéficierez d'une visibilité auprès de notre communauté d'étudiant(e)s passionné(e)s, ainsi que d'une opportunité de soutenir et d'inspirer la prochaine génération d'ingénieur(e)s."
-  buttonContactLink: "Devenir partenaire"
-  buttonFormulas: "Consulter le document de partenariat (.pdf)"
+  title:
+    fr-ca: "Rejoignez notre mission"
+    en: "Support our mission"
+  text:
+    fr-ca: "En tant que partenaire, vous bénéficierez d'une visibilité auprès de notre communauté d'étudiant(e)s passionné(e)s, ainsi que d'une opportunité de soutenir et d'inspirer la prochaine génération d'ingénieur(e)s."
+    en: "As a partner, you’ll reach a community of passionate students while supporting and inspiring the next generation of engineers."
+  buttonContactLink:
+    fr-ca: "Devenir partenaire"
+    en: "Become a partner"
+  buttonFormulas:
+    fr-ca: "Consulter le document de partenariat (.pdf)"
+    en: "View the partnership plan (French PDF)"
 
 thankYou:
-  text: "Votre engagement fait toute la différence. Grâce à votre soutien, nous avons les moyens d'accomplir de grandes choses ensemble. Merci de croire en notre relève!"
+  text:
+    fr-ca: "Votre engagement fait toute la différence. Grâce à votre soutien, nous avons les moyens d'accomplir de grandes choses ensemble. Merci de croire en notre relève!"
+    en: "Your commitment makes a real difference. Your support gives us the resources to accomplish more together. Thank you for believing in the next generation!"
   image1: "/images/membres/evenement/ArctiqGoogleMai23.jpg"
   image2: "/images/membres/evenement/BanqueNational.jpeg"
 
 tiers:
   - id: "platine"
-    name: "Partenaires Platine"
-    tier: "Platine"
+    name:
+      fr-ca: "Partenaires Platine"
+      en: "Platinum partners"
+    tier:
+      fr-ca: "Platine"
+      en: "Platinum"
     color: "#0dcaf0"
   - id: "or"
-    name: "Partenaires Or"
-    tier: "Or"
+    name:
+      fr-ca: "Partenaires Or"
+      en: "Gold partners"
+    tier:
+      fr-ca: "Or"
+      en: "Gold"
     color: "#ffc107"
   - id: "argent"
-    name: "Partenaires Argent"
-    tier: "Argent"
+    name:
+      fr-ca: "Partenaires Argent"
+      en: "Silver partners"
+    tier:
+      fr-ca: "Argent"
+      en: "Silver"
     color: "#adb5bd"
   - id: "bronze"
-    name: "Partenaires Bronze"
-    tier: "Bronze"
+    name:
+      fr-ca: "Partenaires Bronze"
+      en: "Bronze partners"
+    tier:
+      fr-ca: "Bronze"
+      en: "Bronze"
     color: "#cd7f32"
 
 partnerships:

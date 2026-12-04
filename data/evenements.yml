@@ -1,29 +1,55 @@
 enable: true
-title: "Événements"
+title:
+  fr-ca: "Événements"
+  en: "Events"
 button:
-  getInvolved: "Obtenir de l'information"
+  getInvolved:
+    fr-ca: "Obtenir de l'information"
+    en: "Request information"
   email: "cedille@etsmtl.net"
 sections:
   - title: "Beer & Learn"
-    lieu: "Salle VIP Resto-pub 100 Génies"
+    lieu:
+      fr-ca: "Salle VIP Resto-pub 100 Génies"
+      en: "100 Génies pub, VIP room"
     date: "2026-11-27T18:00:00-04:00"
-    details: >
-      Rejoignez-nous au pub pour des présentations sur des technologies open-source et pour échanger avec d'autres membres de CEDILLE.
+    details:
+      fr-ca: >
+        Rejoignez-nous au pub pour des présentations sur des technologies open-source et pour échanger avec d'autres membres de CEDILLE.
+      en: >
+        Join us at the pub for talks on open-source technologies and a chance to meet other CEDILLE members.
 
   - title: "Beer & Learn"
-    lieu: "Salle VIP Resto-pub 100 Génies"
+    lieu:
+      fr-ca: "Salle VIP Resto-pub 100 Génies"
+      en: "100 Génies pub, VIP room"
     date: "2026-02-06T18:00:00-04:00"
-    details: >
-      Rejoignez-nous au pub pour des présentations sur des technologies open-source et pour échanger avec d'autres membres de CEDILLE.
+    details:
+      fr-ca: >
+        Rejoignez-nous au pub pour des présentations sur des technologies open-source et pour échanger avec d'autres membres de CEDILLE.
+      en: >
+        Join us at the pub for talks on open-source technologies and a chance to meet other CEDILLE members.
 
   - title: "Beer & Learn"
-    lieu: "Salle VIP Resto-pub 100 Génies"
+    lieu:
+      fr-ca: "Salle VIP Resto-pub 100 Génies"
+      en: "100 Génies pub, VIP room"
     date: "2025-12-17T18:00:00-04:00"
-    details: >
-      Rejoignez-nous au pub pour des présentations sur des technologies open-source et pour échanger avec d'autres membres de CEDILLE.
+    details:
+      fr-ca: >
+        Rejoignez-nous au pub pour des présentations sur des technologies open-source et pour échanger avec d'autres membres de CEDILLE.
+      en: >
+        Join us at the pub for talks on open-source technologies and a chance to meet other CEDILLE members.
 
-  - title: "Atelier de programmation"
-    lieu: "Salle A2010"
+  - title:
+      fr-ca: "Atelier de programmation"
+      en: "Programming workshop"
+    lieu:
+      fr-ca: "Salle A2010"
+      en: "Room A2010"
     date: "2025-09-28T12:00:00-04:00"
-    details: >
-      Développer une application prototype pour un doctorant du nouveau département de design de l’ÉTS, dans une réflexion sur notre relation à l’art et à la musique par la technologie.
+    details:
+      fr-ca: >
+        Développer une application prototype pour un doctorant du nouveau département de design de l’ÉTS, dans une réflexion sur notre relation à l’art et à la musique par la technologie.
+      en: >
+        Build a prototype application for a PhD student in the new ÉTS design department and explore how technology shapes our relationship with art and music.

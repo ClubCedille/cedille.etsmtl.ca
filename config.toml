@@ -1,8 +1,18 @@
-locale = 'fr-ca'
 defaultContentLanguage = "fr-ca"
-title = 'CEDILLE'
-theme = 'cedille'
-baseURL = 'https://cedille.etsmtl.ca'
+defaultContentLanguageInSubdir = false
+title = "CEDILLE"
+theme = "cedille"
+baseURL = "https://cedille.etsmtl.ca"
+
+[languages]
+    [languages.fr-ca]
+        label = "Français"
+        locale = "fr-CA"
+        weight = 1
+    [languages.en]
+        label = "English"
+        locale = "en"
+        weight = 2
 
 [markup]
   [markup.goldmark]
@@ -13,85 +23,67 @@ baseURL = 'https://cedille.etsmtl.ca'
 [menu]
     [[menu.main]]
         identifier = "services"
-        name = "Services"
-        url = "/services/"
+        pageRef = "/services"
         weight = 1
 
     [[menu.main]]
         identifier = "activites"
-        name = "Activités"
         weight = 2
     [[menu.main]]
         identifier = "projets"
         parent = "activites"
-        name = "Projets"
-        url = "/projets/"
+        pageRef = "/projets"
         weight = 1
         [menu.main.params]
             icon = "bi bi-code-slash"
-            description = "Logiciels open-source et réalisations du club"
     [[menu.main]]
         identifier = "evenements"
         parent = "activites"
-        name = "Événements"
-        url = "/evenements/"
+        pageRef = "/evenements"
         weight = 2
         [menu.main.params]
             icon = "bi bi-calendar-event"
-            description = "Ateliers, conférences et rencontres à venir"
 
     [[menu.main]]
         identifier = "club"
-        name = "Le club"
         weight = 3
     [[menu.main]]
         identifier = "a-propos"
         parent = "club"
-        name = "À propos"
-        url = "/a-propos/"
+        pageRef = "/a-propos"
         weight = 1
         [menu.main.params]
             icon = "bi bi-info-circle"
-            description = "Notre mission, philosophie et valeurs"
     [[menu.main]]
         identifier = "equipe"
         parent = "club"
-        name = "Équipe"
-        url = "/equipe/"
+        pageRef = "/equipe"
         weight = 2
         [menu.main.params]
             icon = "bi bi-people"
-            description = "Les membres actuels et anciens de CEDILLE"
     [[menu.main]]
         identifier = "partenaires"
         parent = "club"
-        name = "Partenaires"
-        url = "/partenaires/"
+        pageRef = "/partenaires"
         weight = 3
         [menu.main.params]
             icon = "bi bi-award"
-            description = "Collaborateurs, commanditaires et soutien"
     [[menu.main]]
         identifier = "kit-media"
         parent = "club"
-        name = "Kit média"
-        url = "/kit-media/"
+        pageRef = "/kit-media"
         weight = 4
         [menu.main.params]
             icon = "bi bi-palette"
-            description = "Logos officiels, couleurs et typographie"
 
     [[menu.main]]
         identifier = "contact"
-        name = "Contactez-nous"
-        url = "/contact/"
+        pageRef = "/contact"
         weight = 4
         [menu.main.params]
             cta = true
 
 [params]
-    titleFollowUs = "Suivez-nous"
-    titleContactPage = "Pour nous contacter"
     copyright = "©"
     year = "2026"
 
@@ -119,69 +111,69 @@ baseURL = 'https://cedille.etsmtl.ca'
 
     ############ Footer section #############
     [params.footer]
-    tagline = "Club scientifique étudiant de l'ÉTS dédié à l'open source, l'infrastructure, au cloud et au DevOps depuis 2013."
-    addressTitle = "Adresse:"
     address = "1219 rue William, Montréal QC, H3C 0S6, Local D-2020"
-    contactTitle = "Contact:"
     email = "cedille@etsmtl.net"
     owner = "CEDILLE"
-    privacyPolicy = "Politique de confidentialité"
-    termsOfService = "Conditions de service"
 
     [[params.footer.menu]]
-    name = "Services"
-    url = "/services/"
+    identifier = "services"
+    page = "/services"
     weight = 1
     [[params.footer.menu]]
-    name = "Projets"
-    url = "/projets/"
+    identifier = "projets"
+    page = "/projets"
     weight = 2
     [[params.footer.menu]]
-    name = "Événements"
-    url = "/evenements/"
+    identifier = "evenements"
+    page = "/evenements"
     weight = 3
     [[params.footer.menu]]
-    name = "À propos"
-    url = "/a-propos/"
+    identifier = "a-propos"
+    page = "/a-propos"
     weight = 4
     [[params.footer.menu]]
-    name = "Équipe"
-    url = "/equipe/"
+    identifier = "equipe"
+    page = "/equipe"
     weight = 5
     [[params.footer.menu]]
-    name = "Partenaires"
-    url = "/partenaires/"
+    identifier = "partenaires"
+    page = "/partenaires"
     weight = 6
     [[params.footer.menu]]
-    name = "Kit média"
-    url = "/kit-media/"
+    identifier = "kit-media"
+    page = "/kit-media"
     weight = 7
     [[params.footer.menu]]
-    name = "Statut des services"
+    identifier = "status"
     url = "https://status.cedille.club"
     weight = 8
     [[params.footer.menu]]
-    name = "Faire un don"
+    identifier = "donate"
     url = "https://activitesphilanthropie.etsmtl.ca/CLUBSDONSCIEN"
     weight = 9
 
     [[params.footer.social]]
+    name = "Facebook"
     icon = "fab fa-facebook-f"
     url = "https://www.facebook.com/clubcedille"
     weight = 1
     [[params.footer.social]]
+    name = "Instagram"
     icon = "fab fa-instagram"
     url = "https://www.instagram.com/cedille.etsmtl"
     weight = 2
     [[params.footer.social]]
+    name = "GitHub"
     icon = "fab fa-github"
     url = "https://github.com/ClubCedille"
     weight = 3
     [[params.footer.social]]
+    name = "LinkedIn"
     icon = "fa-brands fa-linkedin"
     url = "https://www.linkedin.com/company/cedille/about/"
     weight = 4
     [[params.footer.social]]
+    name = "Discord"
     icon = "fa-brands fa-discord"
     url = "https://discord.com/invite/2g9bVMyGtj"
     weight = 5
