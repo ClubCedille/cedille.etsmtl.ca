@@ -6,12 +6,12 @@
             <!-- content -->
             <div class="col-12 col-lg-7 text-center text-lg-start order-2 order-lg-1">
                 <h1 class="display-5 fw-bold mb-3 text-white">
-                    {{ with .content.title }}{{ . }}{{ end }}
+                    {{ with .content.title }}<span data-language-key="hero-copy" data-language-content="text">{{ partial "localized-text.html" . }}</span>{{ end }}
                 </h1>
 
                 {{ with .content.subtitle }}
-                <p class="lead text-muted mb-4 mx-auto mx-lg-0" style="max-width: 580px;">
-                    {{ . }}
+                <p data-language-key="hero-copy-2" data-language-content="text" class="lead text-muted mb-4 mx-auto mx-lg-0" style="max-width: 580px;">
+                    {{ partial "localized-text.html" . }}
                 </p>
                 {{ end }}
 
@@ -25,8 +25,8 @@
                     {{ end }}
                     <!-- projects link -->
                     {{ with .buttons.projects }}
-                    <a href="{{ .url | relURL }}" class="btn btn-warning btn-lg fw-bold px-4 d-inline-flex align-items-center shadow-sm">
-                        <span>{{ .text }}</span>
+                    <a data-language-key="hero-href" data-language-attributes="href" href="{{ partial "page-url.html" .url }}" class="btn btn-warning btn-lg fw-bold px-4 d-inline-flex align-items-center shadow-sm">
+                        <span data-language-key="hero-text" data-language-content="text">{{ partial "localized-text.html" .text }}</span>
                         <i class="bi bi-arrow-right ms-2"></i>
                     </a>
                     {{ end }}
@@ -35,7 +35,7 @@
 
             <!-- logo -->
             <div class="col-12 col-lg-5 text-center order-1 order-lg-2">
-                <img src="{{ .logoCedille }}" alt="Logo CEDILLE" class="img-fluid" width="340" height="340" style="max-height: 340px; max-width: 100%; width: auto; height: auto;" loading="eager">
+                <img data-language-key="hero-alt" data-language-attributes="alt" src="{{ .logoCedille | relURL }}" alt="{{ T "site_logo" }}" class="img-fluid" width="340" height="340" style="max-height: 340px; max-width: 100%; width: auto; height: auto;" loading="eager">
             </div>
         </div>
     </div>

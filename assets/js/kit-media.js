@@ -1,71 +1,79 @@
 // logo checkboxes
 function setupLogoSelection() {
-  const checkboxes = document.querySelectorAll('.logo-checkbox');
-  const selectAllBtn = document.getElementById('btn-select-all');
-  const deselectAllBtn = document.getElementById('btn-deselect-all');
-  const downloadSelectedBtn = document.getElementById('btn-download-selected');
-  const selectedBadge = document.getElementById('selected-badge');
-
+  const checkboxes = document.querySelectorAll(".logo-checkbox");
+  const selectAllBtn = document.getElementById("btn-select-all");
+  const deselectAllBtn = document.getElementById("btn-deselect-all");
+  const downloadSelectedBtn = document.getElementById("btn-download-selected");
+  const downloadLabel = downloadSelectedBtn?.querySelector("[data-download-label]");
+  const selectedBadge = document.getElementById("selected-badge");
   function updateSelectionState() {
+    const locale = document.documentElement.lang;
+    const plurals = new Intl.PluralRules(locale);
+    const numbers = new Intl.NumberFormat(locale);
     const selected = Array.from(checkboxes).filter((cb) => cb.checked);
     const count = selected.length;
+    const displayCount = numbers.format(count);
 
     // select info
     if (selectedBadge) {
-      selectedBadge.textContent = `${count} sélectionné(s)`;
+      const { pluralOne, pluralOther } = selectedBadge.dataset;
+      const label = plurals.select(count) === "one" ? pluralOne : pluralOther;
+      selectedBadge.textContent = label.replace("{count}", displayCount);
       if (count > 0) {
-        selectedBadge.classList.remove('bg-secondary');
-        selectedBadge.classList.add('bg-warning', 'text-dark');
+        selectedBadge.classList.remove("bg-secondary");
+        selectedBadge.classList.add("bg-warning", "text-dark");
       } else {
-        selectedBadge.classList.remove('bg-warning', 'text-dark');
-        selectedBadge.classList.add('bg-secondary');
+        selectedBadge.classList.remove("bg-warning", "text-dark");
+        selectedBadge.classList.add("bg-secondary");
       }
     }
 
     // download button
     if (downloadSelectedBtn) {
       downloadSelectedBtn.disabled = count === 0;
-      const format = count === 1 ? '.png' : '.zip';
-      const iconHtml = '<i class="bi bi-archive-fill me-2"></i>';
-      downloadSelectedBtn.innerHTML = `${iconHtml}Télécharger la sélection (${count}) (${format})`;
+      const format = count === 1 ? ".png" : ".zip";
+      downloadLabel.textContent = downloadLabel.dataset.downloadLabel
+        .replace("{count}", displayCount)
+        .replace("{format}", format);
     }
 
     // borders
     checkboxes.forEach((cb) => {
-      const card = cb.closest('.kit-logo-card');
+      const card = cb.closest(".kit-logo-card");
       if (card) {
-        card.classList.toggle('border-warning', cb.checked);
-        card.classList.toggle('selected-card', cb.checked);
+        card.classList.toggle("border-warning", cb.checked);
+        card.classList.toggle("selected-card", cb.checked);
       }
     });
   }
 
   // selection update on checkbox click
-  checkboxes.forEach((cb) => cb.addEventListener('change', updateSelectionState));
+  checkboxes.forEach((cb) => cb.addEventListener("change", updateSelectionState));
 
   // select btns
-  selectAllBtn?.addEventListener('click', () => {
+  selectAllBtn?.addEventListener("click", () => {
     checkboxes.forEach((cb) => { cb.checked = true; });
     updateSelectionState();
   });
 
-  deselectAllBtn?.addEventListener('click', () => {
+  deselectAllBtn?.addEventListener("click", () => {
     checkboxes.forEach((cb) => { cb.checked = false; });
     updateSelectionState();
   });
+  document.addEventListener("cedille:languagechange", updateSelectionState);
 
   updateSelectionState();
 }
 
 // downloads
 function triggerSingleDownload(url, filename) {
-  const a = document.createElement('a');
+  const a = document.createElement("a");
   a.href = url;
   a.download = filename;
   a.click();
 }
 
-async function downloadFilesAsZip(items, zipFilename = 'CEDILLE-logos.zip') {
+async function downloadFilesAsZip(items, zipFilename = "CEDILLE-logos.zip") {
   if (items.length === 1) {
     triggerSingleDownload(items[0].url, items[0].filename);
     return;
@@ -74,11 +82,11 @@ async function downloadFilesAsZip(items, zipFilename = 'CEDILLE-logos.zip') {
   try {
     const ZipConstructor = window.JSZip;
     if (!ZipConstructor) {
-      throw new Error('JSZip library is not loaded');
+      throw new Error("JSZip library is not loaded");
     }
 
     const zip = new ZipConstructor();
-    const folder = zip.folder('CEDILLE-logos');
+    const folder = zip.folder("CEDILLE-logos");
 
     const fetchPromises = items.map(async (item) => {
       const fileName = item.filename;
@@ -95,39 +103,51 @@ async function downloadFilesAsZip(items, zipFilename = 'CEDILLE-logos.zip') {
 
     await Promise.all(fetchPromises);
 
-    const zipBlob = await zip.generateAsync({ type: 'blob' });
+    const zipBlob = await zip.generateAsync({ type: "blob" });
     const zipUrl = URL.createObjectURL(zipBlob);
     triggerSingleDownload(zipUrl, zipFilename)
     
     setTimeout(() => URL.revokeObjectURL(zipUrl), 2000);
   } catch (error) {
-    console.error('Erreur lors de la génération du zip:', error);
+    console.error("Erreur lors de la génération du zip:", error);
   } finally {
   }
 }
 
 function setupDownloadButtons() {
-  const downloadSelectedBtn = document.getElementById('btn-download-selected');
-  const checkboxes = document.querySelectorAll('.logo-checkbox');
+  const downloadSelectedBtn = document.getElementById("btn-download-selected");
+  const checkboxes = document.querySelectorAll(".logo-checkbox");
 
-  downloadSelectedBtn.addEventListener('click', () => {
+  downloadSelectedBtn.addEventListener("click", () => {
     const selected = Array.from(checkboxes).filter((cb) => cb.checked).map((cb) => ({
         url: cb.dataset.url,
         filename: cb.dataset.filename,
       }));
-    downloadFilesAsZip(selected, 'CEDILLE-selection.zip', downloadSelectedBtn);
+    downloadFilesAsZip(selected, "CEDILLE-selection.zip", downloadSelectedBtn);
   });
 }
 
 // color palette
 function setupColorPalette() {
-  const blocks = document.querySelectorAll('.kit-color-block');
+  const blocks = document.querySelectorAll(".kit-color-block");
 
   blocks.forEach((block) => {
-    block.addEventListener('click', () => {
-      navigator.clipboard.writeText(block.dataset.hex);
-      block.classList.add('copied');
-      setTimeout(() => block.classList.remove('copied'), 1800);
+    async function copyColour() {
+      try {
+        await navigator.clipboard.writeText(block.dataset.hex);
+      } catch {
+        return;
+      }
+      block.classList.add("copied");
+      setTimeout(() => block.classList.remove("copied"), 1800);
+    }
+
+    block.addEventListener("click", copyColour);
+    block.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        copyColour();
+      }
     });
   });
 }
@@ -139,8 +159,8 @@ function initKitMedia() {
   setupColorPalette();
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initKitMedia);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initKitMedia);
 } else {
   initKitMedia();
 }

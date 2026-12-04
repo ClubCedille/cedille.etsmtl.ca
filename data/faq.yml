@@ -1,36 +1,76 @@
 ---
 enable: true
-title: "FAQ"
-subtitle: "Vous avez des questions sur le club?"
+title:
+  fr-ca: "FAQ"
+  en: "FAQ"
+subtitle:
+  fr-ca: "Vous avez des questions sur le club?"
+  en: "Have questions about the club?"
 questions:
   - id: "faq-1"
-    question: "Que signifie CEDILLE?"
-    answer: "CEDILLE signifie Club d'Expérimentation DevOps et d'Intégration de Logiciels Libres de l’ÉTS."
+    question:
+      fr-ca: "Que signifie CEDILLE?"
+      en: "What does CEDILLE stand for?"
+    answer:
+      fr-ca: "CEDILLE signifie Club d'Expérimentation DevOps et d'Intégration de Logiciels Libres de l’ÉTS."
+      en: "CEDILLE stands for Club d’Expérimentation DevOps et d’Intégration de Logiciels Libres de l’ÉTS, the ÉTS student club for DevOps experimentation and open-source software integration."
   - id: "faq-2"
-    question: "Faut-il avoir de l'expérience en programmation ou en DevOps pour rejoindre?"
-    answer: "Pas du tout! Nous accueillons tous les étudiants peu importe leur niveau. l'objectif du club est l'apprentissage grâce au mentorat, aux pratiques et aux projets d'équipe."
+    question:
+      fr-ca: "Faut-il avoir de l'expérience en programmation ou en DevOps pour rejoindre?"
+      en: "Do I need programming or DevOps experience to join?"
+    answer:
+      fr-ca: "Pas du tout! Nous accueillons tous les étudiants peu importe leur niveau. l'objectif du club est l'apprentissage grâce au mentorat, aux pratiques et aux projets d'équipe."
+      en: "No. We welcome students at any experience level. The club is a place to learn through mentorship, practice, and team projects."
   - id: "faq-3"
-    question: "Le club est-il réservé aux étudiants en génie logiciel et TI?"
-    answer: "Non, CEDILLE est ouvert à l'ensemble des départements de l'ÉTS (génie électrique, mécanique, etc.). Toute personne intéréssée à notre club est la bienvenue!"
+    question:
+      fr-ca: "Le club est-il réservé aux étudiants en génie logiciel et TI?"
+      en: "Is the club only for software engineering and IT students?"
+    answer:
+      fr-ca: "Non, CEDILLE est ouvert à l'ensemble des départements de l'ÉTS (génie électrique, mécanique, etc.). Toute personne intéréssée à notre club est la bienvenue!"
+      en: "No. CEDILLE welcomes students from any ÉTS department, including electrical and mechanical engineering. Anyone interested in the club is welcome!"
   - id: "faq-4"
-    question: "Dois-je obligatoirement consacrer du temps au club?"
-    answer: "L'implication est 100% volontaire. Vos études et vos examens restent toujours la priorité. Vous participez selon vos disponibilités et selon le temps que vous désirez donner au club."
+    question:
+      fr-ca: "Dois-je obligatoirement consacrer du temps au club?"
+      en: "Is there a required time commitment?"
+    answer:
+      fr-ca: "L'implication est 100% volontaire. Vos études et vos examens restent toujours la priorité. Vous participez selon vos disponibilités et selon le temps que vous désirez donner au club."
+      en: "Participation is entirely voluntary. Your studies and exams come first. Join in when you’re available and give as much time as you’d like."
   - id: "faq-5"
-    question: "Nous sommes un club avec un besoin technique, êtes-vous en mesure de nous aider?"
-    answer: "Oui! En plus de nos services cloud gratuits, nous accompagnons les clubs étudiants de l'ÉTS dans leurs défis techniques. Qu'il s'agisse d'un besoin d'infrastructure ou d'un projet sur mesure, contactez-nous par email à <a href='mailto:cedille@etsmtl.net'>cedille@etsmtl.net</a> ou sur Discord."
+    question:
+      fr-ca: "Nous sommes un club avec un besoin technique, êtes-vous en mesure de nous aider?"
+      en: "Can you help our club with a technical need?"
+    answer:
+      fr-ca: "Oui! En plus de nos services cloud gratuits, nous accompagnons les clubs étudiants de l'ÉTS dans leurs défis techniques. Qu'il s'agisse d'un besoin d'infrastructure ou d'un projet sur mesure, contactez-nous par email à <a href=\"mailto:cedille@etsmtl.net\">cedille@etsmtl.net</a> ou sur Discord."
+      en: "Yes! Along with our free cloud services, we help ÉTS student clubs tackle technical challenges. For infrastructure or a custom project, email us at <a href=\"mailto:cedille@etsmtl.net\">cedille@etsmtl.net</a> or reach out on Discord."
   - id: "faq-6"
-    question: "J'ai une idée de projet, acceptez-vous les propositions?"
-    answer: "Oui! Nous encourageons fortement les initiatives et nous sommes toujours à l'écoute."
+    question:
+      fr-ca: "J'ai une idée de projet, acceptez-vous les propositions?"
+      en: "Can I propose a project?"
+    answer:
+      fr-ca: "Oui! Nous encourageons fortement les initiatives et nous sommes toujours à l'écoute."
+      en: "Yes. We encourage new initiatives and are always happy to hear your ideas."
   - id: "faq-7"
-    question: "Quelles sont les démarches pour rejoindre CEDILLE?"
-    answer: "Nous vous encourageons à vous présenter lors d'une de nos rencontres hebdomadaires ou de nos pratiques bimensuelles. Vous pourrez ensuite remplir le formulaire d'adhésion afin d'être officiellement reconnu comme membre et obtenir accès au D-2020. <a href='/a-propos'>Plus de détails</a>"
+    question:
+      fr-ca: "Quelles sont les démarches pour rejoindre CEDILLE?"
+      en: "How do I join CEDILLE?"
+    answer:
+      fr-ca: "Nous vous encourageons à vous présenter lors d'une de nos rencontres hebdomadaires ou de nos pratiques bimensuelles. Vous pourrez ensuite remplir le formulaire d'adhésion afin d'être officiellement reconnu comme membre et obtenir accès au D-2020. [Plus de détails]({about})"
+      en: "Come to one of our weekly meetings or regular practice sessions. You can then complete the membership form to become an official member and gain access to room D-2020. [Learn more]({about})."
 cta:
-  title: "Prêt à bâtir des projets avec nous?"
-  description: "Intègre une communauté axée sur l'apprentissage et le partage d'expériences. CEDILLE est l'opportunité d'enrichir ton parcours à l'ÉTS."
+  title:
+    fr-ca: "Prêt à bâtir des projets avec nous?"
+    en: "Ready to build projects with us?"
+  description:
+    fr-ca: "Intègre une communauté axée sur l'apprentissage et le partage d'expériences. CEDILLE est l'opportunité d'enrichir ton parcours à l'ÉTS."
+    en: "Join a community built around learning and sharing what we know. Make hands-on experience part of your time at ÉTS."
   primaryButton:
-    text: "Faire une demande"
+    text:
+      fr-ca: "Faire une demande"
+      en: "Get in touch"
     url: "/contact/"
   secondaryButton:
-    text: "Rejoindre le serveur Discord"
+    text:
+      fr-ca: "Rejoindre le serveur Discord"
+      en: "Join our Discord server"
     url: "https://discord.com/invite/2g9bVMyGtj"
 ---

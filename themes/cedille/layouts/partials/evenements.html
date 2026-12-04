@@ -7,13 +7,13 @@
 {{ $past := sort .sections "date" "desc" }}
 
 <section class="evenements-section my-5">
-  {{ partial "page-header.html" (dict "title" .title "subtitle" "Venez nous rejoindre lors de nos événements pour en apprendre davantage sur nos initiatives.") }}
+  {{ partial "page-header.html" (dict "title" .title "subtitle" (T "events_intro")) }}
 
   <div class="container my-4">
 
     {{/* ========= ÉVÉNEMENTS À VENIR ========= */}}
     <div class="upcoming-events mb-5">
-      <h3 class="mb-3"><b>Événements à venir</b></h3>
+      <h3 class="mb-3"><b data-language-key="evenements-events-upcoming" data-language-content="text">{{ T "events_upcoming" }}</b></h3>
 
       <div class="row">
         {{ $hasUpcoming := false }}
@@ -23,7 +23,7 @@
         {{ if ge $eventDate $now }}
         {{ $hasUpcoming = true }}
 
-        <div class="col-md-6 mb-4">
+        <div class="col-md-6 mb-4" data-language-scope="{{ .date }}">
           <div class="card shadow-sm h-100">
             <div class="card-body d-flex flex-column justify-content-between">
 
@@ -31,27 +31,27 @@
                 <i class="icon-circle bi bi-calendar-event"></i>
 
                 <div>
-                  <h4 class="card-title mb-1"><b>{{ .title }}</b></h4>
+                  <h4 class="card-title mb-1"><b data-language-key="evenements-title" data-language-content="text">{{ partial "localized-text.html" .title }}</b></h4>
                   <h6 class="text-muted">
-                    {{ time.Format "15h | 2 January 2006" $eventDate }} | {{ .lieu }}
+                    <span data-language-key="evenements-date" data-language-content="text">{{ time.Format (T "events_datetime_format") $eventDate }}</span> | <span data-language-key="evenements-lieu" data-language-content="text">{{ partial "localized-text.html" .lieu }}</span>
                   </h6>
                 </div>
               </div>
 
-              <p class="text-justify mb-3">{{ .details }}</p>
+              <p data-language-key="evenements-details" data-language-content="text" class="text-justify mb-3">{{ partial "localized-text.html" .details }}</p>
 
               <div class="pt-3 border-top d-flex justify-content-end">
-                {{ $subject := printf "Demande d'information – %s" .title }}
+                {{ $subject := T "events_subject" (dict "Event" (partial "localized-text.html" .title)) }}
                 {{ $mailto := printf "mailto:%s?subject=%s&body=%s"
                     $ev.button.email
                     ($subject | urlquery)
-                    ("Bonjour CEDILLE, j'aimerais avoir de l'information sur cet événement." | urlquery)
+                    (T "events_email_body" | urlquery)
                 }}
 
-                <a href="{{ $mailto }}"
+                <a data-language-key="evenements-href" data-language-attributes="href" href="{{ $mailto }}"
                    class="btn btn-primary btn-sm d-inline-flex align-items-center">
                   <i class="bi bi-envelope me-2"></i>
-                  {{ $ev.button.getInvolved }}
+                  <span data-language-key="evenements-get-involved" data-language-content="text">{{ partial "localized-text.html" $ev.button.getInvolved }}</span>
                 </a>
               </div>
 
@@ -64,7 +64,7 @@
 
         {{ if not $hasUpcoming }}
         <div class="col-12">
-          <p class="text-muted">Aucun événement à venir pour le moment.</p>
+          <p data-language-key="evenements-events-no-upcoming" data-language-content="text" class="text-muted">{{ T "events_no_upcoming" }}</p>
         </div>
         {{ end }}
       </div>
@@ -72,7 +72,7 @@
 
     {{/* ========= ÉVÉNEMENTS PRÉCÉDENTS ========= */}}
     <div class="past-events">
-      <h3 class="mb-3"><b>Événements précédents</b></h3>
+      <h3 class="mb-3"><b data-language-key="evenements-events-past" data-language-content="text">{{ T "events_past" }}</b></h3>
 
       <div class="events-panel">
         <div class="events-scroll">
@@ -84,24 +84,24 @@
           {{ if lt $eventDate $now }}
           {{ $hasPast = true }}
 
-          <article class="event-row">
+          <article class="event-row" data-language-scope="{{ .date }}">
             <div class="event-left">
               <span class="event-icon">
                 <i class="bi bi-calendar-event"></i>
               </span>
 
-              <div class="event-date">
-                {{ time.Format "2 January 2006" $eventDate }}
+              <div data-language-key="evenements-date-2" data-language-content="text" class="event-date">
+                {{ time.Format (T "events_date_format") $eventDate }}
               </div>
             </div>
 
             <div class="event-right">
-              <div class="event-title">
-                {{ .title }}
+              <div data-language-key="evenements-title-2" data-language-content="text" class="event-title">
+                {{ partial "localized-text.html" .title }}
               </div>
 
-              <div class="event-meta">
-                {{ .details }}
+              <div data-language-key="evenements-details-2" data-language-content="text" class="event-meta">
+                {{ partial "localized-text.html" .details }}
               </div>
             </div>
           </article>
@@ -111,7 +111,7 @@
 
           {{ if not $hasPast }}
           <div class="px-4 py-3">
-            <p class="text-muted mb-0">Aucun événement précédent à afficher.</p>
+            <p data-language-key="evenements-events-no-past" data-language-content="text" class="text-muted mb-0">{{ T "events_no_past" }}</p>
           </div>
           {{ end }}
 

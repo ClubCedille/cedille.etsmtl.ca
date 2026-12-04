@@ -1,5 +1,9 @@
 ---
 enable: true
-title: "Contactez-nous"
-subtitle: "Une question, un projet pour votre club, ou un intêret pour soutenir la prochaine génération d'ingenieur(e)s?"
+title:
+  fr-ca: "Contactez-nous"
+  en: "Contact us"
+subtitle:
+  fr-ca: "Une question, un projet pour votre club, ou un intêret pour soutenir la prochaine génération d'ingenieur(e)s?"
+  en: "Have a question, a project for your club, or an interest in supporting the next generation of engineers?"
 ---

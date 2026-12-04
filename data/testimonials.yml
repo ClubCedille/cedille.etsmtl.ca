@@ -1,19 +1,35 @@
 ---
 enable: true
-title: "Une expérience concrète qui propulse votre carrière"
-subtitle: "Devenir membre de CEDILLE, c'est acquérir l'expérience pratique recherchée par l'industrie et ouvrir les portes à un stage."
+title:
+  fr-ca: "Une expérience concrète qui propulse votre carrière"
+  en: "Hands-on experience to advance your career"
+subtitle:
+  fr-ca: "Devenir membre de CEDILLE, c'est acquérir l'expérience pratique recherchée par l'industrie et ouvrir les portes à un stage."
+  en: "Joining CEDILLE gives you practical experience that employers look for and can help you land an internship."
 testimonials:
   - name: "Thomas Cardin"
-    role: "Ancien Co-Capitaine"
+    role:
+      fr-ca: "Ancien Co-Capitaine"
+      en: "Former co-captain"
     image: "/images/membres/tcardin.jpg"
-    quote: "L'expérience acquise chez CEDILLE a eu un impact déterminant sur ma trajectoire professionnelle. Grâce à leur expertise en DevOps et à des activités pratiques concrètes, j'ai pu décrocher un stage en tant qu'ingénieur SRE."
+    quote:
+      fr-ca: "L'expérience acquise chez CEDILLE a eu un impact déterminant sur ma trajectoire professionnelle. Grâce à leur expertise en DevOps et à des activités pratiques concrètes, j'ai pu décrocher un stage en tant qu'ingénieur SRE."
+      en: "The experience I gained at CEDILLE made a real difference in my career. Thanks to the club’s DevOps expertise and hands-on activities, I landed an internship as an SRE."
   - name: "Jonathan Lopez"
-    role: "Ancien Capitaine"
+    role:
+      fr-ca: "Ancien Capitaine"
+      en: "Former captain"
     image: "/images/membres/jolopez.jpg"
-    quote: "Rejoindre CEDILLE a été une étape clé dans ma carrière. En appliquant mes compétences en Kubernetes et en automatisation sur l'infrastructure du club, j'ai obtenu un stage en DevSecOps et consolidé mon savoir-faire infonuagique."
+    quote:
+      fr-ca: "Rejoindre CEDILLE a été une étape clé dans ma carrière. En appliquant mes compétences en Kubernetes et en automatisation sur l'infrastructure du club, j'ai obtenu un stage en DevSecOps et consolidé mon savoir-faire infonuagique."
+      en: "Joining CEDILLE was a turning point in my career. Applying my Kubernetes and automation skills to the club’s infrastructure helped me land a DevSecOps internship and build my cloud expertise."
 partners:
-  title: "Ateliers et maillage avec l'industrie"
-  subtitle: "Nous collaborons avec des partenaires de premier plan pour offrir des conférences, des défis pratiques et du réseautage."
+  title:
+    fr-ca: "Ateliers et maillage avec l'industrie"
+    en: "Workshops and industry connections"
+  subtitle:
+    fr-ca: "Nous collaborons avec des partenaires de premier plan pour offrir des conférences, des défis pratiques et du réseautage."
+    en: "We work with industry partners to offer talks, hands-on challenges, and networking opportunities."
   items:
     - name: "AÉÉTS"
       logo: "/images/Partenaire/aeets.png"

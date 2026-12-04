@@ -1,67 +1,123 @@
 ---
 enable: true
-title: "Kit Média"
-subtitle: "Ressources graphiques officielles, typographie, palette de couleurs et logos de CEDILLE."
+title:
+  fr-ca: "Kit Média"
+  en: "Media kit"
+subtitle:
+  fr-ca: "Ressources graphiques officielles, typographie, palette de couleurs et logos de CEDILLE."
+  en: "CEDILLE’s official graphics, typography, colour palette, and logos."
 
 nomenclature:
-  title: "Nomenclature officielle"
-  description: "Afin d'assurer une cohérence visuelle, veuillez respecter ces règles d'écriture."
+  title:
+    fr-ca: "Nomenclature officielle"
+    en: "Official naming"
+  description:
+    fr-ca: "Afin d'assurer une cohérence visuelle, veuillez respecter ces règles d'écriture."
+    en: "Follow these naming guidelines to keep CEDILLE’s visual identity consistent."
   correct:
     name: "CEDILLE"
-    description: "Veuillez l'utiliser dans toutes les communications, partenariats, titres et textes."
+    description:
+      fr-ca: "Veuillez l'utiliser dans toutes les communications, partenariats, titres et textes."
+      en: "Use this spelling in all communications, partnerships, titles, and written materials."
   incorrect:
     - name: "Cedille"
-      description: "Le nom doit toujours être écrit entièrement en lettres majuscules."
+      description:
+        fr-ca: "Le nom doit toujours être écrit entièrement en lettres majuscules."
+        en: "Always write the name in all capitals."
     - name: "Cédille"
-      description: "Ne jamais ajouter d'accent sur le « E »."
+      description:
+        fr-ca: "Ne jamais ajouter d'accent sur le « E »."
+        en: "Keep the E unaccented."
     - name: "Club Cedille"
-      description: "Bien qu'utilisée par le passé, cette appellation ne doit plus être employée."
+      description:
+        fr-ca: "Bien qu'utilisée par le passé, cette appellation ne doit plus être employée."
+        en: "This former name has been retired."
 
 colors:
-  title: "Palette de couleurs"
-  subtitle: "Les couleurs officielles qui composent l'identité visuelle de CEDILLE."
+  title:
+    fr-ca: "Palette de couleurs"
+    en: "Colour palette"
+  subtitle:
+    fr-ca: "Les couleurs officielles qui composent l'identité visuelle de CEDILLE."
+    en: "The official colours that make up CEDILLE’s visual identity."
   palette:
-    - name: "Noir"
+    - name:
+        fr-ca: "Noir"
+        en: "Black"
       hex: "#080808"
-      usage: "Principale / Fond dominant"
-      description: "Base identitaire de la marque. Utilisé pour les arrière-plans principaux et les textes sur surfaces claires."
-    - name: "Blanc"
+      usage:
+        fr-ca: "Principale / Fond dominant"
+        en: "Primary / Main background"
+      description:
+        fr-ca: "Base identitaire de la marque. Utilisé pour les arrière-plans principaux et les textes sur surfaces claires."
+        en: "The foundation of the brand. Use it for main backgrounds and text on light surfaces."
+    - name:
+        fr-ca: "Blanc"
+        en: "White"
       hex: "#FFFFFF"
-      usage: "Secondaire / Surface inversée"
-      description: "Utilisé pour la lisibilité et comme surface alternative sur les fonds sombres."
-    - name: "Orange"
+      usage:
+        fr-ca: "Secondaire / Surface inversée"
+        en: "Secondary / Inverted surface"
+      description:
+        fr-ca: "Utilisé pour la lisibilité et comme surface alternative sur les fonds sombres."
+        en: "Use it for legibility and as a contrasting colour on dark backgrounds."
+    - name:
+        fr-ca: "Orange"
+        en: "Orange"
       hex: "#FFA500"
-      usage: "Accent"
-      description: "Couleur d'accent (boutons, éléments clés, etc.)."
+      usage:
+        fr-ca: "Accent"
+        en: "Accent"
+      description:
+        fr-ca: "Couleur d'accent (boutons, éléments clés, etc.)."
+        en: "Accent colour for buttons and key elements."
 
 typography:
-  title: "Typographie"
-  subtitle: "La typographie officielle de CEDILLE."
+  title:
+    fr-ca: "Typographie"
+    en: "Typography"
+  subtitle:
+    fr-ca: "La typographie officielle de CEDILLE."
+    en: "CEDILLE’s official typography."
   fonts:
     - name: "Century Gothic"
-      description: "Notre police de caractères principale, notamment utilisé sur « CEDILLE »."
+      description:
+        fr-ca: "Notre police de caractères principale, notamment utilisé sur « CEDILLE »."
+        en: "Our primary typeface, used in the CEDILLE wordmark."
 
 logos:
-  title: "Logos officiels"
-  subtitle: "Sélectionnez les variantes souhaitées en utilisant les cases à cocher."
+  title:
+    fr-ca: "Logos officiels"
+    en: "Official logos"
+  subtitle:
+    fr-ca: "Sélectionnez les variantes souhaitées en utilisant les cases à cocher."
+    en: "Use the checkboxes to select the variants you want."
   items:
     - id: "logo-noir"
-      name: "Noir (Sans fond)"
+      name:
+        fr-ca: "Noir (Sans fond)"
+        en: "Black (transparent)"
       image: "images/kit-media/cedille-black-nobg.png"
       filename: "CEDILLE-noir-sans-fond.png"
       previewBg: "light"
     - id: "logo-blanc"
-      name: "Blanc (Sans fond)"
+      name:
+        fr-ca: "Blanc (Sans fond)"
+        en: "White (transparent)"
       image: "images/kit-media/cedille-new-logo.png"
       filename: "CEDILLE-blanc-sans-fond.png"
       previewBg: "dark"
     - id: "logo-fond-blanc"
-      name: "Fond Blanc"
+      name:
+        fr-ca: "Fond Blanc"
+        en: "White background"
       image: "images/kit-media/cedille-black-whitebg.png"
       filename: "CEDILLE-fond-blanc.png"
       previewBg: "light"
     - id: "logo-fond-noir"
-      name: "Fond Noir"
+      name:
+        fr-ca: "Fond Noir"
+        en: "Black background"
       image: "images/kit-media/cedille-new-logo-black-bg.png"
       filename: "CEDILLE-fond-noir.png"
       previewBg: "dark"

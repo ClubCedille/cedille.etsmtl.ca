@@ -5,19 +5,19 @@
 
 {{ range .sections }}
 {{ $section := . }}
-<div class="mb-5" id="{{ .title }}">
+<div class="mb-5" id="{{ .title }}" data-language-scope="{{ .title }}">
     <div class="d-flex align-items-center mb-4">
-        <h3 class="mb-0"><b>{{ .subtitle }}</b></h3>
+        <h3 class="mb-0"><b data-language-key="about-us-subtitle" data-language-content="text">{{ partial "localized-text.html" .subtitle }}</b></h3>
     </div>
 
     {{ with .intro }}
-    <div class="{{ if $section.lead }}lead{{ end }}">{{ . | markdownify }}</div>
+    <div data-language-key="about-us-copy" data-language-content="html" class="{{ if $section.lead }}lead{{ end }}">{{ partial "localized-text.html" . | markdownify }}</div>
     {{ end }}
 
     {{ if eq .layout "links" }}
     <div class="d-flex flex-wrap gap-2">
         {{ range .links }}
-        <a href="{{ .url }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener noreferrer">{{ .label }}</a>
+        <a data-language-scope="{{ .url }}" data-language-key="about-us-label" data-language-content="text" href="{{ .url }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener noreferrer">{{ partial "localized-text.html" .label }}</a>
         {{ end }}
     </div>
     {{ else if eq .layout "ordered" }}
@@ -25,9 +25,9 @@
         <div class="card-body">
             <ol class="ps-3 mb-0">
                 {{ range $i, $item := .items }}
-                <li class="{{ if lt $i (sub (len $section.items) 1) }}mb-3{{ end }}">
-                    <h6 class="fw-bold mb-1">{{ $item.title }}</h6>
-                    <div class="small">{{ $item.text | markdownify }}</div>
+                <li data-language-scope="{{ $section.title }}-{{ index $item.title "fr-ca" }}" class="{{ if lt $i (sub (len $section.items) 1) }}mb-3{{ end }}">
+                    <h6 data-language-key="about-us-title" data-language-content="text" class="fw-bold mb-1">{{ partial "localized-text.html" $item.title }}</h6>
+                    <div data-language-key="about-us-text" data-language-content="html" class="small">{{ partial "localized-text.html" $item.text | markdownify }}</div>
                 </li>
                 {{ end }}
             </ol>
@@ -37,17 +37,17 @@
     <div class="row g-4 mt-2">
         {{ range .items }}
         {{ $item := . }}
-        <div class="col-md-6">
+        <div class="col-md-6" data-language-scope="{{ $section.title }}-{{ index $item.title "fr-ca" }}">
             {{ if $section.cards }}
             <div class="card h-100 border-0 shadow-sm rounded-3{{ if $section.highlight }} card-highlight{{ end }}"{{ with $section.highlight }} style="--highlight-color: {{ . }}"{{ end }}>
                 <div class="card-body">
-                    <h{{ if $section.compact }}6{{ else }}5{{ end }} class="card-title fw-bold">{{ with $item.icon }}<i class="{{ . }} text-warning me-2"></i>{{ end }}{{ $item.title }}</h{{ if $section.compact }}6{{ else }}5{{ end }}>
-                    <div class="card-text{{ if $section.compact }} small{{ end }}">{{ $item.text | markdownify }}</div>
+                    <h{{ if $section.compact }}6{{ else }}5{{ end }} class="card-title fw-bold">{{ with $item.icon }}<i class="{{ . }} text-warning me-2"></i>{{ end }}<span data-language-key="about-us-title-2" data-language-content="text">{{ partial "localized-text.html" $item.title }}</span></h{{ if $section.compact }}6{{ else }}5{{ end }}>
+                    <div data-language-key="about-us-text-2" data-language-content="html" class="card-text{{ if $section.compact }} small{{ end }}">{{ partial "localized-text.html" $item.text | markdownify }}</div>
                 </div>
             </div>
             {{ else }}
-            <h{{ if $section.compact }}6{{ else }}5{{ end }} class="fw-bold">{{ with $item.icon }}<i class="{{ . }} text-warning me-2"></i>{{ end }}{{ $item.title }}</h{{ if $section.compact }}6{{ else }}5{{ end }}>
-            <div class="{{ if $section.compact }}small{{ end }}">{{ $item.text | markdownify }}</div>
+            <h{{ if $section.compact }}6{{ else }}5{{ end }} class="fw-bold">{{ with $item.icon }}<i class="{{ . }} text-warning me-2"></i>{{ end }}<span data-language-key="about-us-title-3" data-language-content="text">{{ partial "localized-text.html" $item.title }}</span></h{{ if $section.compact }}6{{ else }}5{{ end }}>
+            <div data-language-key="about-us-text-3" data-language-content="html" class="{{ if $section.compact }}small{{ end }}">{{ partial "localized-text.html" $item.text | markdownify }}</div>
             {{ end }}
         </div>
         {{ end }}
@@ -55,7 +55,7 @@
     {{ end }}
 
     {{ with .note }}
-    <div class="mt-3 text-{{ $section.noteStyle | default "danger" }} small">{{ . | markdownify }}</div>
+    <div data-language-key="about-us-copy-2" data-language-content="html" class="mt-3 text-{{ $section.noteStyle | default "danger" }} small">{{ partial "localized-text.html" . | markdownify }}</div>
     {{ end }}
 </div>
 {{ end }}
@@ -67,10 +67,10 @@
         <div class="mb-3 text-warning fs-1">
             <i class="fas fa-terminal"></i>
         </div>
-        <h3 class="fw-bold mb-3 text-white">{{ .tagline }}</h3>
-        <p class="text-muted mx-auto mb-4" style="max-width: 40rem;">{{ .description }}</p>
-        <a class="btn btn-warning px-5 py-2 fw-bold" href="{{ .url }}">
-            <i class="fas fa-paper-plane me-2"></i>{{ .label }}
+        <h3 data-language-key="about-us-tagline" data-language-content="text" class="fw-bold mb-3 text-white">{{ partial "localized-text.html" .tagline }}</h3>
+        <p data-language-key="about-us-description" data-language-content="text" class="text-muted mx-auto mb-4" style="max-width: 40rem;">{{ partial "localized-text.html" .description }}</p>
+        <a data-language-key="about-us-href" data-language-attributes="href" class="btn btn-warning px-5 py-2 fw-bold" href="{{ partial "page-url.html" .url }}">
+            <i class="fas fa-paper-plane me-2"></i><span data-language-key="about-us-label-2" data-language-content="text">{{ partial "localized-text.html" .label }}</span>
         </a>
     </div>
 </div>

@@ -3,13 +3,13 @@
 <section class="py-5 text-white" style="background-color: #080808; border-top: 1px solid rgba(255, 255, 255, 0.08);">
     <div class="container py-2 text-center">
 
-        <h2 class="display-6 fw-bold text-white mb-2">
-            {{ .title }}
+        <h2 data-language-key="showcase-title" data-language-content="text" class="display-6 fw-bold text-white mb-2">
+            {{ partial "localized-text.html" .title }}
         </h2>
 
         {{ with .subtitle }}
-        <p class="lead text-muted mx-auto mb-4" style="max-width: 650px;">
-            {{ . }}
+        <p data-language-key="showcase-copy" data-language-content="text" class="lead text-muted mx-auto mb-4" style="max-width: 650px;">
+            {{ partial "localized-text.html" . }}
         </p>
         {{ end }}
     </div>
@@ -38,13 +38,13 @@
     <div class="container mt-5 pt-3 border-top border-secondary">
         <div class="row g-3 justify-content-center text-center">
             {{ range . }}
-            <div class="col-6 col-lg-3">
+            <div class="col-6 col-lg-3" data-language-scope="{{ .icon }}">
                 <div class="card bg-black border border-secondary p-3 h-100 rounded-3 shadow-sm">
                     <div class="fs-2 text-warning mb-1">
                         <i class="{{ .icon }}"></i>
                     </div>
-                    <div class="display-6 font-monospace fw-bold text-white">{{ .number }}</div>
-                    <div class="small text-muted mt-1">{{ .label }}</div>
+                    <div data-language-key="showcase-number" data-language-content="text" class="display-6 font-monospace fw-bold text-white">{{ partial "localized-text.html" .number }}</div>
+                    <div data-language-key="showcase-label" data-language-content="text" class="small text-muted mt-1">{{ partial "localized-text.html" .label }}</div>
                 </div>
             </div>
             {{ end }}
@@ -59,18 +59,18 @@
             <div class="card-body p-4 p-lg-5">
                 <div class="row align-items-center g-4">
                     <div class="col-12 col-lg-8">
-                        <h3 class="fw-bold text-white mb-2">
-                            {{ .title | markdownify | safeHTML }}
+                        <h3 data-language-key="showcase-callout-title" data-language-content="text" class="fw-bold text-white mb-2">
+                            {{ partial "localized-text.html" .title }}
                         </h3>
-                        <p class="text-muted mb-0 lead fs-6" style="max-width: 680px;">
-                            {{ .description | markdownify | safeHTML }}
+                        <p data-language-key="showcase-callout-description" data-language-content="html" class="text-muted mb-0 lead fs-6" style="max-width: 680px;">
+                            {{ partial "localized-text.html" .description | markdownify }}
                         </p>
                     </div>
                     <div class="col-12 col-lg-4 text-center text-lg-end">
                         {{ with .button }}
-                        <a href="{{ .url | relURL }}" class="btn btn-warning btn-lg fw-bold px-3 py-2 shadow-sm d-inline-flex align-items-center">
+                        <a data-language-key="showcase-callout-link" data-language-attributes="href" href="{{ partial "page-url.html" .url }}" class="btn btn-warning btn-lg fw-bold px-3 py-2 shadow-sm d-inline-flex align-items-center">
                             {{ with .icon }}<i class="{{ . }} me-2"></i>{{ end }}
-                            <span>{{ .text }}</span>
+                            <span data-language-key="showcase-callout-button" data-language-content="text">{{ partial "localized-text.html" .text }}</span>
                             <i class="bi bi-arrow-right ms-2"></i>
                         </a>
                         {{ end }}

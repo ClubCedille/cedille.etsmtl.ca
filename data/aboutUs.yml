@@ -1,88 +1,184 @@
 enable: true
-title: "À propos"
-subtitle: "Découvrez notre mission, notre philosophie et les différentes façons de nous rejoindre."
+title:
+  fr-ca: "À propos"
+  en: "About us"
+subtitle:
+  fr-ca: "Découvrez notre mission, notre philosophie et les différentes façons de nous rejoindre."
+  en: "Learn about our mission, how we work, and the different ways you can join us."
 
 sections:
   - title: "qui-sommes-nous"
-    subtitle: "Qui sommes-nous ?"
+    subtitle:
+      fr-ca: "Qui sommes-nous ?"
+      en: "Who we are"
     layout: "grid"
     lead: true
     compact: true
     cards: true
-    intro: "CEDILLE est un club étudiant de l’ÉTS axé sur le DevOps, travaillant également sur des projets de développement web et applicatif. Notre mission est double, fondée sur ce que nous pouvons offrir à nos membres et aux autres clubs."
+    intro:
+      fr-ca: "CEDILLE est un club étudiant de l’ÉTS axé sur le DevOps, travaillant également sur des projets de développement web et applicatif. Notre mission est double, fondée sur ce que nous pouvons offrir à nos membres et aux autres clubs."
+      en: "CEDILLE is an ÉTS student club focused on DevOps that also works on web and application development projects. Our mission is to support both our members and other student clubs."
     items:
       - icon: "fas fa-server"
-        title: "Hébergement gratuit pour les clubs"
-        text: "Plutôt que laisser chaque club résoudre les mêmes problèmes d'infrastructure à leur tour, nous centralisons l'hébergement web, le stockage, le SSO et plus, pour que chaque club puisse se concentrer sur sa mission principale."
+        title:
+          fr-ca: "Hébergement gratuit pour les clubs"
+          en: "Free hosting for student clubs"
+        text:
+          fr-ca: "Plutôt que laisser chaque club résoudre les mêmes problèmes d'infrastructure à leur tour, nous centralisons l'hébergement web, le stockage, le SSO et plus, pour que chaque club puisse se concentrer sur sa mission principale."
+          en: "We provide shared web hosting, storage, single sign-on, and more, so each club can focus on its own mission instead of solving the same infrastructure problems."
       - icon: "fas fa-graduation-cap"
-        title: "Apprentissage par la pratique"
-        text: "Chaque déploiement est une opportunité d'apprendre de nouvelles technologies, telles Kubernetes, GitOps, CI/CD, observabilité. Nos membres travaillent avec les mêmes outils que l'industrie, sur de vrais projets."
+        title:
+          fr-ca: "Apprentissage par la pratique"
+          en: "Learning by doing"
+        text:
+          fr-ca: "Chaque déploiement est une opportunité d'apprendre de nouvelles technologies, telles Kubernetes, GitOps, CI/CD, observabilité. Nos membres travaillent avec les mêmes outils que l'industrie, sur de vrais projets."
+          en: "Every deployment is a chance to learn technologies such as Kubernetes, GitOps, CI/CD, and observability. Our members use the same tools as the industry on real projects."
 
   - title: "philosophie"
-    subtitle: "Philosophie du club"
+    subtitle:
+      fr-ca: "Philosophie du club"
+      en: "How we work"
     layout: "grid"
     compact: true
     cards: true
     highlight: "orange"
-    intro: "CEDILLE fonctionne comme un collectif technique plutôt qu'une simple équipe d'exécution."
+    intro:
+      fr-ca: "CEDILLE fonctionne comme un collectif technique plutôt qu'une simple équipe d'exécution."
+      en: "CEDILLE works as a technical collective where members share responsibility for decisions and delivery."
     items:
-      - title: "Logiciel libre"
-        text: "Toutes nos solutions reposent sur des outils open-source, pertinents sur le marché et audités par la communauté."
-      - title: "Git comme source de vérité"
-        text: "Chaque déploiement est décrit en code, versionné et reproductible. Infrastructure as Code, pas de changements manuels, ni de configurations fantômes."
-      - title: "Pas de culture de blâme"
-        text: "Lorsqu'une erreur se produit, c'est indicatif d'une faille dans nos systèmes et procédures, et non sur l'individu. Nous visons à améliorer nos démarches et réglementations pour que le système lui-même limite l'erreur humaine."
-      - title: "Documentation = code"
-        text: "Les procédures, guides et décisions techniques sont documentés avec le même soin que le code qu'on écrit."
-      - title: "Participation volontaire"
-        text: "Aucun minimum d'implication n'est exigé. On apprend ensemble, à des rythmes différents. Les rencontres sont optionnelles."
-      - title: "Décisions discutées"
-        text: "Les choix techniques sont expliqués, débattus et documentés. On fonctionne comme un collectif, pas une hiérarchie."
+      - title:
+          fr-ca: "Logiciel libre"
+          en: "Open-source software"
+        text:
+          fr-ca: "Toutes nos solutions reposent sur des outils open-source, pertinents sur le marché et audités par la communauté."
+          en: "Our solutions are built on open-source tools that are used in industry and reviewed by their communities."
+      - title:
+          fr-ca: "Git comme source de vérité"
+          en: "Git as the source of truth"
+        text:
+          fr-ca: "Chaque déploiement est décrit en code, versionné et reproductible. Infrastructure as Code, pas de changements manuels, ni de configurations fantômes."
+          en: "We describe every deployment in code so it can be versioned and reproduced. Infrastructure as code helps us avoid manual changes and undocumented configurations."
+      - title:
+          fr-ca: "Pas de culture de blâme"
+          en: "A blameless culture"
+        text:
+          fr-ca: "Lorsqu'une erreur se produit, c'est indicatif d'une faille dans nos systèmes et procédures, et non sur l'individu. Nous visons à améliorer nos démarches et réglementations pour que le système lui-même limite l'erreur humaine."
+          en: "When a mistake happens, we look for weaknesses in our systems and procedures. We improve those processes so the system itself helps prevent human error."
+      - title:
+          fr-ca: "Documentation = code"
+          en: "Documentation is code"
+        text:
+          fr-ca: "Les procédures, guides et décisions techniques sont documentés avec le même soin que le code qu'on écrit."
+          en: "We document procedures, guides, and technical decisions with the same care we give our code."
+      - title:
+          fr-ca: "Participation volontaire"
+          en: "Voluntary participation"
+        text:
+          fr-ca: "Aucun minimum d'implication n'est exigé. On apprend ensemble, à des rythmes différents. Les rencontres sont optionnelles."
+          en: "There is no minimum time commitment. We learn together at our own pace. Meetings are optional."
+      - title:
+          fr-ca: "Décisions discutées"
+          en: "Decisions made together"
+        text:
+          fr-ca: "Les choix techniques sont expliqués, débattus et documentés. On fonctionne comme un collectif, pas une hiérarchie."
+          en: "We explain, discuss, and document technical decisions. Members make those decisions together."
 
   - title: "rencontres"
-    subtitle: "Rencontres hebdomadaires"
+    subtitle:
+      fr-ca: "Rencontres hebdomadaires"
+      en: "Weekly meetings"
     layout: "grid"
     compact: true
     cards: true
-    intro: "Nos rencontres sont ouvertes à tous, aucune expérience requise!"
-    note: "Les locaux et les heures sont annoncés avant chaque rencontre. Confirmez sur [Discord](https://discord.gg/kX4rXRTMR6) avant de vous déplacer."
+    intro:
+      fr-ca: "Nos rencontres sont ouvertes à tous, aucune expérience requise!"
+      en: "Our meetings are open to everyone, regardless of experience."
+    note:
+      fr-ca: "Les locaux et les heures sont annoncés avant chaque rencontre. Confirmez sur [Discord](https://discord.gg/kX4rXRTMR6) avant de vous déplacer."
+      en: "We announce the room and time before each meeting. Check [Discord](https://discord.gg/kX4rXRTMR6) before heading over."
     noteStyle: "secondary"
     items:
-      - title: "Scrum hebdomadaire"
-        text: "On fait le point sur les projets en cours, on adresse les défis, on passe en revue le backlog et on attribue les tâches."
-      - title: "Workshop"
-        text: "Session de collaboration ouverte : les membres s'entraident sur leurs tâches dans une ambiance détendue."
-      - title: "Pratiques DevOps"
-        text: "Sur une fréquence d'environ une semaine sur deux, nous pratiquons différents types de scénarios en lien avec le DevOps, Linux, et plus. Tous les exercices se font sur la plateforme [Sad Servers](https://sadservers.com)."
+      - title:
+          fr-ca: "Scrum hebdomadaire"
+          en: "Weekly scrum"
+        text:
+          fr-ca: "On fait le point sur les projets en cours, on adresse les défis, on passe en revue le backlog et on attribue les tâches."
+          en: "We review current projects and the backlog, discuss challenges, and assign tasks."
+      - title:
+          fr-ca: "Workshop"
+          en: "Workshop"
+        text:
+          fr-ca: "Session de collaboration ouverte : les membres s'entraident sur leurs tâches dans une ambiance détendue."
+          en: "An informal, open session where members work together and help each other with their tasks."
+      - title:
+          fr-ca: "Pratiques DevOps"
+          en: "DevOps practice"
+        text:
+          fr-ca: "Sur une fréquence d'environ une semaine sur deux, nous pratiquons différents types de scénarios en lien avec le DevOps, Linux, et plus. Tous les exercices se font sur la plateforme [Sad Servers](https://sadservers.com)."
+          en: "Roughly every other week, we work through DevOps and Linux scenarios on [Sad Servers](https://sadservers.com)."
 
   - title: "rejoindre"
-    subtitle: "Comment rejoindre"
+    subtitle:
+      fr-ca: "Comment rejoindre"
+      en: "How to join"
     layout: "ordered"
-    intro: "Nous acceptons seulement les étudiants après les avoir rencontrés."
+    intro:
+      fr-ca: "Nous acceptons seulement les étudiants après les avoir rencontrés."
+      en: "We meet prospective student members before accepting them."
     items:
-      - title: "Prenez contact avec nous"
-        text: "Rejoignez notre [Discord](https://discord.gg/kX4rXRTMR6), envoyez nous un courriel ou participez à une de nos réunions. C'est la première étape pour rencontrer l'équipe et découvrir nos projets."
-      - title: "Remplissez le formulaire d'adhésion"
-        text: "Une fois votre demande acceptée, remplissez le [formulaire d'adhésion officiel](https://formulaires.etsmtl.ca/ClubEtudiantAdhesion?requete=cedille&categorie=0) sur le portail Monets."
-      - title: "Complétez le quiz sur Moodle"
-        text: "Le questionnaire d'intégration sera accessible après acceptation. Il vous familiarisera avec nos outils et nos pratiques."
+      - title:
+          fr-ca: "Prenez contact avec nous"
+          en: "Get in touch"
+        text:
+          fr-ca: "Rejoignez notre [Discord](https://discord.gg/kX4rXRTMR6), envoyez nous un courriel ou participez à une de nos réunions. C'est la première étape pour rencontrer l'équipe et découvrir nos projets."
+          en: "Join our [Discord](https://discord.gg/kX4rXRTMR6), send us an email, or attend a meeting to meet the team and find out what we’re working on."
+      - title:
+          fr-ca: "Remplissez le formulaire d'adhésion"
+          en: "Fill out the membership form"
+        text:
+          fr-ca: "Une fois votre demande acceptée, remplissez le [formulaire d'adhésion officiel](https://formulaires.etsmtl.ca/ClubEtudiantAdhesion?requete=cedille&categorie=0) sur le portail Monets."
+          en: "Once your application is accepted, complete the [official membership form](https://formulaires.etsmtl.ca/ClubEtudiantAdhesion?requete=cedille&categorie=0) on the MonÉTS portal."
+      - title:
+          fr-ca: "Complétez le quiz sur Moodle"
+          en: "Complete the Moodle quiz"
+        text:
+          fr-ca: "Le questionnaire d'intégration sera accessible après acceptation. Il vous familiarisera avec nos outils et nos pratiques."
+          en: "The onboarding quiz becomes available after you’re accepted. It introduces our tools and practices."
 
   - title: "ressources"
-    subtitle: "Ressources utiles"
+    subtitle:
+      fr-ca: "Ressources utiles"
+      en: "Useful resources"
     layout: "links"
-    intro: "Notre communication se fait principalement sur [Discord](https://discord.gg/kX4rXRTMR6). Voici les liens essentiels pour vous orienter."
+    intro:
+      fr-ca: "Notre communication se fait principalement sur [Discord](https://discord.gg/kX4rXRTMR6). Voici les liens essentiels pour vous orienter."
+      en: "We primarily communicate on [Discord](https://discord.gg/kX4rXRTMR6). These links will help you get oriented."
     links:
-      - label: "GitHub ClubCedille"
+      - label:
+          fr-ca: "GitHub ClubCedille"
+          en: "ClubCedille on GitHub"
         url: "https://github.com/ClubCedille"
-      - label: "Forgejo CEDILLE"
+      - label:
+          fr-ca: "Forgejo CEDILLE"
+          en: "CEDILLE on Forgejo"
         url: "https://git.etsmtl.club/Cedille"
-      - label: "Wiki publique CEDILLE"
+      - label:
+          fr-ca: "Wiki publique CEDILLE"
+          en: "CEDILLE public wiki"
         url: "https://cedille.etsmtl.club/s/wiki"
-      - label: "Document de vision (lecture essentielle)"
+      - label:
+          fr-ca: "Document de vision (lecture essentielle)"
+          en: "Vision document (essential reading)"
         url: "https://cedille.etsmtl.club/s/05b8bdc7-765a-4359-b6a1-0679f98bfca9"
 
 button:
-  tagline: "Prêt à embarquer avec CEDILLE?"
-  description: "Que vous soyez passionné de Linux, d'infrastructure, de DevOps ou simplement curieux d'apprendre, venez rencontrer l'équipe et participer à nos projets."
-  label: "Rejoindre l'équipe"
+  tagline:
+    fr-ca: "Prêt à embarquer avec CEDILLE?"
+    en: "Ready to get involved with CEDILLE?"
+  description:
+    fr-ca: "Que vous soyez passionné de Linux, d'infrastructure, de DevOps ou simplement curieux d'apprendre, venez rencontrer l'équipe et participer à nos projets."
+    en: "Whether you’re passionate about Linux, infrastructure, or DevOps, or simply curious to learn, come meet the team and get involved in our projects."
+  label:
+    fr-ca: "Rejoindre l'équipe"
+    en: "Join the team"
   url: "/contact/"

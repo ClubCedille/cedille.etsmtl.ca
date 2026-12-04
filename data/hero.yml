@@ -2,11 +2,17 @@
 enable: true
 logoCedille: "images/cedille-new-logo.png"
 content: 
-  title: "Faire le pont entre l'éducation et l'industrie"
-  subtitle: "Contribuez à des logicielles open-source, orchestrez des clusters Kubernetes en production et développez des compétences concrètes en DevOps et SRE au sein d'une communauté étudiante passionnée."
+  title:
+    fr-ca: "Faire le pont entre l'éducation et l'industrie"
+    en: "Bringing education and industry together"
+  subtitle:
+    fr-ca: "Contribuez à des logicielles open-source, orchestrez des clusters Kubernetes en production et développez des compétences concrètes en DevOps et SRE au sein d'une communauté étudiante passionnée."
+    en: "Contribute to open-source software, run production Kubernetes clusters, and build practical skills in DevOps and SRE alongside fellow students."
 buttons:
   projects:
-    text: "Découvrir nos projets"
+    text:
+      fr-ca: "Découvrir nos projets"
+      en: "Explore our projects"
     url: "/projets/"
   discord:
     url: "https://discord.com/invite/2g9bVMyGtj"

@@ -1,7 +1,15 @@
 <!DOCTYPE html>
-<html>
-    {{- partial "head.html" . -}}
-    <body>
+<html lang="{{ .Language.Locale }}">
+    <head>
+        {{ partial "head.html" . -}}
+    </head>
+    {{- $preferredHome := "" -}}
+    {{- if and .IsHome (eq .Language.Name "fr-ca") -}}
+        {{- range where .Translations "Language.Name" "en" -}}
+            {{- $preferredHome = .RelPermalink -}}
+        {{- end -}}
+    {{- end }}
+    <body{{ with $preferredHome }} data-preferred-home="{{ . }}"{{ end }}>
         <div>
             {{- partial "header.html" . -}}
             <div id="content">

@@ -17,14 +17,16 @@
   <div class="card border-0 shadow-sm rounded-3 overflow-hidden bg-white mb-5">
     <div class="row g-0">
       <div class="col-md-7">
-        <div id="map" data-lat="{{ default "45.4935" .Site.Params.map.latitude }}" data-lng="{{ default "-73.5626" .Site.Params.map.longitude }}" data-zoom="{{ default "17" .Site.Params.map.zoom }}" style="height: 380px; min-height: 380px; width: 100%;"></div>
+        <div data-language-key="contact-data-building" data-language-attributes="data-building data-open-with data-map-credit" id="map" data-lat="{{ default "45.4935" .Site.Params.map.latitude }}" data-lng="{{ default "-73.5626" .Site.Params.map.longitude }}" data-zoom="{{ default "17" .Site.Params.map.zoom }}"
+          data-building="{{ T "contact_building" }}" data-open-with="{{ T "contact_map_open_with" }}"
+          data-map-credit="{{ T "contact_map_credit" }}" style="height: 380px; min-height: 380px; width: 100%;"></div>
       </div>
       <div class="col-md-5 p-4 p-lg-5 d-flex flex-column justify-content-center">
-        <h4 class="fw-bold mb-3">Adresse</h4>
+        <h4 data-language-key="contact-contact-address" data-language-content="text" class="fw-bold mb-3">{{ T "contact_address" }}</h4>
         <p class="text-secondary mb-3">
           <strong>CEDILLE</strong><br>
           1219 rue William<br>
-          Pavillon D, Local D-2020<br>
+          <span data-language-key="contact-contact-building" data-language-content="text">{{ T "contact_building" }}</span><br>
           Montréal (Québec) H3C 0S6
         </p>
 
@@ -32,7 +34,7 @@
           <div class="dropdown">
             <button class="btn btn-sm btn-outline-dark dropdown-toggle d-inline-flex align-items-center gap-1 shadow-sm" type="button" id="openMapDropdown" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="bi bi-geo-alt-fill text-warning"></i>
-              <span>Ouvrir dans une carte</span>
+              <span data-language-key="contact-contact-map-open" data-language-content="text">{{ T "contact_map_open" }}</span>
             </button>
             <ul class="dropdown-menu shadow-sm" aria-labelledby="openMapDropdown">
               <li>

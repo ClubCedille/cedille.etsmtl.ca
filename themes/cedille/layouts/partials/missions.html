@@ -3,13 +3,13 @@
 <section class="bg-light py-5">
     <div class="container py-lg-4">
         <div class="text-center mb-5">
-            <h2 class="display-6 fw-bold text-dark mb-2">
-                {{ .title }}
+            <h2 data-language-key="missions-title" data-language-content="text" class="display-6 fw-bold text-dark mb-2">
+                {{ partial "localized-text.html" .title }}
             </h2>
 
             {{ with .subtitle }}
-            <p class="lead text-muted mx-auto" style="max-width: 650px;">
-                {{ . }}
+            <p data-language-key="missions-copy" data-language-content="text" class="lead text-muted mx-auto" style="max-width: 650px;">
+                {{ partial "localized-text.html" . }}
             </p>
             {{ end }}
         </div>
@@ -17,24 +17,24 @@
         <!-- missions -->
         <div class="row g-4">
             {{ range $pillar := .pillars }}
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6" data-language-scope="{{ .icon }}">
                 <div class="card h-100 border-0 shadow-sm rounded-3 p-4 bg-white">
                     <div class="card-body p-0 d-flex flex-column">
                         <div class="d-flex align-items-center gap-3 mb-3">
                             <span class="badge rounded-3 p-3 fs-4 text-white" style="background-color: {{ .color }};">
                                 <i class="{{ .icon }}"></i>
                             </span>
-                            <h4 class="card-title fw-bold mb-0 text-dark">{{ .title }}</h4>
+                            <h4 data-language-key="missions-title-2" data-language-content="text" class="card-title fw-bold mb-0 text-dark">{{ partial "localized-text.html" .title }}</h4>
                         </div>
 
-                        <p class="card-text text-secondary mb-4 flex-grow-1">
-                            {{ .description }}
+                        <p data-language-key="missions-description" data-language-content="text" class="card-text text-secondary mb-4 flex-grow-1">
+                            {{ partial "localized-text.html" .description }}
                         </p>
 
                         <div class="pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 mt-auto">
                             <div class="d-flex flex-wrap gap-1">
                                 {{ range .tags }}
-                                <span class="badge bg-light text-dark border font-monospace">{{ . }}</span>
+                                <span data-language-key="missions-copy-2" data-language-content="text" class="badge bg-light text-dark border font-monospace">{{ partial "localized-text.html" . }}</span>
                                 {{ end }}
                             </div>
                         </div>
