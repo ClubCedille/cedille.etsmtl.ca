@@ -1,47 +1,45 @@
 # Site web du club CEDILLE
 
-[![Argo CD status](https://argocd.etsmtl.club/api/badge?name=cedille-shared&showAppName=true)](https://argocd.etsmtl.club/applications/cedille-shared) [![Gatus status](https://status.cedille.club/api/v1/endpoints/production_cedille-etsmtl-ca/health/badge.svg)](https://status.cedille.club/) [![Uptime 30d](https://status.cedille.club/api/v1/endpoints/production_cedille-etsmtl-ca/uptimes/30d/badge.svg)](https://status.cedille.club/)
+[![Argo CD status](https://argocd.etsmtl.club/api/badge?name=cedille-shared&showAppName=true)](https://argocd.etsmtl.club/applications/cedille-shared)
+[![Gatus status](https://status.cedille.club/api/v1/endpoints/production_cedille-etsmtl-ca/health/badge.svg)](https://status.cedille.club/)
+[![30-day uptime](https://status.cedille.club/api/v1/endpoints/production_cedille-etsmtl-ca/uptimes/30d/badge.svg)](https://status.cedille.club/)
 
-Presenting [CEDILLE](https://cedille.etsmtl.ca/) Homepage v2.0, generated with Hugo and a theme designed from scratch.
-# Getting started
+The [CEDILLE club website](https://cedille.etsmtl.ca/) is built with [Hugo](https://gohugo.io/) and a custom theme.
 
-Requirements:
+## Getting Started
 
-* [Hugo](https://gohugo.io/) (`apt install hugo`)
+Run the following commands from the repository root. The Make targets require `make`.
 
-Alternatively :
+### With Docker
 
-* [Docker](https://docs.docker.com/get-docker/)
-* [Docker-Compose](https://docs.docker.com/compose/install/)
+With [Docker](https://docs.docker.com/get-docker/) running, start the development server.
 
-# Usage 
-
-## Production
-
-To deploy the website, you can use the following command:
-```bash
-$ make prod
-...
-```
-The website will then be deployed at the base-url defined in config.toml
-
-## Development
-### With docker
-
-You can build locally with the following command :
-```bash
-$ make dev
-...
+```sh
+make dev
 ```
 
-### Without docker
+Open <http://localhost:3000>.
 
-locally build the site with :
-```bash
-$ make dev-hugo
-...
+### Without Docker
+
+With Hugo installed, start the development server.
+
+```sh
+make dev-hugo
 ```
 
-## TODO
-Check out our website's issues page for more details.
+Open <http://localhost:1313>. This mode includes draft content.
 
+## Preview the Production Build
+
+Build and serve the site locally with Docker and Nginx.
+
+```sh
+make prod
+```
+
+Open <http://localhost>. Hugo uses the production `baseURL` in [config.toml](config.toml) when generating the site.
+
+## Contributing
+
+Report bugs and suggest improvements in [GitHub Issues](https://github.com/ClubCedille/cedille.etsmtl.ca/issues).
