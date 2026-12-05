@@ -1,4 +1,4 @@
-commits: 1700
+commits: 1701
 contributors:
 - svc-cedille-user
 - EdvinHonda
@@ -10,8 +10,8 @@ contributors:
 - JulienGiguere
 - hodux
 - ygotame
-- andrei22131
 - nqlp
+- andrei22131
 - BernardClaing
 - jalilbengoufa
 - Kyohkotsu
@@ -33,15 +33,15 @@ contributors:
 description: Site web du club CEDILLE
 forks: 6
 languages:
-  CSS: 0.3395338935801393
-  Dockerfile: 0.001089744239561264
-  HTML: 0.4834004075136598
-  JavaScript: 0.1723874015428751
-  Makefile: 0.0028890893793019554
-  Nix: 0.0006589151215951829
-  Shell: 4.0548622867395863e-05
+  CSS: 0.29878465109927627
+  Dockerfile: 0.0009470823256817892
+  HTML: 0.5123318928871915
+  JavaScript: 0.18481760956420998
+  Makefile: 0.002510869421574976
+  Nix: 0.000572654429482012
+  Shell: 3.524027258350843e-05
 name: cedille.etsmtl.ca
-open_issues: 3
+open_issues: 2
 owner: ClubCedille
 pulls: 1
 stargazers_count: 2

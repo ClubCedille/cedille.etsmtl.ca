@@ -17,8 +17,8 @@ contributors:
 - Emilinkb
 - etienneoh
 - svc-cedille-user
-- AXDOOMER
 - github-actions[bot]
+- AXDOOMER
 - Endlessflow
 - GreatSymphonia
 - nqlp
@@ -28,9 +28,9 @@ contributors:
 description: Nouvelle infra du club CEDILLE
 forks: 3
 languages:
-  HCL: 0.7126426033289696
-  Jinja: 0.02502961162022318
-  Python: 0.2623277850508073
+  HCL: 0.7161725316338783
+  Jinja: 0.024722145254148578
+  Python: 0.25910532311197315
 name: Plateforme-Cedille
 open_issues: 229
 owner: ClubCedille
