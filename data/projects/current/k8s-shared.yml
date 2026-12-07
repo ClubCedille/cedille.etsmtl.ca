@@ -1,4 +1,4 @@
-commits: 1545
+commits: 1560
 contributors:
 - alexvegas22
 - GreatSymphonia
@@ -15,8 +15,8 @@ contributors:
 - Meddad-Red
 - mhd-hi
 - Kyohkotsu
-- cedille-terraform-cloud[bot]
 - github-actions[bot]
+- cedille-terraform-cloud[bot]
 - OpenCode
 - BradLeneus
 - Stoaties
@@ -25,14 +25,14 @@ contributors:
 description: 'Cluster Kubernetes: k8s-shared'
 forks: 1
 languages:
-  HCL: 0.038688704609470055
-  Jinja: 0.013488686552466617
-  Python: 0.008395456773948363
-  SCSS: 0.0016109576615760614
-  Shell: 0.009289383426820319
-  YAML: 0.9285268109757185
+  HCL: 0.03356972050570646
+  Jinja: 0.01359334707471525
+  Python: 0.00832709001160503
+  SCSS: 0.001597839142529438
+  Shell: 0.00921373714739116
+  YAML: 0.9336982661180526
 name: k8s-shared
 open_issues: 47
 owner: ClubCedille
-pulls: 27
+pulls: 21
 stargazers_count: 5
