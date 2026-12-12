@@ -32,7 +32,7 @@ languages:
   Shell: 0.009212907336799778
   YAML: 0.9337042374063717
 name: k8s-shared
-open_issues: 48
+open_issues: 49
 owner: ClubCedille
 pulls: 22
 stargazers_count: 5
