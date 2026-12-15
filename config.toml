@@ -107,7 +107,7 @@ baseURL = "https://cedille.etsmtl.ca"
 
    [params.form]
     APIkey = ""
-    link = "https://calidum-rotae.prodv2.cedille.club"
+    link = "https://calidum-rotae.cedille.club"
 
     ############ Footer section #############
     [params.footer]
