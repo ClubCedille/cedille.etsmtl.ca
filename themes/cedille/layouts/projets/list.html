@@ -59,7 +59,7 @@
     <!-- active projects -->
     <div id="section-current" class="d-block">
       <div class="row g-4">
-        {{ range $name, $val := hugo.Data.projects.current }}
+        {{ range $repo := hugo.Data.projects.current }}
           <div class="col-12 col-md-6 col-lg-4">
             {{ partial "project_card" (dict "name" $repo "owner" $owner "project" (index $statsMap $repo) "status" "current") }}
           </div>
@@ -70,7 +70,7 @@
     <!-- archived projects -->
     <div id="section-archived" class="d-none">
       <div class="row g-4">
-        {{ range $name, $val := hugo.Data.projects.archived }}
+        {{ range $repo := hugo.Data.projects.archived }}
           <div class="col-12 col-md-6 col-lg-4">
             {{ partial "project_card" (dict "name" $repo "owner" $owner "project" (index $statsMap $repo) "status" "archived") }}
           </div>
