@@ -1,4 +1,4 @@
-commits: 1569
+commits: 1571
 contributors:
 - alexvegas22
 - GreatSymphonia
@@ -32,7 +32,7 @@ languages:
   Shell: 0.009180641851214151
   YAML: 0.9324926866644913
 name: k8s-shared
-open_issues: 57
+open_issues: 56
 owner: ClubCedille
-pulls: 24
+pulls: 23
 stargazers_count: 5
