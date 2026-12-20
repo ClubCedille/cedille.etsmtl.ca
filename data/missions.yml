@@ -26,7 +26,7 @@ pillars:
     description:
       fr-ca: "Conception de systèmes distribués, de microservices, de CLIs et d’outils d’automatisation."
       en: "Design distributed systems, microservices, command-line interfaces, and automation tools."
-    tags: ["Go", "Python", "Systèmes distribués", "Microservices", "Cloud-Native", "Backend"]
+    tags: ["Go", "Python", "Distributed Systems", "Microservices", "Cloud-Native", "Backend"]
   - title:
       fr-ca: "SRE & Fiabilité Systèmes"
       en: "SRE & systems reliability"
