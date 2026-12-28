@@ -56,8 +56,8 @@ sections:
           fr-ca: "Git comme source de vérité"
           en: "Git as the source of truth"
         text:
-          fr-ca: "Chaque déploiement est décrit en code, versionné et reproductible. Grâce à l'infrastructure en tant que code, pas de changements manuels ni de configurations fantômes."
-          en: "We describe every deployment in code so it can be versioned and reproduced. Infrastructure as code helps us avoid manual changes and undocumented configurations."
+          fr-ca: "Chaque déploiement est décrit en code, versionné et reproductible; grâce à l'*infrastructure as code*, pas de changements manuels ni de configurations non documentées."
+          en: "Every deployment is described in code, versioned, and reproducible; thanks to infrastructure as code, we avoid manual changes and undocumented configurations."
       - title:
           fr-ca: "Pas de culture de blâme"
           en: "A blameless culture"
