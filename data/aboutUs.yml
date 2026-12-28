@@ -31,8 +31,8 @@ sections:
           fr-ca: "Apprentissage par la pratique"
           en: "Learning by doing"
         text:
-          fr-ca: "Chaque déploiement est une opportunité d'apprendre de nouvelles technologies, telles que Kubernetes, GitOps, le CI/CD et l'observabilité. Nos membres travaillent avec les mêmes outils que l'industrie, sur de vrais projets."
-          en: "Every deployment is a chance to learn technologies such as Kubernetes, GitOps, CI/CD, and observability. Our members use the same tools as the industry on real projects."
+          fr-ca: "Chaque déploiement est une opportunité d'apprendre de nouvelles technologies et pratiques, telles que Kubernetes, GitOps, le CI/CD et l'observabilité. Nos membres travaillent avec les mêmes outils que l'industrie, sur de vrais projets."
+          en: "Every deployment is a chance to learn technologies and practices such as Kubernetes, GitOps, CI/CD, and observability. Our members use the same tools as the industry on real projects."
 
   - title: "philosophie"
     subtitle:
