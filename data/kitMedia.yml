@@ -82,7 +82,7 @@ typography:
   fonts:
     - name: "Century Gothic"
       description:
-        fr-ca: "Notre police de caractères principale, notamment utilisé sur « CEDILLE »."
+        fr-ca: "Notre police de caractères principale, notamment utilisée sur « CEDILLE »."
         en: "Our primary typeface, used in the CEDILLE wordmark."
 
 logos:

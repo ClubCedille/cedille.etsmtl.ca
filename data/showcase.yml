@@ -2,7 +2,7 @@
 enable: true
 title:
   fr-ca: "Propulsé par les serveurs de CEDILLE"
-  en: "Powered by CEDILLE’"
+  en: "Powered by CEDILLE"
 subtitle:
   fr-ca: "Plus de 15 clubs scientifiques et regroupements étudiants de l'ÉTS comptent sur nos clusters pour héberger leurs sites web, wikis et applications."
   en: "More than 15 scientific clubs and student groups at ÉTS rely on our clusters to host their websites, wikis, and applications."
@@ -120,7 +120,7 @@ logos:
     alt: "Fraternité du Piranha"
 callout:
   title:
-    fr-ca: "Vous êtes un club en besoin d'hébergement ou d'outils cloud?"
+    fr-ca: "Votre club a besoin d'hébergement ou d'outils cloud?"
     en: "Does your club need hosting or cloud tools?"
   description:
     fr-ca: "En tant que club scientifique à l’ÉTS, vous avez accès <strong class=\"text-white\">gratuitement</strong> aux services offerts par CEDILLE. Ceux-ci incluent notamment l’hébergement sur notre infrastructure à l'ÉTS ainsi qu'une multitude d’alternatives à des outils comme Notion et Google Drive. Si vous avez un besoin particulier, n’hésitez pas à nous en faire part sur Discord ou par courriel!"

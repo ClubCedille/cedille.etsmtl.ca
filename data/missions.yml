@@ -24,7 +24,7 @@ pillars:
     color: "#0d6efd"
     bgColor: "rgba(13, 110, 253, 0.12)"
     description:
-      fr-ca: "Conception de systèmes distribués, de microservices, de CLIs et d’outils d’automatisation."
+      fr-ca: "Conception de systèmes distribués, de microservices, d'outils en ligne de commande (CLI) et d’outils d’automatisation."
       en: "Design distributed systems, microservices, command-line interfaces, and automation tools."
     tags: ["Go", "Python", "Systèmes distribués", "Microservices", "Cloud-Native", "Backend"]
   - title:

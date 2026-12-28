@@ -9,14 +9,14 @@ subtitle:
 sections:
   - title: "qui-sommes-nous"
     subtitle:
-      fr-ca: "Qui sommes-nous ?"
+      fr-ca: "Qui sommes-nous?"
       en: "Who we are"
     layout: "grid"
     lead: true
     compact: true
     cards: true
     intro:
-      fr-ca: "CEDILLE est un club étudiant de l’ÉTS axé sur le DevOps, travaillant également sur des projets de développement web et applicatif. Notre mission est double, fondée sur ce que nous pouvons offrir à nos membres et aux autres clubs."
+      fr-ca: "CEDILLE est un club étudiant de l’ÉTS axé sur le DevOps, travaillant également sur des projets de développement web et applicatif. Notre mission est double, axée sur ce que nous offrons à nos membres et aux autres clubs."
       en: "CEDILLE is an ÉTS student club focused on DevOps that also works on web and application development projects. Our mission is to support both our members and other student clubs."
     items:
       - icon: "fas fa-server"
@@ -24,14 +24,14 @@ sections:
           fr-ca: "Hébergement gratuit pour les clubs"
           en: "Free hosting for student clubs"
         text:
-          fr-ca: "Plutôt que laisser chaque club résoudre les mêmes problèmes d'infrastructure à leur tour, nous centralisons l'hébergement web, le stockage, le SSO et plus, pour que chaque club puisse se concentrer sur sa mission principale."
+          fr-ca: "Plutôt que de laisser chaque club résoudre les mêmes problèmes d'infrastructure de son côté, nous centralisons l'hébergement web, le stockage, le SSO et plus, pour que chaque club puisse se concentrer sur sa mission principale."
           en: "We provide shared web hosting, storage, single sign-on, and more, so each club can focus on its own mission instead of solving the same infrastructure problems."
       - icon: "fas fa-graduation-cap"
         title:
           fr-ca: "Apprentissage par la pratique"
           en: "Learning by doing"
         text:
-          fr-ca: "Chaque déploiement est une opportunité d'apprendre de nouvelles technologies, telles Kubernetes, GitOps, CI/CD, observabilité. Nos membres travaillent avec les mêmes outils que l'industrie, sur de vrais projets."
+          fr-ca: "Chaque déploiement est une opportunité d'apprendre de nouvelles technologies, telles que Kubernetes, GitOps, le CI/CD et l'observabilité. Nos membres travaillent avec les mêmes outils que l'industrie, sur de vrais projets."
           en: "Every deployment is a chance to learn technologies such as Kubernetes, GitOps, CI/CD, and observability. Our members use the same tools as the industry on real projects."
 
   - title: "philosophie"
@@ -50,19 +50,19 @@ sections:
           fr-ca: "Logiciel libre"
           en: "Open-source software"
         text:
-          fr-ca: "Toutes nos solutions reposent sur des outils open-source, pertinents sur le marché et audités par la communauté."
+          fr-ca: "Toutes nos solutions reposent sur des outils open source, pertinents sur le marché et vérifiés par la communauté."
           en: "Our solutions are built on open-source tools that are used in industry and reviewed by their communities."
       - title:
           fr-ca: "Git comme source de vérité"
           en: "Git as the source of truth"
         text:
-          fr-ca: "Chaque déploiement est décrit en code, versionné et reproductible. Infrastructure as Code, pas de changements manuels, ni de configurations fantômes."
+          fr-ca: "Chaque déploiement est décrit en code, versionné et reproductible. Grâce à l'infrastructure en tant que code, pas de changements manuels ni de configurations fantômes."
           en: "We describe every deployment in code so it can be versioned and reproduced. Infrastructure as code helps us avoid manual changes and undocumented configurations."
       - title:
           fr-ca: "Pas de culture de blâme"
           en: "A blameless culture"
         text:
-          fr-ca: "Lorsqu'une erreur se produit, c'est indicatif d'une faille dans nos systèmes et procédures, et non sur l'individu. Nous visons à améliorer nos démarches et réglementations pour que le système lui-même limite l'erreur humaine."
+          fr-ca: "Lorsqu'une erreur se produit, cela révèle une faille dans nos systèmes et procédures, et non chez l'individu. Nous visons à améliorer nos processus et règles pour que le système lui-même limite l'erreur humaine."
           en: "When a mistake happens, we look for weaknesses in our systems and procedures. We improve those processes so the system itself helps prevent human error."
       - title:
           fr-ca: "Documentation = code"
@@ -102,7 +102,7 @@ sections:
           fr-ca: "Scrum hebdomadaire"
           en: "Weekly scrum"
         text:
-          fr-ca: "On fait le point sur les projets en cours, on adresse les défis, on passe en revue le backlog et on attribue les tâches."
+          fr-ca: "On fait le point sur les projets en cours, on aborde les défis, on passe en revue le backlog et on attribue les tâches."
           en: "We review current projects and the backlog, discuss challenges, and assign tasks."
       - title:
           fr-ca: "Workshop"
@@ -114,7 +114,7 @@ sections:
           fr-ca: "Pratiques DevOps"
           en: "DevOps practice"
         text:
-          fr-ca: "Sur une fréquence d'environ une semaine sur deux, nous pratiquons différents types de scénarios en lien avec le DevOps, Linux, et plus. Tous les exercices se font sur la plateforme [Sad Servers](https://sadservers.com)."
+          fr-ca: "Environ une semaine sur deux, nous pratiquons différents types de scénarios en lien avec le DevOps, Linux, et plus. Tous les exercices se font sur la plateforme [Sad Servers](https://sadservers.com)."
           en: "Roughly every other week, we work through DevOps and Linux scenarios on [Sad Servers](https://sadservers.com)."
 
   - title: "rejoindre"
@@ -123,20 +123,20 @@ sections:
       en: "How to join"
     layout: "ordered"
     intro:
-      fr-ca: "Nous acceptons seulement les étudiants après les avoir rencontrés."
+      fr-ca: "Nous rencontrons les étudiants intéressés avant de les accepter comme membres."
       en: "We meet prospective student members before accepting them."
     items:
       - title:
           fr-ca: "Prenez contact avec nous"
           en: "Get in touch"
         text:
-          fr-ca: "Rejoignez notre [Discord](https://discord.gg/kX4rXRTMR6), envoyez nous un courriel ou participez à une de nos réunions. C'est la première étape pour rencontrer l'équipe et découvrir nos projets."
+          fr-ca: "Rejoignez notre [Discord](https://discord.gg/kX4rXRTMR6), envoyez-nous un courriel ou participez à une de nos réunions. C'est la première étape pour rencontrer l'équipe et découvrir nos projets."
           en: "Join our [Discord](https://discord.gg/kX4rXRTMR6), send us an email, or attend a meeting to meet the team and find out what we’re working on."
       - title:
           fr-ca: "Remplissez le formulaire d'adhésion"
           en: "Fill out the membership form"
         text:
-          fr-ca: "Une fois votre demande acceptée, remplissez le [formulaire d'adhésion officiel](https://formulaires.etsmtl.ca/ClubEtudiantAdhesion?requete=cedille&categorie=0) sur le portail Monets."
+          fr-ca: "Une fois votre demande acceptée, remplissez le [formulaire d'adhésion officiel](https://formulaires.etsmtl.ca/ClubEtudiantAdhesion?requete=cedille&categorie=0) sur le portail MonÉTS."
           en: "Once your application is accepted, complete the [official membership form](https://formulaires.etsmtl.ca/ClubEtudiantAdhesion?requete=cedille&categorie=0) on the MonÉTS portal."
       - title:
           fr-ca: "Complétez le quiz sur Moodle"
@@ -163,7 +163,7 @@ sections:
           en: "CEDILLE on Forgejo"
         url: "https://git.etsmtl.club/Cedille"
       - label:
-          fr-ca: "Wiki publique CEDILLE"
+          fr-ca: "Wiki public CEDILLE"
           en: "CEDILLE public wiki"
         url: "https://cedille.etsmtl.club/s/wiki"
       - label:
