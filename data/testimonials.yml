@@ -9,7 +9,7 @@ subtitle:
 testimonials:
   - name: "Thomas Cardin"
     role:
-      fr-ca: "Ancien Co-Capitaine"
+      fr-ca: "Ancien co-capitaine"
       en: "Former co-captain"
     image: "/images/membres/tcardin.jpg"
     quote:
@@ -17,7 +17,7 @@ testimonials:
       en: "The experience I gained at CEDILLE made a real difference in my career. Thanks to the club’s DevOps expertise and hands-on activities, I landed an internship as an SRE."
   - name: "Jonathan Lopez"
     role:
-      fr-ca: "Ancien Capitaine"
+      fr-ca: "Ancien capitaine"
       en: "Former captain"
     image: "/images/membres/jolopez.jpg"
     quote:

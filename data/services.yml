@@ -41,7 +41,7 @@ sections:
     highlights:
       - fr-ca: "Déploiement depuis Dockerfile ou image Docker publique"
         en: "Deploy from a Dockerfile or a public Docker image"
-      - fr-ca: "HTTPS automatique sur votre domaine ou un sous-domaine de `*.etsmtl.club`"
+      - fr-ca: "HTTPS automatique sur votre domaine ou un sous-domaine de etsmtl.club"
         en: "Automatic HTTPS on your domain or a subdomain of *.etsmtl.club"
       - fr-ca: "Orchestration haute disponibilité sur Kubernetes"
         en: "High-availability orchestration on Kubernetes"
@@ -72,7 +72,7 @@ sections:
       - name: "Dropbox"
         icon: "images/services/alternatives/dropbox.svg"
     highlights:
-      - fr-ca: "Synchronisation PC, macOS, Linux et mobile"
+      - fr-ca: "Synchronisation Windows, macOS, Linux et mobile"
         en: "Sync across Windows, macOS, Linux, and mobile"
       - fr-ca: "Partage de dossiers d'équipe et liens publics"
         en: "Share team folders and public links"
@@ -176,11 +176,11 @@ sections:
       - name: "Google Docs"
         icon: "images/services/alternatives/google-docs.svg"
     highlights:
-      - fr-ca: "Édition collaborative temps réel"
+      - fr-ca: "Édition collaborative en temps réel"
         en: "Real-time collaborative editing"
       - fr-ca: "Gestion des permissions et partage public"
         en: "Permission management and public sharing"
-      - fr-ca: "Intégrations natives et aperçus intégrés (Figma, Miro, GitHub, API et webhooks)"
+      - fr-ca: "Intégrations natives et aperçus (Figma, Miro, GitHub, API et webhooks)"
         en: "Native integrations and previews for Figma, Miro, GitHub, APIs, and webhooks"
     text:
       fr-ca: "Base de connaissances rapide et collaborative."
