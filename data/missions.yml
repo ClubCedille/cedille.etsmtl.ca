@@ -14,7 +14,7 @@ pillars:
     color: "#ff6b00"
     bgColor: "rgba(255, 107, 0, 0.12)"
     description:
-      fr-ca: "Automatisation de pipelines CI/CD, conteneurisation Docker, orchestration Kubernetes cloud-native et infrastructure en tant que code avec Terraform et Ansible."
+      fr-ca: "Automatisation de pipelines CI/CD, conteneurisation Docker, orchestration Kubernetes cloud-native et *infrastructure as code* avec Terraform et Ansible."
       en: "CI/CD pipeline automation, Docker containers, cloud-native Kubernetes orchestration, and infrastructure as code with Terraform and Ansible."
     tags: ["Kubernetes", "Docker", "CI/CD", "Linux", "Bash", "Terraform", "HashiCorp Vault", "Ansible"]
   - title:
