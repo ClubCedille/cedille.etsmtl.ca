@@ -1278,18 +1278,18 @@ footer .copyleft {
 
 /* Événements à venir */
 .evenements-section .upcoming-events .card {
-    border: 1px solid #ffd0a3;
+    border: 1px solid #d6d9de;
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
 }
 
 .evenements-section .upcoming-events .card-body {
-    background-color: #fffdf9;
+    background-color: #ffffff;
 }
 
 .evenements-section .upcoming-events .icon-circle {
-    background-color: #ff7a00;
-    color: #fff;
+    background-color: #FFA500;
+    color: #080808;
 }
 
 .evenements-section .upcoming-events .card-title {
@@ -1297,19 +1297,7 @@ footer .copyleft {
 }
 
 .evenements-section .upcoming-events .text-muted {
-    color: #ff7a00 !important;
-}
-
-.evenements-section .upcoming-events .btn-primary {
-    background-color: #ff7a00;
-    border-color: #ff7a00;
-    border-radius: 999px;
-    padding-inline: 18px;
-}
-
-.evenements-section .upcoming-events .btn-primary:hover {
-    background-color: #ff5a00;
-    border-color: #ff5a00;
+    color: #9A5F00 !important;
 }
 
 /* Panneau des événements précédents */
@@ -1320,7 +1308,7 @@ footer .copyleft {
     background: #e2e2e2;
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #ffd0a3;
+    border: 1px solid #d6d9de;
 }
 
 /* Zone scrollable - événements précédents */
@@ -1336,8 +1324,8 @@ footer .copyleft {
     align-items: flex-start;
     gap: 18px;
     padding: 18px 20px;
-    background: #f7f0e8;
-    border-bottom: 1px solid #e8b98a;
+    background: #ffffff;
+    border-bottom: 1px solid #d6d9de;
 }
 
 .evenements-section .event-row:last-child {
@@ -1363,15 +1351,15 @@ footer .copyleft {
     height: 45px;
     margin-bottom: 8px;
     border-radius: 50%;
-    background-color: #ff7a00;
-    color: #fff;
+    background-color: #FFA500;
+    color: #080808;
     font-size: 1.2rem;
     line-height: 1;
 }
 
 /* Date - événements précédents */
 .evenements-section .event-date {
-    color: #ff7a00;
+    color: #9A5F00;
     text-align: center;
     font-size: 1.05rem;
     font-weight: 500;
@@ -1482,4 +1470,77 @@ footer .copyleft {
         linear-gradient(-45deg, transparent 75%, #eeeeee 75%);
     background-size: 20px 20px;
     background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/*--------------- STYLE A: CONSISTENCY --------------*/
+h1, h2, h3 {
+    font-family: "Century Gothic", CenturyGothic, AppleGothic, "TeX Gyre Adventor", "URW Gothic L", "Avant Garde", sans-serif;
+}
+
+:focus-visible {
+    outline: 3px solid #FFA500;
+    outline-offset: 2px;
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 700;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-dark {
+    background-color: #080808;
+    border-color: #080808;
+    color: #ffffff;
+}
+
+.btn-dark:hover,
+.btn-dark:focus {
+    background-color: #2a2a2a;
+    border-color: #2a2a2a;
+}
+
+.btn-outline-dark {
+    color: #080808;
+    border-color: #080808;
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark:focus {
+    background-color: #080808;
+    border-color: #080808;
+    color: #ffffff;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border-color: #d6d9de;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #080808;
+    box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.5);
+}
+
+.form-check-input:checked {
+    background-color: #080808;
+    border-color: #080808;
+}
+
+#content a:not([class]) {
+    color: #080808;
+    text-decoration: underline;
+    text-decoration-color: #FFA500;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+#content a:not([class]):hover {
+    color: #9A5F00;
 }
