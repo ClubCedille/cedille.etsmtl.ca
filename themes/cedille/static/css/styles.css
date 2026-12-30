@@ -626,10 +626,6 @@ body{
         border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .cedille-nav-list {
-        gap: 0.25rem;
-    }
-
     .cedille-navbar .navbar-nav .cedille-nav-link {
         width: 100%;
         justify-content: space-between;
@@ -1041,14 +1037,6 @@ body{
     }
 }
 
-
-@media screen and (max-width:575px){
-
-    .partenaires .partenaire{
-        align-content: center;
-    }
-
-}
 
 
 /*----------  Fin partenaires ----------*/
