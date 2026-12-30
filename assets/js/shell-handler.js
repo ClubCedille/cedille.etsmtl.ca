@@ -6,8 +6,7 @@ const SITE_PAGES = [
   "evenements",
   "kit-media",
   "partenaires",
-  "projets",
-  "services"
+  "projets"
 ];
 
 const ROUTE_ALIASES = {
@@ -19,7 +18,7 @@ const ROUTE_ALIASES = {
   "a-propos": "/a-propos/",
   apropos: "/a-propos/",
   about: "/a-propos/",
-  services: "/services/",
+  services: "/",
   equipe: "/equipe/",
   team: "/equipe/",
   projets: "/projets/",

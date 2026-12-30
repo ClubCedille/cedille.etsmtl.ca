@@ -22,11 +22,6 @@ baseURL = "https://cedille.etsmtl.ca"
 # main menu
 [menu]
     [[menu.main]]
-        identifier = "services"
-        pageRef = "/services"
-        weight = 1
-
-    [[menu.main]]
         identifier = "activites"
         weight = 2
     [[menu.main]]
@@ -115,10 +110,6 @@ baseURL = "https://cedille.etsmtl.ca"
     email = "cedille@etsmtl.net"
     owner = "CEDILLE"
 
-    [[params.footer.menu]]
-    identifier = "services"
-    page = "/services"
-    weight = 1
     [[params.footer.menu]]
     identifier = "projets"
     page = "/projets"

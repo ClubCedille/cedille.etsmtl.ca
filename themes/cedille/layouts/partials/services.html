@@ -97,7 +97,7 @@
           data-stage-panel="overview"
           data-language-key="services-overview-label" data-language-attributes="aria-label" aria-label="{{ T "services_overview_label" }}"
         >
-          <h2 class="stage-title" data-language-key="services-overview-title" data-language-content="text">{{ partial "localized-text.html" ($overview.title | default .title) }}</h2>
+          {{ if $.IsHome }}<h1 class="stage-title" data-language-key="services-overview-title" data-language-content="text">{{ partial "localized-text.html" ($overview.title | default .title) }}</h1>{{ else }}<h2 class="stage-title" data-language-key="services-overview-title" data-language-content="text">{{ partial "localized-text.html" ($overview.title | default .title) }}</h2>{{ end }}
           <p class="stage-overview-text" data-language-key="services-overview-copy" data-language-content="html">{{ replace (partial "localized-text.html" $overview.text) "{partners}" (partial "page-url.html" "/partenaires") | markdownify }}</p>
         </article>
 

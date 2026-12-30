@@ -1,7 +1,14 @@
 {{ define "main" }}
-{{ partial "hero.html" . }}
+<div class="services-page">
+  {{ partial "services.html" . }}
+</div>
 {{ partial "showcase.html" . }}
 {{ partial "missions.html" . }}
 {{ partial "testimonials.html" . }}
 {{ partial "faq.html" . }}
+
+{{ $servicesJS := resources.Get "js/services-showcase.js" | resources.Minify | resources.Fingerprint }}
+{{ if $servicesJS }}
+<script src="{{ $servicesJS.RelPermalink }}" integrity="{{ $servicesJS.Data.Integrity }}" defer></script>
+{{ end }}
 {{ end }}
