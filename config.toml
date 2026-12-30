@@ -89,7 +89,7 @@ baseURL = "https://cedille.etsmtl.ca"
 
     #General Params
     [params.general]
-    logoCedille = "images/cedille-new-logo.png"
+    logoCedille = "images/kit-media/cedille-white-text-nobg.svg"
 
     #Address Information Params
     [params.address]

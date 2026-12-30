@@ -1,6 +1,6 @@
 ---
 enable: true
-logoCedille: "images/cedille-new-logo.png"
+logoCedille: "images/kit-media/cedille-white-text-nobg.svg"
 content: 
   title:
     fr-ca: "Faire le pont entre l'éducation et l'industrie"
