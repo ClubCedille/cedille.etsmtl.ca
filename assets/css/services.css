@@ -150,7 +150,7 @@
 .stage-kbd-hint kbd {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 5px;
+    border-radius: 0;
     padding: 0.1rem 0.38rem;
     font-size: 0.72rem;
     color: rgba(255, 255, 255, 0.82);
@@ -201,7 +201,7 @@
     position: relative;
     width: 82px;
     height: 82px;
-    border-radius: 20px;
+    border-radius: 0;
     background: var(--tile-bg, linear-gradient(145deg, #1f2937 0%, #111827 100%));
     display: inline-flex;
     align-items: center;
@@ -307,7 +307,7 @@
     width: 20px;
     height: 2.5px;
     margin: 5px auto 0;
-    border-radius: 999px;
+    border-radius: 0;
     background-color: var(--tile-accent, #FFA500);
     box-shadow: 0 0 10px var(--tile-accent, #FFA500);
 }
@@ -438,7 +438,7 @@
     position: relative;
     width: clamp(50px, 4.8vw, 64px);
     height: clamp(50px, 4.8vw, 64px);
-    border-radius: 16px;
+    border-radius: 0;
     background: var(--tile-bg, linear-gradient(145deg, #000000 0%, #141416 100%));
     display: inline-flex;
     align-items: center;
@@ -503,7 +503,7 @@
     padding: 0.72rem 1rem;
     margin-top: 0;
     margin-bottom: 1.4rem;
-    border-radius: 14px;
+    border-radius: 0;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.13);
     backdrop-filter: blur(14px);
@@ -543,7 +543,7 @@
     color: #f3f4f6;
     background: rgba(8, 8, 8, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 9px;
+    border-radius: 0;
     padding: 0.3rem 0.68rem;
 }
 
@@ -567,7 +567,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.44rem 0.9rem;
-    border-radius: 999px;
+    border-radius: 0;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background: rgba(255, 255, 255, 0.07);
     color: rgba(255, 255, 255, 0.86);
@@ -679,7 +679,7 @@
     background: color-mix(in srgb, var(--service-accent, #FFA500) 16%, rgba(255, 255, 255, 0.06));
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-color: color-mix(in srgb, var(--service-accent, #FFA500) 42%, rgba(255, 255, 255, 0.16));
-    border-radius: 6px;
+    border-radius: 0;
     padding: 0.12rem 0.45rem;
     letter-spacing: 0.01em;
     white-space: nowrap;
@@ -700,7 +700,7 @@
 
 .stage-actions-secondary .stage-btn {
     padding: 0.6rem 1.1rem;
-    border-radius: 10px;
+    border-radius: 0;
     font-size: 0.88rem;
 }
 
@@ -710,9 +710,11 @@
     justify-content: center;
     gap: 0.55rem;
     padding: 0.78rem 1.4rem;
-    border-radius: 12px;
+    border-radius: 0;
     font-size: 0.95rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     text-decoration: none;
     border: 1px solid transparent;
     cursor: pointer;
@@ -735,12 +737,15 @@
 
 .stage-btn-primary {
     background-color: #FFA500;
+    border-color: #080808;
     color: #080808;
+    box-shadow: 4px 4px 0 #080808;
 }
 
 .stage-btn-primary:hover {
-    background-color: #ffb733;
-    color: #080808;
+    background-color: #080808;
+    border-color: #080808;
+    color: #FFA500;
 }
 
 .stage-btn-glass {
@@ -800,7 +805,7 @@
 .stage-dot {
     width: 10px;
     height: 4px;
-    border-radius: 999px;
+    border-radius: 0;
     border: 0;
     padding: 0;
     background: rgba(255, 255, 255, 0.25);
@@ -825,7 +830,7 @@
     align-items: center;
     gap: 0.42rem;
     padding: 0.35rem 0.75rem;
-    border-radius: 999px;
+    border-radius: 0;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.06);
     color: rgba(255, 255, 255, 0.78);
@@ -852,7 +857,7 @@
     appearance: none;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
+    border-radius: 0;
     padding: 0.45rem 0.95rem 0.45rem 1.05rem;
     color: #ffffff;
     display: inline-flex;
@@ -916,7 +921,7 @@
     .stage-tile-frame {
         width: 68px;
         height: 68px;
-        border-radius: 17px;
+        border-radius: 0;
     }
 
     .stage-dock {
