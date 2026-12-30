@@ -1290,18 +1290,18 @@ footer .copyleft {
 
 /* Événements à venir */
 .evenements-section .upcoming-events .card {
-    border: 1px solid #ffd0a3;
+    border: 1px solid #d6d9de;
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
 }
 
 .evenements-section .upcoming-events .card-body {
-    background-color: #fffdf9;
+    background-color: #ffffff;
 }
 
 .evenements-section .upcoming-events .icon-circle {
-    background-color: #ff7a00;
-    color: #fff;
+    background-color: #FFA500;
+    color: #080808;
 }
 
 .evenements-section .upcoming-events .card-title {
@@ -1309,19 +1309,7 @@ footer .copyleft {
 }
 
 .evenements-section .upcoming-events .text-muted {
-    color: #ff7a00 !important;
-}
-
-.evenements-section .upcoming-events .btn-primary {
-    background-color: #ff7a00;
-    border-color: #ff7a00;
-    border-radius: 999px;
-    padding-inline: 18px;
-}
-
-.evenements-section .upcoming-events .btn-primary:hover {
-    background-color: #ff5a00;
-    border-color: #ff5a00;
+    color: #9A5F00 !important;
 }
 
 /* Panneau des événements précédents */
@@ -1332,7 +1320,7 @@ footer .copyleft {
     background: #e2e2e2;
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #ffd0a3;
+    border: 1px solid #d6d9de;
 }
 
 /* Zone scrollable - événements précédents */
@@ -1348,8 +1336,8 @@ footer .copyleft {
     align-items: flex-start;
     gap: 18px;
     padding: 18px 20px;
-    background: #f7f0e8;
-    border-bottom: 1px solid #e8b98a;
+    background: #ffffff;
+    border-bottom: 1px solid #d6d9de;
 }
 
 .evenements-section .event-row:last-child {
@@ -1375,15 +1363,15 @@ footer .copyleft {
     height: 45px;
     margin-bottom: 8px;
     border-radius: 50%;
-    background-color: #ff7a00;
-    color: #fff;
+    background-color: #FFA500;
+    color: #080808;
     font-size: 1.2rem;
     line-height: 1;
 }
 
 /* Date - événements précédents */
 .evenements-section .event-date {
-    color: #ff7a00;
+    color: #9A5F00;
     text-align: center;
     font-size: 1.05rem;
     font-weight: 500;
@@ -1494,4 +1482,100 @@ footer .copyleft {
         linear-gradient(-45deg, transparent 75%, #eeeeee 75%);
     background-size: 20px 20px;
     background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/*--------------- STYLE A: CONSISTENCY --------------*/
+:root {
+    --a-ink: #080808;
+    --a-accent: #FFA500;
+    --a-accent-hover: #E69500;
+    --a-accent-text: #9A5F00;
+    --a-line: #d6d9de;
+    --a-radius: 10px;
+    --a-focus: 0 0 0 3px rgba(255, 165, 0, 0.5);
+    --a-font-head: "Century Gothic", CenturyGothic, AppleGothic, "TeX Gyre Adventor", "URW Gothic L", "Avant Garde", sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: var(--a-font-head);
+}
+
+:focus-visible {
+    outline: 3px solid var(--a-accent);
+    outline-offset: 2px;
+}
+
+.btn:not(.btn-link) {
+    border-radius: var(--a-radius);
+    font-weight: 700;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:not(.btn-link):hover {
+    transform: translateY(-1px);
+}
+
+.btn:not(.btn-link):focus-visible {
+    outline: none;
+    box-shadow: var(--a-focus);
+}
+
+.btn-warning:hover,
+.btn-warning:focus {
+    background-color: var(--a-accent-hover) !important;
+    border-color: var(--a-accent-hover) !important;
+}
+
+.btn-dark {
+    background-color: var(--a-ink);
+    border-color: var(--a-ink);
+    color: #ffffff;
+}
+
+.btn-dark:hover,
+.btn-dark:focus {
+    background-color: #2a2a2a;
+    border-color: #2a2a2a;
+    color: #ffffff;
+}
+
+.btn-outline-dark {
+    color: var(--a-ink);
+    border-color: var(--a-ink);
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark:focus {
+    background-color: var(--a-ink);
+    border-color: var(--a-ink);
+    color: #ffffff;
+}
+
+.form-control,
+.form-select {
+    border-radius: var(--a-radius);
+    border-color: var(--a-line);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--a-ink);
+    box-shadow: var(--a-focus);
+}
+
+.form-check-input:checked {
+    background-color: var(--a-ink);
+    border-color: var(--a-ink);
+}
+
+#content a:not([class]) {
+    color: var(--a-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--a-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+#content a:not([class]):hover {
+    color: var(--a-accent-text);
 }
