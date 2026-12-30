@@ -4,20 +4,20 @@ title:
   fr-ca: "Une expérience concrète qui propulse votre carrière"
   en: "Hands-on experience to push your career"
 subtitle:
-  fr-ca: "Devenir membre de CEDILLE, c'est acquérir l'expérience pratique recherchée par l'industrie et ouvrir les portes à un stage."
+  fr-ca: "Devenir membre de CEDILLE, c'est acquérir l'expérience pratique recherchée par l'industrie et vous ouvrir les portes d'un stage."
   en: "Becoming a member of CEDILLE means gaining the hands-on experience sought after by the industry and opening doors to an internship."
 testimonials:
   - name: "Thomas Cardin"
     role:
-      fr-ca: "Ancien Co-Capitaine"
+      fr-ca: "Ancien co-capitaine"
       en: "Former co-captain"
     image: "/images/membres/tcardin.jpg"
     quote:
-      fr-ca: "L'expérience acquise chez CEDILLE a eu un impact déterminant sur ma trajectoire professionnelle. Grâce à leur expertise en DevOps et à des activités pratiques concrètes, j'ai pu décrocher un stage en tant qu'ingénieur SRE."
+      fr-ca: "L'expérience acquise chez CEDILLE a eu un impact déterminant sur ma trajectoire professionnelle. Grâce à son expertise en DevOps et à des activités pratiques concrètes, j'ai pu décrocher un stage en tant qu'ingénieur SRE."
       en: "The experience I gained at CEDILLE made a real difference in my career. Thanks to the club’s DevOps expertise and hands-on activities, I landed an internship as an SRE."
   - name: "Jonathan Lopez"
     role:
-      fr-ca: "Ancien Capitaine"
+      fr-ca: "Ancien capitaine"
       en: "Former captain"
     image: "/images/membres/jolopez.jpg"
     quote:
@@ -25,7 +25,7 @@ testimonials:
       en: "Joining CEDILLE was a turning point in my career. Applying my Kubernetes and automation skills to the club’s infrastructure helped me land a DevSecOps internship and build my cloud expertise."
 partners:
   title:
-    fr-ca: "Ateliers et maillage avec l'industrie"
+    fr-ca: "Ateliers et rencontres avec l'industrie"
     en: "Workshops and industry connections"
   subtitle:
     fr-ca: "Nous collaborons avec des partenaires de premier plan pour offrir des conférences, des défis pratiques et du réseautage."

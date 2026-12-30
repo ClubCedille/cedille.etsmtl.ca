@@ -16,7 +16,7 @@ button:
     fr-ca: "Envie de participer à CEDILLE?"
     en: "Want to get involved with CEDILLE?"
   description:
-    fr-ca: "Que vous soyez passionné de Linux, d'administration système, de DevOps, de développement logiciel ou simplement curieux d'apprendre au sein d'une équipe motivée, rejoignez-nous !"
+    fr-ca: "Que vous soyez passionné de Linux, d'administration système, de DevOps, de développement logiciel ou simplement curieux d'apprendre au sein d'une équipe motivée, rejoignez-nous!"
     en: "Whether you’re passionate about Linux, systems administration, DevOps, or software development, or just curious to learn with a motivated team, join us!"
 responsables:
   - name: "Alexandre Baudouin Vegas"
@@ -188,7 +188,7 @@ anciensmembres:
 
   - name: "Michael Sakellaropoulos"
     post:
-      fr-ca: "Exec"
+      fr-ca: "Ancien membre de l'exécutif"
       en: "Executive"
     social:
       - title: github
@@ -270,7 +270,7 @@ anciensmembres:
 
   - name: "Thomas Cardin"
     post:
-      fr-ca: "Co-Capitaine"
+      fr-ca: "Ancien co-capitaine"
       en: "Co-captain"
     social:
       - title: github
@@ -337,7 +337,7 @@ anciensmembres:
 
   - name: "Alexandre-Xavier Labonté-Lamoureux"
     post:
-      fr-ca: "Ancien Membre et Mentor / Précédemment: Trésorier et chef de projet"
+      fr-ca: "Ancien Membre et Mentor / Précédemment : Trésorier et chef de projet"
       en: "Former Member and Mentor / Previously Treasurer and Project Lead"
     social:
       - title: github
@@ -371,7 +371,7 @@ anciensmembres:
 
   - name: "Jalil Bengoufa"
     post:
-      fr-ca: "Membre / Anciennement: Co-Capitaine"
+      fr-ca: "Membre / Anciennement : Co-Capitaine"
       en: "Member / Former Co-captain"
     social:
       - title: github
@@ -453,7 +453,7 @@ anciensmembres:
 
   - name: "Michael Faille"
     post:
-      fr-ca: "Architecte DevOps et leader en fiabilité / Anciennement: initiateur, cofondateur et capitaine"
+      fr-ca: "Architecte DevOps et leader en fiabilité / Anciennement : initiateur, cofondateur et capitaine"
       en: "DevOps Architect and Reliability Lead / Previously Initiator, Co-founder, and Captain"
     social:
       - title: github

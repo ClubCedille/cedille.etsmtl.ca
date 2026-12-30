@@ -1,5 +1,6 @@
 # Translations keyed by GitHub repository name. The sync only writes to data/projects/.
 AnsibleRoles:
+  fr-ca: "Rôles Ansible pour administrer l'infrastructure physique des clubs étudiants"
   en: "Ansible roles for managing physical infrastructure for student clubs"
 Plateforme-Cedille:
   en: "New infrastructure for the CEDILLE club"

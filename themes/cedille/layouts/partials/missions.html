@@ -27,8 +27,8 @@
                             <h4 data-language-key="missions-title-2" data-language-content="text" class="card-title fw-bold mb-0 text-dark">{{ partial "localized-text.html" .title }}</h4>
                         </div>
 
-                        <p data-language-key="missions-description" data-language-content="text" class="card-text text-secondary mb-4 flex-grow-1">
-                            {{ partial "localized-text.html" .description }}
+                        <p data-language-key="missions-description" data-language-content="html" class="card-text text-secondary mb-4 flex-grow-1">
+                            {{ partial "localized-text.html" .description | markdownify }}
                         </p>
 
                         <div class="pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 mt-auto">

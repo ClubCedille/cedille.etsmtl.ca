@@ -19,28 +19,28 @@ questions:
       fr-ca: "Faut-il avoir de l'expérience en programmation ou en DevOps pour rejoindre?"
       en: "Do I need programming or DevOps experience to join?"
     answer:
-      fr-ca: "Pas du tout! Nous accueillons tous les étudiants peu importe leur niveau. l'objectif du club est l'apprentissage grâce au mentorat, aux pratiques et aux projets d'équipe."
+      fr-ca: "Pas du tout! Nous accueillons tous les étudiants peu importe leur niveau. L'objectif du club est l'apprentissage grâce au mentorat, aux pratiques et aux projets d'équipe."
       en: "No. We welcome students at any experience level. The club is a place to learn through mentorship, practice, and team projects."
   - id: "faq-3"
     question:
       fr-ca: "Le club est-il réservé aux étudiants en génie logiciel et TI?"
       en: "Is the club only for software engineering and IT students?"
     answer:
-      fr-ca: "Non, CEDILLE est ouvert à l'ensemble des départements de l'ÉTS (génie électrique, mécanique, etc.). Toute personne intéréssée à notre club est la bienvenue!"
+      fr-ca: "Non, CEDILLE est ouvert à l'ensemble des départements de l'ÉTS (génie électrique, mécanique, etc.). Toute personne intéressée par notre club est la bienvenue!"
       en: "No. CEDILLE welcomes students from any ÉTS department, including electrical and mechanical engineering. Anyone interested in the club is welcome!"
   - id: "faq-4"
     question:
       fr-ca: "Dois-je obligatoirement consacrer du temps au club?"
       en: "Is there a required time commitment?"
     answer:
-      fr-ca: "L'implication est 100% volontaire. Vos études et vos examens restent toujours la priorité. Vous participez selon vos disponibilités et selon le temps que vous désirez donner au club."
+      fr-ca: "L'implication est 100 % volontaire. Vos études et vos examens restent toujours la priorité. Vous participez selon vos disponibilités et selon le temps que vous désirez donner au club."
       en: "Participation is entirely voluntary. Your studies and exams come first. Join in when you’re available and give as much time as you’d like."
   - id: "faq-5"
     question:
       fr-ca: "Nous sommes un club avec un besoin technique, êtes-vous en mesure de nous aider?"
       en: "Can you help our club with a technical need?"
     answer:
-      fr-ca: "Oui! En plus de nos services cloud gratuits, nous accompagnons les clubs étudiants de l'ÉTS dans leurs défis techniques. Qu'il s'agisse d'un besoin d'infrastructure ou d'un projet sur mesure, contactez-nous par email à <a href=\"mailto:cedille@etsmtl.net\">cedille@etsmtl.net</a> ou sur Discord."
+      fr-ca: "Oui! En plus de nos services cloud gratuits, nous accompagnons les clubs étudiants de l'ÉTS dans leurs défis techniques. Qu'il s'agisse d'un besoin d'infrastructure ou d'un projet sur mesure, contactez-nous par courriel à <a href=\"mailto:cedille@etsmtl.net\">cedille@etsmtl.net</a> ou sur Discord."
       en: "Yes! Along with our free cloud services, we help ÉTS student clubs tackle technical challenges. For infrastructure or a custom project, email us at <a href=\"mailto:cedille@etsmtl.net\">cedille@etsmtl.net</a> or reach out on Discord."
   - id: "faq-6"
     question:
@@ -61,7 +61,7 @@ cta:
     fr-ca: "Prêt à bâtir des projets avec nous?"
     en: "Ready to build projects with us?"
   description:
-    fr-ca: "Intègre une communauté axée sur l'apprentissage et le partage d'expériences. CEDILLE est l'opportunité d'enrichir ton parcours à l'ÉTS."
+    fr-ca: "Intégrez une communauté axée sur l'apprentissage et le partage d'expériences. CEDILLE est l'opportunité d'enrichir votre parcours à l'ÉTS."
     en: "Join a community built around learning and sharing what we know. Make hands-on experience part of your time at ÉTS."
   primaryButton:
     text:

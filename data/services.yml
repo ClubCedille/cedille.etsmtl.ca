@@ -11,7 +11,7 @@ overview:
     fr-ca: "Services offerts"
     en: "Our services"
   text:
-    fr-ca: "**Gratuit** pour les clubs scientifiques et regroupements étudiants de l'ÉTS. Concentrez-vous sur votre mission tout en contribuant à bâtir un avenir souverain. Créé par la communauté open-source et hébergé avec ❤️ par CEDILLE. Possible grâce au soutien de nos [partenaires]({partners})."
+    fr-ca: "**Gratuit** pour les clubs scientifiques et regroupements étudiants de l'ÉTS. Concentrez-vous sur votre mission tout en contribuant à bâtir un avenir numérique souverain. Créé par la communauté open source et hébergé avec ❤️ par CEDILLE. Possible grâce au soutien de nos [partenaires]({partners})."
     en: "**Free** for scientific clubs and student groups at ÉTS. Focus on your mission while helping build a digitally sovereign future. Built by the open-source community and hosted with ❤️ by CEDILLE. Made possible through the support of our [partners]({partners})."
 sections:
   - id: "hebergement"
@@ -41,7 +41,7 @@ sections:
     highlights:
       - fr-ca: "Déploiement depuis Dockerfile ou image Docker publique"
         en: "Deploy from a Dockerfile or a public Docker image"
-      - fr-ca: "HTTPS automatique sur votre domaine ou un sous-domaine de `*.etsmtl.club`"
+      - fr-ca: "HTTPS automatique sur votre domaine ou un sous-domaine de etsmtl.club"
         en: "Automatic HTTPS on your domain or a subdomain of *.etsmtl.club"
       - fr-ca: "Orchestration haute disponibilité sur Kubernetes"
         en: "High-availability orchestration on Kubernetes"
@@ -49,7 +49,7 @@ sections:
       fr-ca: "Déploiement gratuit de sites web, API et applications conteneurisées."
       en: "Free deployment for websites, APIs, and containerized applications."
     details:
-      fr-ca: "Évitez les coûts d'hébergement qui impacte vos dépenses de club. Fournissez simplement un Dockerfile ou une image Docker publique, et CEDILLE déploie votre projet sur notre infrastructure Kubernetes. Nous sommes aussi ouvert à des demandes spécifiques!"
+      fr-ca: "Évitez les coûts d'hébergement qui impactent vos dépenses de club. Fournissez simplement un Dockerfile ou une image Docker publique, et CEDILLE déploie votre projet sur notre infrastructure Kubernetes. Nous sommes aussi ouverts à des demandes spécifiques!"
       en: "Keep hosting costs out of your club budget. Supply a Dockerfile or public Docker image and CEDILLE will deploy your project on our Kubernetes infrastructure. We also welcome requests with specific needs!"
 
   - id: "nextcloud"
@@ -72,11 +72,11 @@ sections:
       - name: "Dropbox"
         icon: "images/services/alternatives/dropbox.svg"
     highlights:
-      - fr-ca: "Synchronisation PC, macOS, Linux et mobile"
+      - fr-ca: "Synchronisation Windows, macOS, Linux et mobile"
         en: "Sync across Windows, macOS, Linux, and mobile"
       - fr-ca: "Partage de dossiers d'équipe et liens publics"
         en: "Share team folders and public links"
-      - fr-ca: "Suite bureaucratique avec Collabora Online"
+      - fr-ca: "Suite bureautique avec Collabora Online"
         en: "Office tools with Collabora Online"
     text:
       fr-ca: "Stockage, synchronisation et partage de fichiers."
@@ -140,7 +140,7 @@ sections:
     highlights:
       - fr-ca: "Intégré aux comptes institutionnels de l'ÉTS"
         en: "Integrated with ÉTS institutional accounts"
-      - fr-ca: "Support OIDC, SAML 2.0, OAuth2 et LDAP"
+      - fr-ca: "Prise en charge d'OIDC, SAML 2.0, OAuth2 et LDAP"
         en: "Supports OIDC, SAML 2.0, OAuth2, and LDAP"
       - fr-ca: "Authentification multifacteur (MFA & Passkeys)"
         en: "Multifactor authentication and passkeys"
@@ -148,7 +148,7 @@ sections:
       fr-ca: "Connexion unique (SSO) intégrée aux comptes institutionnels de l'ÉTS."
       en: "Single sign-on (SSO) integrated with ÉTS institutional accounts."
     details:
-      fr-ca: "Unifiez l'accès à vos outils grâce à un fournisseur d'identité moderne supportant OIDC, SAML et LDAP. Vos membres se connectent avec leur compte étudiant de l'ÉTS et gèrent leurs permissions par club depuis un seul portail."
+      fr-ca: "Unifiez l'accès à vos outils grâce à un fournisseur d'identité moderne prenant en charge OIDC, SAML et LDAP. Vos membres se connectent avec leur compte étudiant de l'ÉTS et gèrent leurs permissions par club depuis un seul portail."
       en: "Use one identity provider across your tools. Authentik supports OIDC, SAML, and LDAP. Your members can sign in with their ÉTS student accounts and manage club permissions from one portal."
 
   - id: "outline"
@@ -159,7 +159,7 @@ sections:
     previewImage: "images/services/previews/outline.png"
     serviceLink: "https://wiki.etsmtl.club"
     serviceLinkLabel:
-      fr-ca: "Explorer le wiki inter-club"
+      fr-ca: "Explorer le wiki inter-clubs"
       en: "Explore the shared club wiki"
     secondaryServiceLink: "/contact/"
     secondaryServiceLinkLabel:
@@ -176,17 +176,17 @@ sections:
       - name: "Google Docs"
         icon: "images/services/alternatives/google-docs.svg"
     highlights:
-      - fr-ca: "Édition collaborative temps réel"
+      - fr-ca: "Édition collaborative en temps réel"
         en: "Real-time collaborative editing"
       - fr-ca: "Gestion des permissions et partage public"
         en: "Permission management and public sharing"
-      - fr-ca: "Intégrations natives et aperçus intégrés (Figma, Miro, GitHub, API et webhooks)"
+      - fr-ca: "Intégrations natives et aperçus (Figma, Miro, GitHub, API et webhooks)"
         en: "Native integrations and previews for Figma, Miro, GitHub, APIs, and webhooks"
     text:
       fr-ca: "Base de connaissances rapide et collaborative."
       en: "A fast, collaborative knowledge base."
     details:
-      fr-ca: "Préservez le savoir-faire de votre club avec un wiki gratuit et puissant. Chaque club peut obtenir sa propre instance dédiée, en plus de contribuez au wiki inter-clubs partagé."
+      fr-ca: "Préservez le savoir-faire de votre club avec un wiki gratuit et puissant. Chaque club peut obtenir sa propre instance dédiée, en plus de contribuer au wiki inter-clubs partagé."
       en: "Document what your club has learned with a free wiki. Each club can request its own instance and contribute to the shared wiki for all clubs."
 
   - id: "forgejo"
