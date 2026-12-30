@@ -1,4 +1,4 @@
-commits: 1628
+commits: 1634
 contributors:
 - alexvegas22
 - GreatSymphonia
@@ -26,13 +26,13 @@ contributors:
 description: 'Cluster Kubernetes: k8s-shared'
 forks: 3
 languages:
-  CSS: 0.0008101078504113565
-  HCL: 0.029594300448044467
-  Jinja: 0.013378308580891908
-  Python: 0.019885816297668776
-  SCSS: 0.001572562297857339
-  Shell: 0.009065931813616781
-  YAML: 0.9256929727115094
+  CSS: 0.0008093074969209459
+  HCL: 0.029565062487138614
+  Jinja: 0.013365091358070192
+  Python: 0.019866169922836803
+  SCSS: 0.0015710086704936008
+  Shell: 0.009056975043024855
+  YAML: 0.925766385021515
 name: k8s-shared
 open_issues: 45
 owner: ClubCedille
