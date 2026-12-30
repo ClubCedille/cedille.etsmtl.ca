@@ -1485,50 +1485,28 @@ footer .copyleft {
 }
 
 /*--------------- STYLE A: CONSISTENCY --------------*/
-:root {
-    --a-ink: #080808;
-    --a-accent: #FFA500;
-    --a-accent-hover: #E69500;
-    --a-accent-text: #9A5F00;
-    --a-line: #d6d9de;
-    --a-radius: 10px;
-    --a-focus: 0 0 0 3px rgba(255, 165, 0, 0.5);
-    --a-font-head: "Century Gothic", CenturyGothic, AppleGothic, "TeX Gyre Adventor", "URW Gothic L", "Avant Garde", sans-serif;
-}
-
 h1, h2, h3 {
-    font-family: var(--a-font-head);
+    font-family: "Century Gothic", CenturyGothic, AppleGothic, "TeX Gyre Adventor", "URW Gothic L", "Avant Garde", sans-serif;
 }
 
 :focus-visible {
-    outline: 3px solid var(--a-accent);
+    outline: 3px solid #FFA500;
     outline-offset: 2px;
 }
 
-.btn:not(.btn-link) {
-    border-radius: var(--a-radius);
+.btn {
+    border-radius: 10px;
     font-weight: 700;
-    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn:not(.btn-link):hover {
+.btn:hover {
     transform: translateY(-1px);
 }
 
-.btn:not(.btn-link):focus-visible {
-    outline: none;
-    box-shadow: var(--a-focus);
-}
-
-.btn-warning:hover,
-.btn-warning:focus {
-    background-color: var(--a-accent-hover) !important;
-    border-color: var(--a-accent-hover) !important;
-}
-
 .btn-dark {
-    background-color: var(--a-ink);
-    border-color: var(--a-ink);
+    background-color: #080808;
+    border-color: #080808;
     color: #ffffff;
 }
 
@@ -1536,46 +1514,45 @@ h1, h2, h3 {
 .btn-dark:focus {
     background-color: #2a2a2a;
     border-color: #2a2a2a;
-    color: #ffffff;
 }
 
 .btn-outline-dark {
-    color: var(--a-ink);
-    border-color: var(--a-ink);
+    color: #080808;
+    border-color: #080808;
 }
 
 .btn-outline-dark:hover,
 .btn-outline-dark:focus {
-    background-color: var(--a-ink);
-    border-color: var(--a-ink);
+    background-color: #080808;
+    border-color: #080808;
     color: #ffffff;
 }
 
 .form-control,
 .form-select {
-    border-radius: var(--a-radius);
-    border-color: var(--a-line);
+    border-radius: 10px;
+    border-color: #d6d9de;
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-color: var(--a-ink);
-    box-shadow: var(--a-focus);
+    border-color: #080808;
+    box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.5);
 }
 
 .form-check-input:checked {
-    background-color: var(--a-ink);
-    border-color: var(--a-ink);
+    background-color: #080808;
+    border-color: #080808;
 }
 
 #content a:not([class]) {
-    color: var(--a-ink);
+    color: #080808;
     text-decoration: underline;
-    text-decoration-color: var(--a-accent);
+    text-decoration-color: #FFA500;
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
 }
 
 #content a:not([class]):hover {
-    color: var(--a-accent-text);
+    color: #9A5F00;
 }
