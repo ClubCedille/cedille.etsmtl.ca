@@ -5,7 +5,6 @@ function submitForm(formId) {
     var successMessage = document.getElementById(formId + '-success');
     var errorMessage = document.getElementById(formId + '-error');
     var form = document.getElementById(formId);
-    const apiKey = document.querySelector('meta[name="apiKey"]').content;
     const link = document.querySelector('meta[name="link"]').content;
     var loadingMember = document.getElementById("loading-member");
     var loadingPartnership = document.getElementById("loading-partnership");
@@ -44,8 +43,7 @@ function submitForm(formId) {
     fetch(link, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'X-API-KEY': apiKey
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify(serviceDetails)
     })
