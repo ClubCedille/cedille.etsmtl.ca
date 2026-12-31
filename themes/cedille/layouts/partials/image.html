@@ -1,0 +1,66 @@
+{{- /*
+  Renders an <img> using Hugo's image pipeline when the file lives in assets/.
+  Generates resized WebP candidates for srcset and falls back to a plain <img>
+  for SVGs, external URLs, or files still served from static/.
+
+  Params:
+    src             image path, e.g. "images/membres/photoalex.jpg"
+    alt             alt text (default "")
+    class, style    optional attributes
+    sizes           sizes attribute for srcset (default "100vw")
+    widths          slice of candidate widths in px (default (slice 480 960))
+    loading         "lazy" (default) or "eager"
+    decoding        default "async"
+    width, height   optional intrinsic dimensions (derived from the image if omitted)
+    langKey         optional data-language-key
+    langAttributes  optional data-language-attributes
+*/ -}}
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $class := .class -}}
+{{- $style := .style -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- $widths := .widths | default (slice 480 960) -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $decoding := .decoding | default "async" -}}
+{{- $width := .width -}}
+{{- $height := .height -}}
+{{- $langKey := .langKey -}}
+{{- $langAttributes := .langAttributes -}}
+{{- $external := or (strings.HasPrefix $src "http://") (strings.HasPrefix $src "https://") (strings.HasPrefix $src "//") -}}
+{{- $res := "" -}}
+{{- if not $external -}}
+  {{- $res = resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- end -}}
+{{- $raster := false -}}
+{{- with $res -}}
+  {{- if in (slice "image/jpeg" "image/png" "image/webp") .MediaType.Type -}}
+    {{- $raster = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if $raster -}}
+  {{- $candidates := slice -}}
+  {{- $produced := slice -}}
+  {{- $fallback := "" -}}
+  {{- range $w := $widths -}}
+    {{- $target := int $w -}}
+    {{- if gt $target $res.Width -}}
+      {{- $target = $res.Width -}}
+    {{- end -}}
+    {{- if not (in $produced $target) -}}
+      {{- $produced = $produced | append $target -}}
+      {{- $r := $res.Resize (printf "%dx webp q82" $target) -}}
+      {{- $candidates = $candidates | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+      {{- $fallback = $r -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $width -}}{{- $width = $fallback.Width -}}{{- end -}}
+  {{- if not $height -}}{{- $height = $fallback.Height -}}{{- end -}}
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $candidates ", " }}" sizes="{{ $sizes }}" alt="{{ $alt }}"{{ with $class }} class="{{ . }}"{{ end }}{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="{{ $decoding }}"{{ with $langKey }} data-language-key="{{ . }}" data-language-attributes="{{ $langAttributes }}"{{ end }}>
+{{- else -}}
+  {{- $url := $src -}}
+  {{- if not $external -}}
+    {{- $url = $src | relURL -}}
+  {{- end -}}
+  <img src="{{ $url }}" alt="{{ $alt }}"{{ with $class }} class="{{ . }}"{{ end }}{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="{{ $decoding }}"{{ with $langKey }} data-language-key="{{ . }}" data-language-attributes="{{ $langAttributes }}"{{ end }}>
+{{- end -}}

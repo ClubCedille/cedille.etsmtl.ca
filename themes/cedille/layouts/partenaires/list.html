@@ -13,12 +13,12 @@
         <div class="row g-3 g-md-4 justify-content-center mb-4">
           <div class="col-12 col-md-6">
             <div class="card border-0 shadow-sm overflow-hidden rounded-3">
-              <img data-language-key="partenaires-alt" data-language-attributes="alt" src="{{ .image1 | relURL }}" alt="{{ T "partners_image_alt" }}" class="img-fluid w-100" style="height: 280px; object-fit: cover;">
+              {{ partial "image.html" (dict "src" .image1 "alt" (T "partners_image_alt") "class" "img-fluid w-100" "style" "height: 280px; object-fit: cover;" "sizes" "(min-width: 768px) 50vw, 100vw" "widths" (slice 480 720 960) "loading" "eager" "langKey" "partenaires-alt" "langAttributes" "alt") }}
             </div>
           </div>
           <div class="col-12 col-md-6">
             <div class="card border-0 shadow-sm overflow-hidden rounded-3">
-              <img data-language-key="partenaires-alt-2" data-language-attributes="alt" src="{{ .image2 | relURL }}" alt="{{ T "partners_image_alt" }}" class="img-fluid w-100" style="height: 280px; object-fit: cover;">
+              {{ partial "image.html" (dict "src" .image2 "alt" (T "partners_image_alt") "class" "img-fluid w-100" "style" "height: 280px; object-fit: cover;" "sizes" "(min-width: 768px) 50vw, 100vw" "widths" (slice 480 720 960) "loading" "eager" "langKey" "partenaires-alt-2" "langAttributes" "alt") }}
             </div>
           </div>
         </div>
