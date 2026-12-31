@@ -31,7 +31,7 @@ function setupLogoSelection() {
     // download button
     if (downloadSelectedBtn) {
       downloadSelectedBtn.disabled = count === 0;
-      const format = count === 1 ? ".png" : ".zip";
+      const format = count === 1 ? ".svg" : ".zip";
       downloadLabel.textContent = downloadLabel.dataset.downloadLabel
         .replace("{count}", displayCount)
         .replace("{format}", format);
