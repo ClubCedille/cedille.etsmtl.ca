@@ -8,7 +8,9 @@
 <div class="row mb-5">
     <div class="col-12">
         <div class="card border-0 shadow-sm overflow-hidden rounded-3">
-            <img data-language-key="equipe-alt" data-language-attributes="alt" src="{{ .teamImage | relURL }}" alt="{{ with .teamImageCaption }}{{ partial "localized-text.html" . }}{{ else }}{{ T "team_photo_alt" }}{{ end }}" class="img-fluid w-100 team-wide-photo" style="max-height: 480px; object-fit: cover; object-position: center 30%;">
+            {{ $teamAlt := T "team_photo_alt" }}
+            {{ with .teamImageCaption }}{{ $teamAlt = partial "localized-text.html" . }}{{ end }}
+            {{ partial "image.html" (dict "src" .teamImage "alt" $teamAlt "class" "img-fluid w-100 team-wide-photo" "style" "max-height: 480px; object-fit: cover; object-position: center 30%;" "sizes" "100vw" "widths" (slice 640 960 1280 1920) "loading" "eager" "langKey" "equipe-alt" "langAttributes" "alt") }}
             <div class="card-footer bg-white border-0 py-2 text-center text-muted small">
                 <i class="fas fa-users text-warning me-1"></i> <span data-language-key="equipe-team-photo-credit" data-language-content="html">{{ T "team_photo_credit" | markdownify }}</span>
             </div>
@@ -35,11 +37,8 @@
         <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6" data-language-scope="{{ .name }}">
             <div class="card h-100 border-0 shadow-sm text-center p-3 rounded-3">
                 <div class="my-3 d-flex justify-content-center">
-                    {{ if .image }}
-                    <img src="{{ .image | relURL }}" alt="{{ .name }}" class="rounded-circle team-avatar" width="150" height="150" style="object-fit: cover; object-position: 50% 20%;" loading="lazy">
-                    {{ else }}
-                    <img src="{{ "images/membres/anonyme.jpg" | relURL }}" alt="{{ .name }}" class="rounded-circle team-avatar" width="150" height="150" style="object-fit: cover; object-position: 50% 20%;" loading="lazy">
-                    {{ end }}
+                    {{ $avatar := .image | default "images/membres/anonyme.jpg" }}
+                    {{ partial "image.html" (dict "src" $avatar "alt" .name "class" "rounded-circle team-avatar" "width" 150 "height" 150 "style" "object-fit: cover; object-position: 50% 20%;" "sizes" "150px" "widths" (slice 150 300) "loading" "lazy") }}
                 </div>
                 <div class="card-body p-0 d-flex flex-column justify-content-between">
                     <div>
@@ -82,11 +81,8 @@
         <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6" data-language-scope="{{ .name }}">
             <div class="card h-100 border-0 shadow-sm text-center p-3 rounded-3">
                 <div class="my-3 d-flex justify-content-center">
-                    {{ if .image }}
-                    <img src="{{ .image | relURL }}" alt="{{ .name }}" class="rounded-circle team-avatar" width="150" height="150" style="object-fit: cover; object-position: 50% 20%;" loading="lazy">
-                    {{ else }}
-                    <img src="{{ "images/membres/anonyme.jpg" | relURL }}" alt="{{ .name }}" class="rounded-circle team-avatar" width="150" height="150" style="object-fit: cover; object-position: 50% 20%;" loading="lazy">
-                    {{ end }}
+                    {{ $avatar := .image | default "images/membres/anonyme.jpg" }}
+                    {{ partial "image.html" (dict "src" $avatar "alt" .name "class" "rounded-circle team-avatar" "width" 150 "height" 150 "style" "object-fit: cover; object-position: 50% 20%;" "sizes" "150px" "widths" (slice 150 300) "loading" "lazy") }}
                 </div>
                 <div class="card-body p-0 d-flex flex-column justify-content-between">
                     <div>
@@ -151,11 +147,8 @@
             <div class="card h-100 border-0 shadow-sm p-2 rounded-3">
                 <div class="d-flex align-items-center">
                     <div class="me-3 flex-shrink-0">
-                        {{ if .image }}
-                        <img src="{{ .image | relURL }}" alt="{{ .name }}" class="rounded-circle alumni-avatar" width="48" height="48" style="object-fit: cover; object-position: 50% 20%;" loading="lazy">
-                        {{ else }}
-                        <img src="{{ "images/membres/anonyme.jpg" | relURL }}" alt="{{ .name }}" class="rounded-circle alumni-avatar" width="48" height="48" style="object-fit: cover; object-position: 50% 20%;" loading="lazy">
-                        {{ end }}
+                        {{ $avatar := .image | default "images/membres/anonyme.jpg" }}
+                        {{ partial "image.html" (dict "src" $avatar "alt" .name "class" "rounded-circle alumni-avatar" "width" 48 "height" 48 "style" "object-fit: cover; object-position: 50% 20%;" "sizes" "48px" "widths" (slice 48 96 144) "loading" "lazy") }}
                     </div>
                     <div class="overflow-hidden">
                         <h6 class="mb-0 fw-bold text-truncate" title="{{ .name }}">{{ .name }}</h6>

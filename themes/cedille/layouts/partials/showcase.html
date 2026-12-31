@@ -20,14 +20,14 @@
             <!-- First set of logos -->
             {{ range .logos }}
             <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="slider-card" title="{{ .alt }}">
-                <img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy">
+                {{ partial "image.html" (dict "src" .image "alt" .alt "sizes" "140px" "widths" (slice 140 280) "loading" "lazy") }}
             </a>
             {{ end }}
 
             <!-- Duplicate set for seamless continuous loop -->
             {{ range .logos }}
             <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="slider-card" title="{{ .alt }}">
-                <img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy">
+                {{ partial "image.html" (dict "src" .image "alt" .alt "sizes" "140px" "widths" (slice 140 280) "loading" "lazy") }}
             </a>
             {{ end }}
         </div>

@@ -20,13 +20,7 @@
       {{ printf `style="--backdrop-accent: %s;"` ($svc.accentColor | default "#FFA500") | safeHTMLAttr }}
     >
       {{ if $svc.previewImage }}
-      <img
-        src="{{ $svc.previewImage | relURL }}"
-        alt=""
-        class="stage-backdrop-img"
-        loading="lazy"
-        decoding="async"
-      >
+      {{ partial "image.html" (dict "src" $svc.previewImage "alt" "" "class" "stage-backdrop-img" "sizes" "100vw" "widths" (slice 640 960 1280 1920) "loading" "lazy" "decoding" "async") }}
       {{ end }}
       <div class="stage-backdrop-glow"></div>
     </div>
